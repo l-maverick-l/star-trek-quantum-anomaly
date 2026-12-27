@@ -4,9 +4,12 @@ All notable updates written in plain English so anyone can see what changed and 
 
 ---
 
-## v1.0.13 — Compact Flagship Boss Bar & Clean Notification Stacking
-- **Fixed Flagship Boss Bar Overlap & Size**: Replaced invalid `z-25` with `z-30`, shifted `#boss-bar-wrap` safely below the top LCARS command bar across desktop, portrait phone, and landscape phone, and reduced its width, padding, bar height, and font sizes.
-- **Fixed All Pop-Up Notifications Overlapping Top HUD**: Added safe-area-aware top offsets to `#toast-box`, `#size-warning`, and `#directives-panel` so no pop-up banner ever sits on top of the main top HUD bar—and toasts/warnings automatically offset cleanly beneath `#boss-bar-wrap` while a Flagship is active.
+## v1.0.13 — Phone Battery Saver, Pause-Menu Back Navigation, Anti-Farm Caps, Death-Run Rebound & Clean Top HUD
+- **Mobile Battery Optimization**: Replaced uncapped 90–120Hz mobile rendering with a smooth **45 FPS** cap during active phone gameplay, **12 FPS** while paused or in menus, `low-power` GPU preference with `1.0×` pixel scaling, automatic Web Audio suspend on backgrounding, and `webView.pauseTimers()` in `MainActivity.onPause()` so background battery drain drops to zero.
+- **Smart `← BACK TO PAUSE` Navigation**: Submenus opened from the Pause Menu now label their exit button `← BACK TO PAUSE` and return directly to the Pause Menu (via touch, `Esc`, or controller `B`) without accidentally unpausing gameplay.
+- **Per-Sector Anti-Farm Caps & Death-Run Rebound Pulse**: Capped per-sector Convoys (3), Growth Meteors (6), Starship Reinforcements (8), and Fissure Shard payouts (first 4) to prevent "leave 1 building standing" infinite farming—paired with a once-per-sector **Emergency Subspace Pulse** second-wind safeguard that stuns attackers and spawns 2 recovery fissures if you are pushed to critical mass.
+- **Smart Level-Up Mutation Pool & Late-Game Overflow Rewards**: Dynamically filters out maxed-out mutations (`Orbital Gravity Well`, `Event Horizon`, `Subspace Shear`, `Phase Accelerator`, `Dilithium Magnet`, `Gravity Siphon`), displays tier counters on cards, and always backfills with valuable late-game cards (`Chroniton Surge`, `Omega Infamy Spike`, `Subspace Overdrive`) so level-ups never waste a slot—plus fixed controller D-Pad targeting on `#reward-options`.
+- **Compact Flagship Boss Bar & Clean Notification Stacking**: Shrunk `#boss-bar-wrap`, fixed `z-30` layering, and positioned `#toast-box`, `#size-warning`, and `#directives-panel` cleanly below the top command bar across all devices and orientations.
 
 ## v1.0.12 — Controller Options/Start Pause & X/Square Upgrades Scope Fix
 - **Fixed Controller Pause & Tech Button ReferenceError**: Hoisted `openPauseMenu()` and `closePauseMenu()` out of `bindEvents()`'s local scope and routed controller `X / Square` cleanly to `#btn-tech`. Previously, `window.toggleGamePause()` and `pollGamepad()` silently threw a `ReferenceError` when calling `openPauseMenu()` or `openTech()`, preventing the GameSir/Xbox/PlayStation hamburger/Options button from opening the Pause Menu.

@@ -1953,6 +1953,10 @@
         postClearGrace: 0,
         collapseModalTriggered: false,
         enforcerFired: false,
+        sectorConvoysSpawned: 0,
+        sectorMeteorsSpawned: 0,
+        sectorShipsSpawned: 0,
+        emergencyPulseUsed: false,
         isSector001: false,
         activeAbCd: 0,
         activeAbMaxCd: 1,
@@ -4274,8 +4278,8 @@
 
         const initAspect = window.innerWidth / Math.max(1, window.innerHeight);
         camera = new THREE.PerspectiveCamera(getAdaptiveFOV(initAspect), initAspect, 0.5, 2800);
-        renderer = new THREE.WebGLRenderer({ antialias: !IS_MOBILE_GPU, stencil: true, powerPreference: 'high-performance' });
-        const dprCap = IS_MOBILE_GPU ? 1.1 : 1.5;
+        renderer = new THREE.WebGLRenderer({ antialias: !IS_MOBILE_GPU, stencil: true, powerPreference: IS_MOBILE_GPU ? 'low-power' : 'high-performance' });
+        const dprCap = IS_MOBILE_GPU ? 1.0 : 1.5;
         renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, dprCap));
         renderer.setSize(window.innerWidth, window.innerHeight);
         renderer.outputEncoding = THREE.sRGBEncoding;
@@ -9302,6 +9306,10 @@
         state.postClearGrace = 0;
         state.collapseModalTriggered = false;
         state.enforcerFired = false;
+        state.sectorConvoysSpawned = 0;
+        state.sectorMeteorsSpawned = 0;
+        state.sectorShipsSpawned = 0;
+        state.emergencyPulseUsed = false;
         state.isSector001 = (getWorldId(currentBiome) === 'sector_001');
         state.activeAbCd = 0;
         state.activeAbDur = 0;
@@ -10829,6 +10837,16 @@
         }
       }
 
+      const REWARD_OVERFLOW_POOL = [
+        { id: 'overcharge', title: 'CHRONITON SURGE', desc: '+15 Shards & +500 consumption score', color: 'amber', apply: () => { tech.shards += 15; state.score += 500; tech.careerScore += 500; saveTech(); } },
+        { id: 'omega_spike', title: 'OMEGA INFAMY SPIKE', desc: '+45 Omega Infamy XP toward your next Prestige Tier', color: 'purple', apply: () => { awardOmegaXp(45); } },
+        { id: 'overdrive', title: 'SUBSPACE OVERDRIVE', desc: 'Resets Active Ability CD, erases enemy torpedoes & stuns ships 3s', color: 'cyan', apply: () => {
+          state.activeAbCd = 0; state.empStunTimer = Math.max(state.empStunTimer || 0, 3.0);
+          spawnShockwave(state.pos.x, state.pos.y, 0x38bdf8, 52, 0.7);
+          for (let pi = projectiles.length - 1; pi >= 0; pi--) { disposeObject3D(projectiles[pi].mesh); projectiles.splice(pi, 1); }
+        } }
+      ];
+
       function openRewardModal() {
         state.paused = true;
         resetTouchInput();
@@ -10836,18 +10854,41 @@
         const wrap = document.getElementById('reward-options');
         wrap.innerHTML = '';
         const hasSkyWell = state.canDevourShips || tech.skyWell > 0;
-        const pool = REWARD_POOL.filter(r => !(r.id === 'skywell' && hasSkyWell));
+        // Dynamically filter out maxed-out perks so dead/wasted options NEVER appear!
+        const pool = REWARD_POOL.filter(r => {
+          if (r.id === 'skywell' && hasSkyWell) return false;
+          if (r.id === 'horizon' && state.radius >= MAX_RADIUS - 0.5) return false;
+          if (r.id === 'shear' && (state.shearLevel || 0) >= 5) return false;
+          if (r.id === 'phase' && (state.speedMult || 1.0) >= 2.12) return false;
+          if (r.id === 'magnet' && (state.pullBonus || 0) >= 6.0) return false;
+          if (r.id === 'tractor' && (state.magnetLevel || 0) >= 5) return false;
+          return true;
+        });
         let shuffled = [...pool].sort(() => Math.random() - 0.5).slice(0, 3);
+        // Always backfill from late-game Overflow rewards so you ALWAYS have 3 genuinely valuable picks!
+        if (shuffled.length < 3) {
+          for (const ov of REWARD_OVERFLOW_POOL) {
+            if (shuffled.length >= 3) break;
+            if (!shuffled.some(x => x.id === ov.id)) shuffled.push(ov);
+          }
+        }
         // Guarantee Orbital Gravity Well appears by Rank 3 (or 14.0m diameter) so bad RNG never blocks starship capture!
         if (!hasSkyWell && (state.rank >= 3 || state.radius >= 7.0) && !shuffled.some(r => r.id === 'skywell')) {
           const sw = REWARD_POOL.find(r => r.id === 'skywell');
           if (sw) shuffled[0] = sw;
         }
+        const getPerkTierTag = (r) => {
+          if (r.id === 'shear') return ` (${(state.shearLevel || 0) + 1}/5)`;
+          if (r.id === 'tractor') return ` (${(state.magnetLevel || 0) + 1}/5)`;
+          if (r.id === 'magnet') return ` (${Math.min(6, Math.floor((state.pullBonus || 0) + 1))}/6)`;
+          if (r.id === 'phase') return ` (${Math.min(7, Math.round(((state.speedMult || 1) - 1) / 0.16) + 1)}/7)`;
+          return '';
+        };
         const pillClasses = { cyan: 'reward-pill-cyan', purple: 'reward-pill-purple', amber: 'reward-pill-amber', emerald: 'reward-pill-emerald' };
         for (const r of shuffled) {
           const btn = document.createElement('button');
           btn.className = `${pillClasses[r.color] || 'reward-pill-cyan'} w-full rounded-xl p-3 text-center transition hover:brightness-110 active:scale-[0.98]`;
-          btn.innerHTML = `<div class="font-display text-xs font-black tracking-wider text-white drop-shadow">${r.title}</div><div class="mt-0.5 text-[11px] font-medium text-white/90">${r.desc}</div>`;
+          btn.innerHTML = `<div class="font-display text-xs font-black tracking-wider text-white drop-shadow">${r.title}${getPerkTierTag(r)}</div><div class="mt-0.5 text-[11px] font-medium text-white/90">${r.desc}</div>`;
           btn.addEventListener('click', () => {
             SoundFX.lcars();
             r.apply();
@@ -11459,7 +11500,13 @@
         if (codexRafId) { cancelAnimationFrame(codexRafId); codexRafId = null; }
         const el = document.getElementById('codex-modal');
         if (el) el.classList.add('hidden');
-        state.paused = false;
+        if (modalReturnTarget === 'pause' && state.started && !state.gameOver) {
+          modalReturnTarget = null;
+          openPauseMenu();
+        } else {
+          modalReturnTarget = null;
+          if (state.started && !state.gameOver) state.paused = false;
+        }
       }
 
       function updateMinimap() {
@@ -11743,8 +11790,49 @@
         if (renderer && renderer.domElement) renderer.domElement.style.cursor = '';
       }
 
+      let modalReturnTarget = null; // 'pause' when opened from Pause Menu so closing returns directly to Pause!
+      function syncSubModalBackLabels() {
+        const toPause = (modalReturnTarget === 'pause');
+        const mapBtn = document.getElementById('btn-starchart-close');
+        if (mapBtn) mapBtn.textContent = toPause ? '← BACK TO PAUSE' : 'CLOSE';
+        const ldBtn = document.getElementById('btn-loadout-close');
+        if (ldBtn) ldBtn.textContent = toPause ? '← BACK TO PAUSE' : 'CLOSE';
+        const cdBtn = document.getElementById('btn-codex-close');
+        if (cdBtn) cdBtn.textContent = toPause ? '← BACK TO PAUSE' : 'CLOSE';
+        const anBtn = document.getElementById('btn-anomaly-close');
+        if (anBtn) anBtn.textContent = toPause ? '← BACK TO PAUSE' : (state.started ? 'RESUME RUN' : 'CLOSE');
+        const sfxBtn = document.getElementById('btn-sfx-close');
+        if (sfxBtn) sfxBtn.textContent = toPause ? '← BACK TO PAUSE' : (state.started ? 'RESUME RUN' : 'CLOSE');
+        const techBtn = document.getElementById('btn-tech-close');
+        if (techBtn) techBtn.textContent = toPause ? '← BACK TO PAUSE' : (state.started ? 'RESUME RUN' : 'CLOSE');
+      }
+      function closeSubModalById(modalId) {
+        if (modalId === 'starchart-modal' && state.enforcerFired) {
+          showToast('EVENT HORIZON SHATTERED • SELECT A TARGET WORLD TO WARP OUT!', 'high');
+          return;
+        }
+        if (modalId === 'codex-modal') {
+          closeCodexModal();
+          return;
+        }
+        const el = document.getElementById(modalId);
+        if (el) el.classList.add('hidden');
+        const briefVisible = !document.getElementById('briefing-modal').classList.contains('hidden');
+        if (briefVisible) {
+          modalReturnTarget = null;
+          renderBriefingLoadout();
+        } else if (modalReturnTarget === 'pause' && state.started && !state.gameOver) {
+          modalReturnTarget = null;
+          openPauseMenu();
+        } else {
+          modalReturnTarget = null;
+          if (state.started && !state.gameOver) state.paused = false;
+        }
+      }
+
       function openPauseMenu() {
         if (!state.started || state.gameOver) return;
+        modalReturnTarget = null;
         SoundFX.init(); SoundFX.lcars(); resetTouchInput();
         saveRunState();
         state.paused = true;
@@ -11961,8 +12049,7 @@
             return;
           }
           SoundFX.lcars();
-          document.getElementById('starchart-modal').classList.add('hidden');
-          if (state.started && !state.gameOver) state.paused = false;
+          closeSubModalById('starchart-modal');
         });
 
         document.getElementById('btn-pause').addEventListener('click', () => {
@@ -12034,25 +12121,33 @@
         document.getElementById('btn-restart-run').addEventListener('click', () => restartRun(true));
         document.getElementById('btn-pause-restart').addEventListener('click', () => openRunConfirmModal('restart'));
 
-        const openTech = () => {
+        const openTech = (fromPause = false) => {
+          modalReturnTarget = (fromPause === true) ? 'pause' : null;
+          syncSubModalBackLabels();
           SoundFX.init(); SoundFX.lcars(); resetTouchInput();
           document.getElementById('pause-modal').classList.add('hidden');
           state.paused = true; renderTechModal();
           document.getElementById('tech-modal').classList.remove('hidden');
         };
-        const openAnomaly = () => {
+        const openAnomaly = (fromPause = false) => {
+          modalReturnTarget = (fromPause === true) ? 'pause' : null;
+          syncSubModalBackLabels();
           SoundFX.init(); SoundFX.lcars(); resetTouchInput();
           document.getElementById('pause-modal').classList.add('hidden');
           state.paused = true; renderAnomalyModal();
           document.getElementById('anomaly-modal').classList.remove('hidden');
         };
-        const openSfx = () => {
+        const openSfx = (fromPause = false) => {
+          modalReturnTarget = (fromPause === true) ? 'pause' : null;
+          syncSubModalBackLabels();
           SoundFX.init(); SoundFX.lcars(); resetTouchInput();
           document.getElementById('pause-modal').classList.add('hidden');
           state.paused = true; renderSfxModal();
           document.getElementById('sfx-modal').classList.remove('hidden');
         };
-        const openCodex = () => {
+        const openCodex = (fromPause = false) => {
+          modalReturnTarget = (fromPause === true) ? 'pause' : null;
+          syncSubModalBackLabels();
           SoundFX.init(); SoundFX.lcars(); resetTouchInput();
           document.getElementById('pause-modal').classList.add('hidden');
           state.paused = true;
@@ -12062,37 +12157,35 @@
           if (!codexRafId) tickCodexViewer();
         };
 
-        const openLoadout = () => {
+        const openLoadout = (fromPause = false) => {
+          modalReturnTarget = (fromPause === true) ? 'pause' : null;
+          syncSubModalBackLabels();
           SoundFX.init(); SoundFX.lcars(); resetTouchInput();
           ['pause-modal', 'starchart-modal'].forEach(id => document.getElementById(id).classList.add('hidden'));
           state.paused = true;
           renderLoadoutModal();
           document.getElementById('loadout-modal').classList.remove('hidden');
         };
-        const openQuadrantMap = () => {
+        const openQuadrantMap = (fromPause = false) => {
+          modalReturnTarget = (fromPause === true) ? 'pause' : null;
+          syncSubModalBackLabels();
           ['pause-modal', 'loadout-modal'].forEach(id => document.getElementById(id).classList.add('hidden'));
           const readyToWarp = state.started && state.totalBuildings > 0 && state.clearedBuildings >= state.totalBuildings;
           openStarChartModal(!readyToWarp);
         };
 
-        document.getElementById('btn-menu-map').addEventListener('click', openQuadrantMap);
-        document.getElementById('btn-pause-map').addEventListener('click', openQuadrantMap);
-        document.getElementById('btn-hud-map').addEventListener('click', openQuadrantMap);
-        document.getElementById('btn-loadout-map').addEventListener('click', openQuadrantMap);
+        document.getElementById('btn-menu-map').addEventListener('click', () => openQuadrantMap(false));
+        document.getElementById('btn-pause-map').addEventListener('click', () => openQuadrantMap(true));
+        document.getElementById('btn-hud-map').addEventListener('click', () => openQuadrantMap(false));
+        document.getElementById('btn-loadout-map').addEventListener('click', () => openQuadrantMap(modalReturnTarget === 'pause'));
 
-        document.getElementById('btn-menu-loadout').addEventListener('click', openLoadout);
-        document.getElementById('btn-pause-loadout').addEventListener('click', openLoadout);
-        document.getElementById('btn-hud-loadout').addEventListener('click', openLoadout);
-        document.getElementById('btn-sc-open-loadout').addEventListener('click', openLoadout);
+        document.getElementById('btn-menu-loadout').addEventListener('click', () => openLoadout(false));
+        document.getElementById('btn-pause-loadout').addEventListener('click', () => openLoadout(true));
+        document.getElementById('btn-hud-loadout').addEventListener('click', () => openLoadout(false));
+        document.getElementById('btn-sc-open-loadout').addEventListener('click', () => openLoadout(modalReturnTarget === 'pause'));
         document.getElementById('btn-loadout-close').addEventListener('click', () => {
           SoundFX.lcars();
-          document.getElementById('loadout-modal').classList.add('hidden');
-          const briefVisible = !document.getElementById('briefing-modal').classList.contains('hidden');
-          if (briefVisible) {
-            renderBriefingLoadout();
-          } else if (state.started && !state.gameOver) {
-            state.paused = false;
-          }
+          closeSubModalById('loadout-modal');
         });
 
         document.getElementById('btn-active-ability').addEventListener('click', (e) => {
@@ -12100,11 +12193,11 @@
           triggerActiveAbility();
         });
 
-        document.getElementById('btn-tech').addEventListener('click', openTech);
-        document.getElementById('btn-menu-tech').addEventListener('click', openTech);
-        document.getElementById('btn-pause-tech').addEventListener('click', openTech);
+        document.getElementById('btn-tech').addEventListener('click', () => openTech(false));
+        document.getElementById('btn-menu-tech').addEventListener('click', () => openTech(false));
+        document.getElementById('btn-pause-tech').addEventListener('click', () => openTech(true));
         document.getElementById('btn-tech-close').addEventListener('click', () => {
-          SoundFX.lcars(); document.getElementById('tech-modal').classList.add('hidden'); state.paused = false;
+          SoundFX.lcars(); closeSubModalById('tech-modal');
         });
         document.getElementById('btn-tech-reset').addEventListener('click', () => {
           SoundFX.init(); SoundFX.lcars();
@@ -12117,23 +12210,23 @@
           showToast('CHRONITON TECH RESET TO LEVEL 0');
         });
 
-        document.getElementById('btn-anomaly').addEventListener('click', openAnomaly);
-        document.getElementById('btn-menu-anomaly').addEventListener('click', openAnomaly);
-        document.getElementById('btn-pause-anomaly').addEventListener('click', openAnomaly);
+        document.getElementById('btn-anomaly').addEventListener('click', () => openAnomaly(false));
+        document.getElementById('btn-menu-anomaly').addEventListener('click', () => openAnomaly(false));
+        document.getElementById('btn-pause-anomaly').addEventListener('click', () => openAnomaly(true));
         document.getElementById('btn-anomaly-close').addEventListener('click', () => {
-          SoundFX.lcars(); document.getElementById('anomaly-modal').classList.add('hidden'); state.paused = false;
+          SoundFX.lcars(); closeSubModalById('anomaly-modal');
         });
 
-        document.getElementById('btn-sfx').addEventListener('click', openSfx);
-        document.getElementById('btn-menu-sfx').addEventListener('click', openSfx);
-        document.getElementById('btn-pause-sfx').addEventListener('click', openSfx);
+        document.getElementById('btn-sfx').addEventListener('click', () => openSfx(false));
+        document.getElementById('btn-menu-sfx').addEventListener('click', () => openSfx(false));
+        document.getElementById('btn-pause-sfx').addEventListener('click', () => openSfx(true));
         document.getElementById('btn-sfx-close').addEventListener('click', () => {
-          SoundFX.lcars(); document.getElementById('sfx-modal').classList.add('hidden'); state.paused = false;
+          SoundFX.lcars(); closeSubModalById('sfx-modal');
         });
-        document.getElementById('btn-menu-codex').addEventListener('click', openCodex);
-        document.getElementById('btn-pause-codex').addEventListener('click', openCodex);
+        document.getElementById('btn-menu-codex').addEventListener('click', () => openCodex(false));
+        document.getElementById('btn-pause-codex').addEventListener('click', () => openCodex(true));
         document.getElementById('btn-codex-close').addEventListener('click', () => {
-          SoundFX.lcars(); closeCodexModal();
+          SoundFX.lcars(); closeSubModalById('codex-modal');
         });
         document.querySelectorAll('.codex-tab').forEach(btn => {
           btn.addEventListener('click', () => {
@@ -12220,17 +12313,7 @@
             const subModals = ['tech-modal', 'anomaly-modal', 'sfx-modal', 'codex-modal', 'loadout-modal', 'starchart-modal'];
             const openSub = subModals.find(id => !document.getElementById(id).classList.contains('hidden'));
             if (openSub) {
-              if (openSub === 'starchart-modal' && state.enforcerFired) {
-                showToast('EVENT HORIZON SHATTERED • SELECT A TARGET WORLD TO WARP OUT!', 'high');
-                return;
-              }
-              if (openSub === 'codex-modal') closeCodexModal();
-              else {
-                document.getElementById(openSub).classList.add('hidden');
-                const briefOpen = !document.getElementById('briefing-modal').classList.contains('hidden');
-                if (briefOpen) renderBriefingLoadout();
-                else if (state.started && !state.gameOver) state.paused = false;
-              }
+              closeSubModalById(openSub);
               SoundFX.lcars();
             } else if (state.started && !state.gameOver && document.getElementById('reward-modal').classList.contains('hidden') && document.getElementById('briefing-modal').classList.contains('hidden')) {
               const pm = document.getElementById('pause-modal');
@@ -12396,6 +12479,15 @@
         };
         window.addEventListener('resize', handleResize);
         window.addEventListener('orientationchange', () => setTimeout(handleResize, 120));
+        // Suspend Web Audio immediately when phone screen locks or app goes to background (major battery saver!)
+        document.addEventListener('visibilitychange', () => {
+          if (SoundFX && SoundFX.ctx) {
+            try {
+              if (document.hidden && SoundFX.ctx.state === 'running') SoundFX.ctx.suspend();
+              else if (!document.hidden && SoundFX.ctx.state === 'suspended' && !SoundFX.muted) SoundFX.ctx.resume();
+            } catch (e) {}
+          }
+        });
       }
 
       // =====================================================================
@@ -12418,7 +12510,39 @@
           }
         }
         state.radius = Math.max(0, state.radius - dmg);
-        if (state.radius <= MIN_COLLAPSE_R) triggerGameOver(causeText);
+        if (state.radius <= MIN_COLLAPSE_R) {
+          // Death-Run Emergency Subspace Pulse Safeguard (once per sector):
+          // Gives you a fighting second wind with a survivable baseline floor + 2 nearby recovery fissures so you never soft-lock below the last buildings!
+          if (!state.emergencyPulseUsed && !state.sectorExhausted) {
+            state.emergencyPulseUsed = true;
+            let minRemR = 4.2;
+            for (const b of buildings) {
+              if (!b.cleared && b.minR < minRemR) minRemR = b.minR;
+            }
+            const reboundR = clamp(Math.max(4.2, minRemR * 0.72), 4.2, 8.5);
+            state.radius = reboundR;
+            state.visualRadius = reboundR;
+            state.empStunTimer = Math.max(state.empStunTimer || 0, 3.2);
+            state.shake = Math.max(state.shake, 1.1);
+            SoundFX.shear();
+            SoundFX.levelUp();
+            spawnShockwave(state.pos.x, state.pos.y, 0x38bdf8, 62, 0.82);
+            spawnShockwave(state.pos.x, state.pos.y, 0xa855f7, 38, 0.56);
+            // Vaporize incoming torpedoes & open 2 emergency mass fissures nearby!
+            for (let pi = projectiles.length - 1; pi >= 0; pi--) {
+              disposeObject3D(projectiles[pi].mesh);
+              projectiles.splice(pi, 1);
+            }
+            for (let k = 0; k < 2; k++) {
+              const spot = findEnergyFissureSpot();
+              if (spot) spawnEnergyFissure(spot.x, spot.z);
+            }
+            showToast('EMERGENCY SUBSPACE PULSE • SECOND WIND ACTIVATED — ABSORB FISSURES TO REBOUND!', 'high');
+            updateHUD();
+            return;
+          }
+          triggerGameOver(causeText);
+        }
       }
 
       function triggerActiveAbility() {
@@ -12539,16 +12663,7 @@
         const subModals = ['tech-modal', 'anomaly-modal', 'sfx-modal', 'codex-modal', 'loadout-modal', 'starchart-modal'];
         const openSub = subModals.find(isOpen);
         if (openSub) {
-          if (openSub === 'starchart-modal' && state.enforcerFired) {
-            showToast('EVENT HORIZON SHATTERED • SELECT A TARGET WORLD TO WARP OUT!', 'high');
-            return;
-          }
-          if (openSub === 'codex-modal') closeCodexModal();
-          else {
-            document.getElementById(openSub).classList.add('hidden');
-            if (isOpen('briefing-modal')) renderBriefingLoadout();
-            else if (state.started && !state.gameOver) state.paused = false;
-          }
+          closeSubModalById(openSub);
           SoundFX.lcars();
           return;
         }
@@ -12594,16 +12709,7 @@
         const subModals = ['tech-modal', 'anomaly-modal', 'sfx-modal', 'codex-modal', 'loadout-modal', 'starchart-modal'];
         const openSub = subModals.find(isOpen);
         if (openSub) {
-          if (openSub === 'starchart-modal' && state.enforcerFired) {
-            showToast('EVENT HORIZON SHATTERED • SELECT A TARGET WORLD TO WARP OUT!', 'high');
-            return;
-          }
-          if (openSub === 'codex-modal') closeCodexModal();
-          else {
-            document.getElementById(openSub).classList.add('hidden');
-            if (isOpen('briefing-modal')) renderBriefingLoadout();
-            else if (state.started && !state.gameOver) state.paused = false;
-          }
+          closeSubModalById(openSub);
           SoundFX.lcars();
         } else if (isOpen('pause-modal')) {
           closePauseMenu();
@@ -12745,7 +12851,7 @@
             window.toggleGamePause();
           } else if (isOpen('reward-modal')) {
             // D-Pad / L-Stick Left-Right to pick a Mutation card + A to confirm!
-            const cards = Array.from(document.querySelectorAll('#reward-cards button'));
+            const cards = Array.from(document.querySelectorAll('#reward-options button'));
             if (cards.length) {
               gamepadState.dpadRepeatCd = Math.max(0, gamepadState.dpadRepeatCd - dt);
               if (gamepadState.dpadRepeatCd <= 0 && (btnDown(14) || lx < -0.55)) {
@@ -12796,6 +12902,17 @@
 
       function animate(now) {
         requestAnimationFrame(animate);
+        // Zero GPU/CPU battery burn when backgrounded or phone screen is off!
+        if (document.hidden) {
+          lastTime = now;
+          return;
+        }
+        const active = state.started && !state.paused && !state.gameOver;
+        // Mobile Battery Saver: cap 120Hz phone screens to silky 45 FPS in gameplay & 12 FPS while reading menus/paused!
+        if (IS_MOBILE_GPU) {
+          const minFrameMs = active ? 22 : 82;
+          if ((now - lastTime) < minFrameMs) return;
+        }
         const dt = Math.min(0.05, (now - lastTime) / 1000);
         lastTime = now;
 
@@ -12872,7 +12989,6 @@
           if (sizeWarnTimer <= 0) document.getElementById('size-warning').classList.add('hidden');
         }
 
-        const active = state.started && !state.paused && !state.gameOver;
         pollGamepad(dt, active);
         SoundFX.updateLoops(dt, active, state.radius, Math.hypot(state.vel.x, state.vel.y));
 
@@ -13805,15 +13921,16 @@
               recordCodex('obj_fissure', 1);
               const risaMult = hasPassivePower('pwr_risa') ? 2.0 : 1.0;
               const recoveryCap = isFinite(smallestRemainingMinR) ? (smallestRemainingMinR + 0.65) : MAX_RADIUS;
+              const fissShards = state.sectorFissuresEaten <= 4 ? 1 : 0;
               if (state.radius < recoveryCap) {
                 const boost = Math.min(0.85 * risaMult, recoveryCap - state.radius);
                 state.radius = Math.min(MAX_RADIUS, state.radius + boost);
                 if (state.radius > state.peakRadius) state.peakRadius = state.radius;
-                addScore(35, 1, true);
+                if (fissShards > 0) addScore(35, fissShards, true);
               } else {
                 // Anti-exploit cap: already large enough for remaining buildings -> tiny bonus only!
                 state.radius = Math.min(MAX_RADIUS, state.radius + 0.06 * risaMult);
-                addScore(35, 1, true);
+                if (fissShards > 0) addScore(35, fissShards, true);
               }
               checkDirectives();
             } else if (f.life <= 0) {
@@ -13823,14 +13940,15 @@
             }
           }
 
-          // Orbital Dilithium / Chroniton / Neutronium Meteors (Active throughout the sector; stops spawning once all buildings are cleared!)
+          // Orbital Dilithium / Chroniton / Neutronium Meteors (finite 6 per sector to stop "leave 1 building" infinite growth farming!)
           if (typeof state.meteorSpawnTimer !== 'number') state.meteorSpawnTimer = 10.0;
           state.meteorSpawnTimer -= dt;
           const activeMeteorCount = meteors.filter(m => m.active).length;
-          if (!state.sectorExhausted && (!allBuildingsCleared || needBossAntiSoftlock) && state.meteorSpawnTimer <= 0 && activeMeteorCount < 4) {
+          if (!state.sectorExhausted && (!allBuildingsCleared || needBossAntiSoftlock) && ((state.sectorMeteorsSpawned || 0) < 6 || stuckBelowSmallest) && state.meteorSpawnTimer <= 0 && activeMeteorCount < 4) {
             const mSpot = findMeteorLandingSpot();
             if (mSpot) {
               spawnOrbitalMeteor(mSpot.x, mSpot.z);
+              state.sectorMeteorsSpawned = (state.sectorMeteorsSpawned || 0) + 1;
               state.meteorSpawnTimer = 18.0 + Math.random() * 10.0;
             } else {
               state.meteorSpawnTimer = 5.0;
@@ -14569,11 +14687,12 @@
             }
           }
 
-          // Cross-Map High-Value Armored Dilithium Convoys (stops spawning once 100% of buildings are cleared!)
+          // Cross-Map High-Value Armored Dilithium Convoys (finite max 3 per sector — prevents "leave 1 building" infinite Shard farming!)
           if (typeof state.convoySpawnTimer !== 'number') state.convoySpawnTimer = 22.0;
           state.convoySpawnTimer -= dt;
-          if (!allBuildingsCleared && !state.sectorExhausted && state.convoySpawnTimer <= 0 && convoys.length < 1) {
+          if (!allBuildingsCleared && !state.sectorExhausted && (state.sectorConvoysSpawned || 0) < 3 && state.convoySpawnTimer <= 0 && convoys.length < 1) {
             spawnDilithiumConvoy();
+            state.sectorConvoysSpawned = (state.sectorConvoysSpawned || 0) + 1;
             state.convoySpawnTimer = 38.0 + Math.random() * 14.0;
           }
           for (let i = convoys.length - 1; i >= 0; i--) {
@@ -15331,9 +15450,9 @@
             }
           }
 
-          // Random Starship Warp-In Reinforcements (halts automatically once sector buildings & directives are exhausted!)
+          // Random Starship Warp-In Reinforcements (finite max 8 per sector — stops "leave 1 building" infinite starship farming!)
           const maxSectorShips = Math.min(4, Math.max(2, 1 + Math.floor(state.sector / 2)));
-          if (!state.sectorExhausted && !(allBuildingsCleared && allDirectivesDone) && enemyShips.length < maxSectorShips) {
+          if (!state.sectorExhausted && !(allBuildingsCleared && allDirectivesDone) && (state.sectorShipsSpawned || 0) < 8 && enemyShips.length < maxSectorShips) {
             if (state.warpReinforceTimer <= 0) {
               state.warpReinforceTimer = 14 + Math.random() * 14;
             } else {
@@ -15342,6 +15461,7 @@
                 const fleet = (currentBiome && currentBiome.fleet && currentBiome.fleet.length) ? currentBiome.fleet : ['ent_tos', 'defiant', 'voyager', 'entd'];
                 const nextId = fleet[Math.floor(Math.random() * fleet.length)];
                 spawnEnemyShip(nextId, Math.random() * Math.PI * 2, true);
+                state.sectorShipsSpawned = (state.sectorShipsSpawned || 0) + 1;
                 state.warpReinforceTimer = enemyShips.length < maxSectorShips ? (16 + Math.random() * 14) : 0;
               }
             }
