@@ -16,9 +16,10 @@ A 3D Star Trek world-devouring anomaly action-roguelite built with Three.js, Tai
 
 ## What's New (Plain-English Summary)
 
-### v1.0.17 — Harder-Hitting Flagships & Clean Minimal PC HUD
+### v1.0.17 — Harder-Hitting Flagships, Clean Minimal PC HUD & Uncut Star Trek HUD Labels
 - **Harder-Hitting Flagship Bosses**: Boosted Flagship weapon damage from `1.18×` up to **`1.65×`** standard starships, upgraded their heavy torpedoes (`1.35×` impact, larger glowing warheads, wider shockwaves, stronger hit shake), and added a thicker triple-strand capital phaser lance so Flagship volleys feel genuinely formidable.
 - **Decluttered PC Desktop HUD**: Removed the 5 bottom-right menu buttons (`MAP`, `POWERS`, `TECH`, `STYLES`, `SFX`) on PC as well—keeping all 5 neatly inside the Pause Menu (`Esc` / `P`) while showing your live **Chroniton Shards (`◆`)** pill cleanly in the top bar across every device.
+- **Full Uncut Rank Title & Star Trek Labels**: Widened the top LCARS bar so long anomaly rank titles (like `LEVEL: CELESTIAL DEVOURER`) always display completely with zero `...` cutoff, and replaced the out-of-theme `"VOXELS"` label beneath your score with **`MASS SCORE`** (plus scrubbed `"voxel"` from the Main Menu description).
 
 ### v1.0.16 — Expanded 8-Node Tech Tree, Horizontal Starship Siphon Reach, Power-Ranked Style Shop & Directive Payout Rebalance
 - **Expanded 8-Node Chroniton Tech Tree (68 Total Ranks)**: Replaced the old 5-node tree with 8 deep permanent upgrades:

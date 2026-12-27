@@ -4,9 +4,10 @@ All notable updates written in plain English so anyone can see what changed and 
 
 ---
 
-## v1.0.17 — Harder-Hitting Flagships & Clean Minimal PC HUD
+## v1.0.17 — Harder-Hitting Flagships, Clean Minimal PC HUD & Uncut Star Trek HUD Labels
 - **Heavier Flagship Weapon Firepower**: Raised Flagship Boss base weapon damage from `1.18×` to `1.65×` standard starships (for both fresh spawns and resumed saves), upgraded Flagship torpedoes (`1.35×` damage, `1.45×` warhead scale, larger `18m` shockwave & stronger hit shake), and added a triple-strand heavy phaser lance visual.
 - **Minimal PC Desktop HUD Parity**: Hid the 5 bottom-right menu buttons (`MAP`, `POWERS`, `TECH`, `STYLES`, `SFX`) on PC desktop too (accessible anytime via Pause Menu `Esc` / `P`) and displayed the live Chroniton Shards pill (`◆`) in the top bar on PC as well as mobile.
+- **Uncut Top-Bar Rank Title & Theme-Consistent Labels**: Widened `.lcars-top-accent` (`max-w-[62rem]`) and removed rank truncation on desktop so long titles like `LEVEL: CELESTIAL DEVOURER` never clip with ellipses, and replaced `"VOXELS"` with **`MASS SCORE`** (plus removed `"voxel"` from the Main Menu blurb).
 
 ## v1.0.16 — Expanded 8-Node Tech Tree, Horizontal Starship Siphon Reach, Power-Ranked Style Shop & Directive Payout Rebalance
 - **In-Run Orbital Gravity Well + Tech Tree Horizontal Siphon Reach (`0/8`)**: Kept **Orbital Gravity Well** as an in-run Level-Up perk to unlock vertical ship devouring, while turning the Tech Tree node into **Orbital Siphon Reach (`0/8`)**, extending horizontal starship & flagship capture reach by `+4.5m` per rank (up to `+36m` standoff snare + tether pull boost) and extending cloak disruption reach.
