@@ -16,6 +16,12 @@ A 3D Star Trek world-devouring anomaly action-roguelite built with Three.js, Tai
 
 ## What's New (Plain-English Summary)
 
+### v1.0.20 — 3D Energy Silo Explosions, Darker Flagship Smoke & Between-World Upgrade Menus
+- **3D Energy Silo Explosion Animation**: Whenever an Energy Silo is destroyed at range by a perk or ability (**Klingon Disruptor Aftershock**, **Subspace Shear**, **Obsidian EMP Blast**, or **Pah-Wraith Fire Cave**) instead of devoured, it now erupts in a vivid 3D plasma fireball with a bright white-gold core flash, flying radial sparks, rising dark smoke, and twin shockwaves instead of simply disappearing.
+- **Darker, Thicker Flagship Damage Smoke**: Upgraded Flagship hull smoke plumes to deep charcoal-black soot with much higher opacity, wider billowing scale, and longer trails—making damaged Flagships (including cloaked stealth Flagships leaking smoke after their first escape!) much easier to spot across every planet.
+- **Between-World Upgrade & Style Menus**: Added direct **TECH TREE**, **STYLES**, and **LOADOUT** buttons to both the **Galactic Star Chart** and the **Pre-World Sector Briefing** with smart **`← BACK TO STAR CHART`** / **`← BACK TO BRIEFING`** return navigation—so you can spend Shards on upgrades and swap Anomaly Styles between planets right before breaching!
+- **Smooth Enforcer Countdown Continuity**: Finishing your last objective during an active 30-second Enforcer countdown now lets the remaining clock tick down naturally instead of abruptly snapping to a second 10-second Red Alert popup.
+
 ### v1.0.19 — Removed Accidental Reset Tech Button
 - **Protected Permanent Upgrades**: Removed the **RESET TECH** button from the Chroniton Tech Tree modal altogether so you can never accidentally wipe your permanent upgrades or lose spent Chroniton Shards.
 

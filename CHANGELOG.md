@@ -4,6 +4,12 @@ All notable updates written in plain English so anyone can see what changed and 
 
 ---
 
+## v1.0.20 — 3D Energy Silo Explosions, Darker Flagship Smoke & Between-World Upgrade Menus
+- **3D Energy Silo Fireball Explosions (`spawnEnergySiloExplosion`)**: Added an expanding 3D plasma fireball, white-gold core flash, radial flying sparks, rising dark smoke plume, and twin shockwaves whenever an Energy Silo is destroyed remotely by **Klingon Disruptor Aftershock**, **Subspace Shear**, **Obsidian EMP Blast**, or **Pah-Wraith Fire Cave**.
+- **Darker & More Prominent Flagship Smoke**: Darkened hull smoke sprites to deep charcoal-black (`0x05070c`–`0x161b26`), boosted opacity (`0.92`), enlarged plume scale & linger time, and increased cloaked-Flagship smoke trail visibility.
+- **Between-World Menus on Star Chart & Pre-World Briefing**: Added **TECH TREE** and **STYLES** buttons directly inside `#starchart-modal` and `#briefing-modal` (layered at `z-50`) with clean `← BACK TO STAR CHART` / `← BACK TO BRIEFING` return navigation and instant pre-breach stat sync.
+- **Smooth Enforcer Countdown Continuity**: Removed the abrupt 10-second clock snap and duplicate Red Alert popup when completing the final objective during an active 30-second Enforcer countdown; the remaining time now counts down smoothly without jumping.
+
 ## v1.0.19 — Removed Reset Tech Button
 - **Removed `RESET TECH` Button**: Removed `#btn-tech-reset` and its handler from the Chroniton Tech Tree modal to eliminate accidental upgrade wipes without refund.
 

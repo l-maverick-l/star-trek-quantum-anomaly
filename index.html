@@ -672,7 +672,11 @@
               <div class="font-display text-[10px] font-black tracking-widest text-emerald-300">PRE-WARP BUFF LOADOUT &bull; CHOOSE ACTIVE &amp; PASSIVES</div>
               <div id="brief-style-perk" class="mt-0.5 text-[10px] text-amber-200/95"></div>
             </div>
-            <button id="btn-brief-full-loadout" class="rounded-lg border border-purple-400/60 bg-purple-950/65 px-2.5 py-1 font-display text-[9px] font-bold tracking-wider text-purple-200 hover:bg-purple-900/70">ALL POWERS</button>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button id="btn-brief-tech" class="rounded-lg border border-cyan-400/60 bg-cyan-950/70 px-2.5 py-1 font-display text-[9px] font-bold tracking-wider text-cyan-200 hover:bg-cyan-900/75">TECH TREE</button>
+              <button id="btn-brief-styles" class="rounded-lg border border-amber-400/60 bg-amber-950/65 px-2.5 py-1 font-display text-[9px] font-bold tracking-wider text-amber-200 hover:bg-amber-900/70">STYLES</button>
+              <button id="btn-brief-full-loadout" class="rounded-lg border border-purple-400/60 bg-purple-950/65 px-2.5 py-1 font-display text-[9px] font-bold tracking-wider text-purple-200 hover:bg-purple-900/70">ALL POWERS</button>
+            </div>
           </div>
           <div class="mt-2.5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
             <div class="rounded-lg border border-emerald-400/30 bg-slate-950/65 p-2">
@@ -782,8 +786,10 @@
 
       <div class="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-2.5">
         <span id="sc-sector-bonus" class="text-[10px] font-semibold text-amber-300">Select any unlocked star system to chart your conquest path.</span>
-        <div class="flex items-center gap-2">
-          <button id="btn-sc-open-loadout" class="rounded-xl border border-purple-400/60 bg-purple-950/80 px-3.5 py-2 font-display text-[10px] font-extrabold tracking-wider text-purple-200 transition hover:bg-purple-800/80">SINGULARITY LOADOUT</button>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button id="btn-sc-open-tech" class="rounded-xl border border-cyan-400/60 bg-cyan-950/80 px-3 py-2 font-display text-[10px] font-extrabold tracking-wider text-cyan-200 transition hover:bg-cyan-800/80">TECH TREE</button>
+          <button id="btn-sc-open-styles" class="rounded-xl border border-amber-400/60 bg-amber-950/80 px-3 py-2 font-display text-[10px] font-extrabold tracking-wider text-amber-200 transition hover:bg-amber-800/80">STYLES</button>
+          <button id="btn-sc-open-loadout" class="rounded-xl border border-purple-400/60 bg-purple-950/80 px-3 py-2 font-display text-[10px] font-extrabold tracking-wider text-purple-200 transition hover:bg-purple-800/80">LOADOUT</button>
           <button id="btn-starchart-close" class="shrink-0 rounded-xl border border-slate-500/60 bg-slate-800/90 px-4 py-2 text-[10px] font-extrabold tracking-wider text-slate-200 transition hover:bg-slate-700">CLOSE</button>
         </div>
       </div>
@@ -887,7 +893,7 @@
   </div>
 
   <!-- Anomaly Styles Modal -->
-  <div id="anomaly-modal" class="safe-overlay pointer-events-auto fixed inset-0 z-40 hidden flex items-center justify-center bg-slate-950/75 backdrop-blur-sm">
+  <div id="anomaly-modal" class="safe-overlay pointer-events-auto fixed inset-0 z-50 hidden flex items-center justify-center bg-slate-950/75 backdrop-blur-sm">
     <div class="lcars-card flex max-h-[86dvh] w-full max-w-2xl flex-col rounded-2xl border-cyan-400/70 p-4 shadow-[0_0_45px_rgba(56,189,248,0.32)] sm:p-5">
       <div class="mb-3 flex items-start justify-between gap-3">
         <div>
@@ -956,7 +962,7 @@
   </div>
 
   <!-- Chroniton Tech Tree Modal -->
-  <div id="tech-modal" class="safe-overlay pointer-events-auto fixed inset-0 z-40 hidden flex items-center justify-center bg-slate-950/75 backdrop-blur-sm">
+  <div id="tech-modal" class="safe-overlay pointer-events-auto fixed inset-0 z-50 hidden flex items-center justify-center bg-slate-950/75 backdrop-blur-sm">
     <div class="lcars-card flex max-h-[86dvh] w-full max-w-xl flex-col rounded-2xl border-purple-400/70 p-4 shadow-[0_0_45px_rgba(168,85,247,0.32)] sm:p-5">
       <div class="mb-3 flex items-start justify-between gap-3">
         <div>
@@ -4172,6 +4178,7 @@
       const shockwaves = [];
       const warpStreaks = [];
       const hullDamagePuffs = [];
+      const siloExplosions = [];
       let planetaryEnforcer = null;
 
       // Touch & virtual thumbstick state (supports simultaneous Left-Thumb Steer + Right-Thumb/Top-Swipe Lateral Camera Rotate!)
@@ -4884,6 +4891,7 @@
         for (const sw of shockwaves) disposeObject3D(sw.mesh);
         for (const ws of warpStreaks) disposeObject3D(ws.group);
         for (const hp of hullDamagePuffs) disposeObject3D(hp.sprite);
+        for (const ex of siloExplosions) disposeObject3D(ex.group);
         if (planetaryEnforcer) {
           disposeObject3D(planetaryEnforcer.mesh);
           disposeObject3D(planetaryEnforcer.shadowDisc);
@@ -4929,6 +4937,7 @@
         shockwaves.length = 0;
         warpStreaks.length = 0;
         hullDamagePuffs.length = 0;
+        siloExplosions.length = 0;
         voxelInst.count = 0;
         if (voxelGlowInst) voxelGlowInst.count = 0;
         solidVoxelCount = 0;
@@ -9085,34 +9094,81 @@
         warpStreaks.push({ group, outerMat, coreMat, flashSphere, flashMat, t: 0, dur: 1.05 });
       }
 
-      function spawnHullDamagePuff(x, y, z, kind = 'smoke', scale = 1.0) {
-        const maxPuffs = IS_MOBILE_GPU ? 24 : 52;
-        if (hullDamagePuffs.length >= maxPuffs) return;
+      function spawnHullDamagePuff(x, y, z, kind = 'smoke', scale = 1.0, force = false) {
+        const maxPuffs = IS_MOBILE_GPU ? 34 : 72;
+        if (!force && hullDamagePuffs.length >= maxPuffs) return;
         const isSpark = kind === 'spark';
         const col = isSpark
-          ? (Math.random() < 0.65 ? 0xf97316 : (Math.random() < 0.5 ? 0xfef08a : 0x38bdf8))
-          : (Math.random() < 0.72 ? 0x1e293b : 0x475569);
+          ? (Math.random() < 0.62 ? 0xf97316 : (Math.random() < 0.5 ? 0xfef08a : 0x38bdf8))
+          : (Math.random() < 0.65 ? 0x05070c : (Math.random() < 0.5 ? 0x0b0f19 : 0x161b26));
         const mat = new THREE.SpriteMaterial({
           map: sharedGlowTex,
           color: col,
           transparent: true,
-          opacity: isSpark ? 0.95 : 0.62,
+          opacity: isSpark ? 0.98 : 0.92,
           blending: isSpark ? THREE.AdditiveBlending : THREE.NormalBlending,
           depthWrite: false
         });
         const sprite = new THREE.Sprite(mat);
         sprite.position.set(x, y, z);
-        const baseSc = (isSpark ? (1.15 + Math.random() * 1.1) : (2.2 + Math.random() * 1.8)) * scale;
+        const baseSc = (isSpark ? (1.25 + Math.random() * 1.15) : (3.4 + Math.random() * 2.2)) * scale;
         sprite.scale.set(baseSc, baseSc, 1);
         scene.add(sprite);
         hullDamagePuffs.push({
           sprite, mat, isSpark, baseSc,
-          vx: (Math.random() - 0.5) * (isSpark ? 11.5 : 2.8),
-          vy: isSpark ? (2.5 + Math.random() * 6.5) : (2.4 + Math.random() * 2.2),
-          vz: (Math.random() - 0.5) * (isSpark ? 11.5 : 2.8),
+          vx: (Math.random() - 0.5) * (isSpark ? 13.5 : 3.2),
+          vy: isSpark ? (3.2 + Math.random() * 7.2) : (2.6 + Math.random() * 2.4),
+          vz: (Math.random() - 0.5) * (isSpark ? 13.5 : 3.2),
           t: 0,
-          dur: isSpark ? (0.32 + Math.random() * 0.24) : (1.15 + Math.random() * 0.55)
+          dur: isSpark ? (0.36 + Math.random() * 0.28) : (1.55 + Math.random() * 0.72)
         });
+      }
+
+      // Dedicated 3D Energy Silo Explosion Animation (expanding plasma fireball, white-hot core flash, flying sparks & rising smoke!)
+      function spawnEnergySiloExplosion(x, z, accentHex = 0xf97316) {
+        if (siloExplosions.length >= 16) {
+          const old = siloExplosions.shift();
+          disposeObject3D(old.group);
+        }
+        const grp = new THREE.Group();
+        grp.position.set(x, 2.2, z);
+        const geo = sharedTorpGeo || new THREE.SphereGeometry(0.95, 10, 8);
+        const outerMat = new THREE.MeshBasicMaterial({
+          color: accentHex,
+          transparent: true,
+          opacity: 0.92,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false
+        });
+        const outerBall = new THREE.Mesh(geo, outerMat);
+        outerBall.scale.setScalar(1.1);
+        grp.add(outerBall);
+        const coreMat = new THREE.MeshBasicMaterial({
+          color: 0xfef9c3,
+          transparent: true,
+          opacity: 0.98,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false
+        });
+        const coreBall = new THREE.Mesh(geo, coreMat);
+        coreBall.scale.setScalar(0.7);
+        grp.add(coreBall);
+        scene.add(grp);
+        siloExplosions.push({ group: grp, outerBall, outerMat, coreBall, coreMat, t: 0, dur: 0.48 });
+
+        // Radial flying plasma sparks & rising dark soot plume
+        const sparkCnt = IS_MOBILE_GPU ? 5 : 8;
+        const smokeCnt = IS_MOBILE_GPU ? 2 : 4;
+        for (let k = 0; k < sparkCnt; k++) {
+          spawnHullDamagePuff(x + (Math.random() - 0.5) * 2.2, 1.8 + Math.random() * 1.4, z + (Math.random() - 0.5) * 2.2, 'spark', 1.15, true);
+        }
+        for (let k = 0; k < smokeCnt; k++) {
+          spawnHullDamagePuff(x + (Math.random() - 0.5) * 2.0, 2.2 + Math.random() * 1.5, z + (Math.random() - 0.5) * 2.0, 'smoke', 0.95, true);
+        }
+        spawnShockwave(x, z, accentHex, 18, 0.44);
+        spawnShockwave(x, z, 0xfef08a, 11, 0.28);
+        SoundFX.explosion();
+        state.shake = Math.max(state.shake, 0.36);
       }
 
       function syncFlagshipHullBreaches(s, tSec) {
@@ -11865,19 +11921,23 @@
 
       let modalReturnTarget = null; // 'pause' when opened from Pause Menu so closing returns directly to Pause!
       function syncSubModalBackLabels() {
-        const toPause = (modalReturnTarget === 'pause');
+        const backLabel = modalReturnTarget === 'pause'
+          ? '← BACK TO PAUSE'
+          : (modalReturnTarget === 'briefing'
+            ? '← BACK TO BRIEFING'
+            : (modalReturnTarget === 'starchart' ? '← BACK TO STAR CHART' : null));
         const mapBtn = document.getElementById('btn-starchart-close');
-        if (mapBtn) mapBtn.textContent = toPause ? '← BACK TO PAUSE' : 'CLOSE';
+        if (mapBtn) mapBtn.textContent = modalReturnTarget === 'pause' ? '← BACK TO PAUSE' : 'CLOSE';
         const ldBtn = document.getElementById('btn-loadout-close');
-        if (ldBtn) ldBtn.textContent = toPause ? '← BACK TO PAUSE' : 'CLOSE';
+        if (ldBtn) ldBtn.textContent = backLabel || 'CLOSE';
         const cdBtn = document.getElementById('btn-codex-close');
-        if (cdBtn) cdBtn.textContent = toPause ? '← BACK TO PAUSE' : 'CLOSE';
+        if (cdBtn) cdBtn.textContent = backLabel || 'CLOSE';
         const anBtn = document.getElementById('btn-anomaly-close');
-        if (anBtn) anBtn.textContent = toPause ? '← BACK TO PAUSE' : (state.started ? 'RESUME RUN' : 'CLOSE');
+        if (anBtn) anBtn.textContent = backLabel || (state.started ? 'RESUME RUN' : 'CLOSE');
         const sfxBtn = document.getElementById('btn-sfx-close');
-        if (sfxBtn) sfxBtn.textContent = toPause ? '← BACK TO PAUSE' : (state.started ? 'RESUME RUN' : 'CLOSE');
+        if (sfxBtn) sfxBtn.textContent = backLabel || (state.started ? 'RESUME RUN' : 'CLOSE');
         const techBtn = document.getElementById('btn-tech-close');
-        if (techBtn) techBtn.textContent = toPause ? '← BACK TO PAUSE' : (state.started ? 'RESUME RUN' : 'CLOSE');
+        if (techBtn) techBtn.textContent = backLabel || (state.started ? 'RESUME RUN' : 'CLOSE');
       }
       function closeSubModalById(modalId) {
         if (modalId === 'starchart-modal' && state.enforcerFired) {
@@ -11891,9 +11951,21 @@
         const el = document.getElementById(modalId);
         if (el) el.classList.add('hidden');
         const briefVisible = !document.getElementById('briefing-modal').classList.contains('hidden');
-        if (briefVisible) {
+        const chartVisible = !document.getElementById('starchart-modal').classList.contains('hidden');
+        if (modalReturnTarget === 'briefing' || briefVisible) {
           modalReturnTarget = null;
+          // Sync newly purchased Subspace Seed / Warp Slipstream / Style perks right before breaching!
+          const minSeedR = 4.0 + (tech.startSize || 0) * 0.25;
+          if (state.clearedBuildings === 0 && state.radius < minSeedR) {
+            state.radius = minSeedR;
+            state.visualRadius = minSeedR;
+          }
           renderBriefingLoadout();
+          updateHUD();
+        } else if (modalReturnTarget === 'starchart' || chartVisible) {
+          modalReturnTarget = null;
+          document.getElementById('starchart-modal').classList.remove('hidden');
+          updateHUD();
         } else if (modalReturnTarget === 'pause' && state.started && !state.gameOver) {
           modalReturnTarget = null;
           openPauseMenu();
@@ -12194,32 +12266,33 @@
         document.getElementById('btn-restart-run').addEventListener('click', () => restartRun(true));
         document.getElementById('btn-pause-restart').addEventListener('click', () => openRunConfirmModal('restart'));
 
-        const openTech = (fromPause = false) => {
-          modalReturnTarget = (fromPause === true) ? 'pause' : null;
+        const resolveReturnTarget = (src) => (src === true ? 'pause' : (typeof src === 'string' ? src : null));
+        const openTech = (fromSrc = false) => {
+          modalReturnTarget = resolveReturnTarget(fromSrc);
           syncSubModalBackLabels();
           SoundFX.init(); SoundFX.lcars(); resetTouchInput();
           document.getElementById('pause-modal').classList.add('hidden');
           state.paused = true; renderTechModal();
           document.getElementById('tech-modal').classList.remove('hidden');
         };
-        const openAnomaly = (fromPause = false) => {
-          modalReturnTarget = (fromPause === true) ? 'pause' : null;
+        const openAnomaly = (fromSrc = false) => {
+          modalReturnTarget = resolveReturnTarget(fromSrc);
           syncSubModalBackLabels();
           SoundFX.init(); SoundFX.lcars(); resetTouchInput();
           document.getElementById('pause-modal').classList.add('hidden');
           state.paused = true; renderAnomalyModal();
           document.getElementById('anomaly-modal').classList.remove('hidden');
         };
-        const openSfx = (fromPause = false) => {
-          modalReturnTarget = (fromPause === true) ? 'pause' : null;
+        const openSfx = (fromSrc = false) => {
+          modalReturnTarget = resolveReturnTarget(fromSrc);
           syncSubModalBackLabels();
           SoundFX.init(); SoundFX.lcars(); resetTouchInput();
           document.getElementById('pause-modal').classList.add('hidden');
           state.paused = true; renderSfxModal();
           document.getElementById('sfx-modal').classList.remove('hidden');
         };
-        const openCodex = (fromPause = false) => {
-          modalReturnTarget = (fromPause === true) ? 'pause' : null;
+        const openCodex = (fromSrc = false) => {
+          modalReturnTarget = resolveReturnTarget(fromSrc);
           syncSubModalBackLabels();
           SoundFX.init(); SoundFX.lcars(); resetTouchInput();
           document.getElementById('pause-modal').classList.add('hidden');
@@ -12230,11 +12303,12 @@
           if (!codexRafId) tickCodexViewer();
         };
 
-        const openLoadout = (fromPause = false) => {
-          modalReturnTarget = (fromPause === true) ? 'pause' : null;
+        const openLoadout = (fromSrc = false) => {
+          modalReturnTarget = resolveReturnTarget(fromSrc);
           syncSubModalBackLabels();
           SoundFX.init(); SoundFX.lcars(); resetTouchInput();
-          ['pause-modal', 'starchart-modal'].forEach(id => document.getElementById(id).classList.add('hidden'));
+          document.getElementById('pause-modal').classList.add('hidden');
+          if (modalReturnTarget !== 'starchart') document.getElementById('starchart-modal').classList.add('hidden');
           state.paused = true;
           renderLoadoutModal();
           document.getElementById('loadout-modal').classList.remove('hidden');
@@ -12260,7 +12334,11 @@
         document.getElementById('btn-menu-loadout').addEventListener('click', () => openLoadout(false));
         document.getElementById('btn-pause-loadout').addEventListener('click', () => openLoadout(true));
         document.getElementById('btn-hud-loadout').addEventListener('click', () => openLoadout(false));
-        document.getElementById('btn-sc-open-loadout').addEventListener('click', () => openLoadout(modalReturnTarget === 'pause'));
+        document.getElementById('btn-sc-open-tech').addEventListener('click', () => openTech('starchart'));
+        document.getElementById('btn-sc-open-styles').addEventListener('click', () => openAnomaly('starchart'));
+        document.getElementById('btn-sc-open-loadout').addEventListener('click', () => openLoadout('starchart'));
+        document.getElementById('btn-brief-tech').addEventListener('click', () => openTech('briefing'));
+        document.getElementById('btn-brief-styles').addEventListener('click', () => openAnomaly('briefing'));
         document.getElementById('btn-loadout-close').addEventListener('click', () => {
           SoundFX.lcars();
           closeSubModalById('loadout-modal');
@@ -12683,7 +12761,7 @@
             if (Math.hypot(wc.x - state.pos.x, wc.z - state.pos.y) < 68) {
               wc.active = false; wc.mesh.visible = false;
               recordCodex('prop_warpcore', 1);
-              spawnShockwave(wc.x, wc.z, 0xfb923c, 22, 0.5);
+              spawnEnergySiloExplosion(wc.x, wc.z, 0xfb923c);
               addScore(150, 3, true);
             }
           }
@@ -13170,7 +13248,7 @@
                 if (Math.hypot(wc.x - state.pos.x, wc.z - state.pos.y) < fireR + 2.5) {
                   wc.active = false; wc.mesh.visible = false;
                   recordCodex('prop_warpcore', 1);
-                  spawnShockwave(wc.x, wc.z, 0xf97316, 20, 0.45);
+                  spawnEnergySiloExplosion(wc.x, wc.z, 0xf97316);
                   addScore(150, 3, true);
                 }
               }
@@ -13334,10 +13412,8 @@
                     wc.active = false;
                     wc.mesh.visible = false;
                     recordCodex('prop_warpcore', 1);
-                    SoundFX.explosion();
                     state.shake = Math.max(state.shake, 0.72);
-                    spawnShockwave(wc.x, wc.z, 0xa855f7, 28, 0.7);
-                    spawnShockwave(wc.x, wc.z, 0xfbbf24, 18, 0.48);
+                    spawnEnergySiloExplosion(wc.x, wc.z, 0xa855f7);
                     addScore(150, 3, true);
                   }
                 }
@@ -13461,7 +13537,7 @@
                     if (wc.active && Math.hypot(wc.x - b.x, wc.z - b.z) < 26) {
                       wc.active = false; wc.mesh.visible = false;
                       recordCodex('prop_warpcore', 1);
-                      spawnShockwave(wc.x, wc.z, 0x22c55e, 18, 0.4);
+                      spawnEnergySiloExplosion(wc.x, wc.z, 0x22c55e);
                       addScore(150, 3, true);
                     }
                   }
@@ -13855,13 +13931,9 @@
             }
           }
 
-          // If player finishes all remaining objectives during the 30s window, seal sector & tighten countdown to <= 10s
+          // If player finishes all remaining objectives during the 30s window, seal post-clear spawns while letting the existing 30s clock finish smoothly!
           if (state.enforcerInbound && !state.sectorExhausted && !hasPendingObjectives) {
             state.sectorExhausted = true;
-            if (state.sectorCollapseTimer > 10.0) {
-              state.sectorCollapseTimer = 10.0;
-              showToast(`ALL OBJECTIVES COMPLETE • ENFORCER INBOUND IN 10s — WARP OUT NOW!`, 'redAlert');
-            }
           }
 
           if (state.enforcerInbound) {
@@ -15009,12 +15081,12 @@
                 s.dmgSmokeTimer = (s.dmgSmokeTimer || 0) - dt;
                 if (s.dmgSmokeTimer <= 0) {
                   const cloakedLeak = Boolean(s.canCloak && (s.cloaked || (s.cloakAmt || 0) > 0.35));
-                  s.dmgSmokeTimer = (IS_MOBILE_GPU ? 0.24 : 0.14) * (1.42 - dmgSeverity * 0.80) * (cloakedLeak ? 0.85 : 1.0);
-                  const brOff = (Math.random() - 0.5) * (3.2 * (s.cls.scale * 0.55));
-                  const brOffZ = (Math.random() - 0.5) * (3.2 * (s.cls.scale * 0.55));
-                  spawnHullDamagePuff(s.x + brOff, s.y + 1.6, s.z + brOffZ, 'smoke', (0.95 + dmgSeverity * 0.78) * (cloakedLeak ? 1.18 : 1.0));
-                  if (Math.random() < (cloakedLeak ? 0.68 : (0.45 + dmgSeverity * 0.4))) {
-                    spawnHullDamagePuff(s.x + brOff, s.y + 1.4, s.z + brOffZ, 'spark', (0.85 + dmgSeverity * 0.65) * (cloakedLeak ? 1.12 : 1.0));
+                  s.dmgSmokeTimer = (IS_MOBILE_GPU ? 0.19 : 0.11) * (1.35 - dmgSeverity * 0.75) * (cloakedLeak ? 0.80 : 1.0);
+                  const brOff = (Math.random() - 0.5) * (3.4 * (s.cls.scale * 0.55));
+                  const brOffZ = (Math.random() - 0.5) * (3.4 * (s.cls.scale * 0.55));
+                  spawnHullDamagePuff(s.x + brOff, s.y + 1.8, s.z + brOffZ, 'smoke', (1.15 + dmgSeverity * 0.85) * (cloakedLeak ? 1.32 : 1.0));
+                  if (Math.random() < (cloakedLeak ? 0.72 : (0.50 + dmgSeverity * 0.4))) {
+                    spawnHullDamagePuff(s.x + brOff, s.y + 1.5, s.z + brOffZ, 'spark', (0.95 + dmgSeverity * 0.70) * (cloakedLeak ? 1.18 : 1.0));
                   }
                 }
                 s.dmgSparkTimer = (s.dmgSparkTimer || 0) - dt;
@@ -15685,6 +15757,24 @@
             if (k >= 1) {
               disposeObject3D(hp.sprite);
               hullDamagePuffs.splice(i, 1);
+            }
+          }
+
+          // Animate 3D Energy Silo Plasma Fireball Explosions
+          for (let i = siloExplosions.length - 1; i >= 0; i--) {
+            const ex = siloExplosions[i];
+            ex.t += dt;
+            const k = clamp(ex.t / ex.dur, 0, 1);
+            const easeOut = 1 - Math.pow(1 - k, 2.4);
+            ex.outerBall.scale.setScalar(1.1 + easeOut * 6.4);
+            ex.outerMat.opacity = Math.max(0, (1 - k) * 0.92);
+            const coreK = clamp(ex.t / 0.22, 0, 1);
+            ex.coreBall.scale.setScalar(0.8 + Math.sin(coreK * Math.PI) * 3.8);
+            ex.coreMat.opacity = Math.max(0, (1 - coreK) * 0.98);
+            ex.group.position.y = 2.2 + easeOut * 2.0;
+            if (k >= 1) {
+              disposeObject3D(ex.group);
+              siloExplosions.splice(i, 1);
             }
           }
 
