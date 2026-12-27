@@ -259,13 +259,13 @@
       display: none;
     }
 
-    /* Spacious 3-Zone Desktop HUD (>=768px) */
+    /* Spacious 3-Zone Desktop HUD (>=768px) — Menu Buttons Moved to Pause Menu! */
     @media (min-width: 768px) {
       #hud-bottom-dock {
         display: block;
         padding: 0;
       }
-      .hud-mob-shards { display: none; }
+      .hud-mob-shards { display: inline-flex; }
       .hud-area-map {
         position: fixed;
         left: max(0.75rem, env(safe-area-inset-left));
@@ -291,7 +291,7 @@
       .hud-desktop-cam {
         position: fixed;
         right: max(0.75rem, env(safe-area-inset-right));
-        bottom: calc(max(0.75rem, env(safe-area-inset-bottom)) + 3.6rem);
+        bottom: calc(max(0.75rem, env(safe-area-inset-bottom)) + 2.2rem);
       }
       .hud-area-nav {
         position: fixed;
@@ -305,14 +305,7 @@
         align-items: flex-end;
       }
       .hud-nav-row {
-        display: flex;
-        width: auto;
-        gap: 6px;
-      }
-      .hud-nav-row > button {
-        padding-left: 10px;
-        padding-right: 10px;
-        min-height: 26px;
+        display: none !important;
       }
     }
 
@@ -1764,7 +1757,7 @@
             const bossOv = ls.isBoss ? {
               isBoss: true, name: state.bossName || generateBossName(currentBiome.race),
               scale: base.scale * 3.1, minR: 9.2, speed: base.speed * 1.08,
-              fireCd: base.fireCd * 0.84, dmg: base.dmg * 1.18, hasTorp: true, bossMaxHp: ls.bossMaxHp || 3
+              fireCd: base.fireCd * 0.84, dmg: base.dmg * 1.65, hasTorp: true, bossMaxHp: ls.bossMaxHp || 3
             } : null;
             spawnEnemyShip(ls.clsId, 0, false, bossOv);
             const sp = enemyShips[enemyShips.length - 1];
@@ -9328,7 +9321,7 @@
           minR: 9.2,
           speed: base.speed * 1.08,
           fireCd: base.fireCd * 0.84,
-          dmg: base.dmg * 1.18,
+          dmg: base.dmg * 1.65,
           hasTorp: true,
           bossMaxHp: 3
         });
@@ -15531,14 +15524,16 @@
                   s.cloakRipple = 0.72;
                   spawnShockwave(s.x, s.z, s.cls.beamColor || 0x10b981, 7.5, 0.28);
                 }
-                // Fair, size-scaled capital starship weapon damage (dangerous, yet survivable to evade or isolate!)
+                // Fair, size-scaled capital starship weapon damage (Flagships fire noticeably heavier lances & heavy torpedoes!)
                 const scaledDmg = s.cls.dmg * (0.94 + Math.max(0, state.radius - 4.5) * 0.065);
-                if (s.cls.hasTorp && Math.random() < 0.46) {
+                const torpChance = s.isBoss ? 0.52 : 0.46;
+                if (s.cls.hasTorp && Math.random() < torpChance) {
                   SoundFX.torpedo();
                   const torp = new THREE.Mesh(sharedTorpGeo || new THREE.SphereGeometry(0.78, 10, 8), new THREE.MeshBasicMaterial({ color: s.cls.torpColor || 0xf43f5e }));
+                  if (s.isBoss) torp.scale.setScalar(1.45);
                   torp.position.set(s.x, 6.0, s.z);
                   scene.add(torp);
-                  projectiles.push({ mesh: torp, x: s.x, z: s.z, y: 6.0, vx: (dx / d) * 30, vz: (dz / d) * 30, dmg: scaledDmg * 1.22, life: 2.4 });
+                  projectiles.push({ mesh: torp, x: s.x, z: s.z, y: 6.0, vx: (dx / d) * 30, vz: (dz / d) * 30, dmg: scaledDmg * (s.isBoss ? 1.35 : 1.22), isBossTorp: Boolean(s.isBoss), life: 2.4 });
                 } else {
                   SoundFX.phaser();
                   const bCol = s.cls.beamColor || 0xf97316;
@@ -15546,14 +15541,20 @@
                   const pts = [new THREE.Vector3(s.x, s.y, s.z), endPt];
                   const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: bCol }));
                   scene.add(line);
-                  phaserBeams.push({ line, t: 0.34 });
-                  // Hot white-core parallel strand for high-impact starship phaser visual!
+                  phaserBeams.push({ line, t: s.isBoss ? 0.44 : 0.34 });
+                  // Hot white-core parallel strand (+ heavy secondary flare for Flagship capital lances!)
                   const ptsCore = [new THREE.Vector3(s.x, s.y - 0.15, s.z), endPt.clone().add(new THREE.Vector3(0, 0.15, 0))];
                   const lineCore = new THREE.Line(new THREE.BufferGeometry().setFromPoints(ptsCore), new THREE.LineBasicMaterial({ color: 0xfffbeb }));
                   scene.add(lineCore);
-                  phaserBeams.push({ line: lineCore, t: 0.24 });
-                  state.shake = Math.max(state.shake, 0.52);
-                  spawnShockwave(state.pos.x, state.pos.y, bCol, 13, 0.42);
+                  phaserBeams.push({ line: lineCore, t: s.isBoss ? 0.34 : 0.24 });
+                  if (s.isBoss) {
+                    const ptsHeavy = [new THREE.Vector3(s.x + 0.45, s.y + 0.25, s.z + 0.45), endPt.clone().add(new THREE.Vector3(0.35, 0.25, 0.35))];
+                    const lineHeavy = new THREE.Line(new THREE.BufferGeometry().setFromPoints(ptsHeavy), new THREE.LineBasicMaterial({ color: 0xf43f5e }));
+                    scene.add(lineHeavy);
+                    phaserBeams.push({ line: lineHeavy, t: 0.40 });
+                  }
+                  state.shake = Math.max(state.shake, s.isBoss ? 0.82 : 0.52);
+                  spawnShockwave(state.pos.x, state.pos.y, bCol, s.isBoss ? 18 : 13, s.isBoss ? 0.52 : 0.42);
                   applyEnemyDamageToAnomaly(scaledDmg, `${s.cls.name} collapsed your event horizon.`);
                 }
               }
@@ -15621,9 +15622,9 @@
             if (d < state.radius * 0.95) {
               disposeObject3D(p.mesh); projectiles.splice(i, 1);
               SoundFX.torpImpact();
-              state.shake = Math.max(state.shake, 0.6);
-              spawnShockwave(p.x, p.z, 0xf43f5e, 12, 0.4);
-              applyEnemyDamageToAnomaly(p.dmg, 'Photon torpedo detonated your core.');
+              state.shake = Math.max(state.shake, p.isBossTorp ? 0.85 : 0.6);
+              spawnShockwave(p.x, p.z, 0xf43f5e, p.isBossTorp ? 18 : 12, p.isBossTorp ? 0.52 : 0.4);
+              applyEnemyDamageToAnomaly(p.dmg, p.isBossTorp ? 'Flagship heavy torpedo detonated your core.' : 'Photon torpedo detonated your core.');
             } else if (p.life <= 0) {
               disposeObject3D(p.mesh); projectiles.splice(i, 1);
             }
