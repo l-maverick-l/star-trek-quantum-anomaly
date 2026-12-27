@@ -137,3 +137,23 @@ A 3D Star Trek world-devouring anomaly action-roguelite built with Three.js, Tai
 - **Desktop**: `WASD` / Arrow Keys or Left-Click Drag to steer • Middle/Right-Click Drag or `Q`/`E` to orbit 360° • Scroll Wheel to zoom • `Spacebar` for Active Ability • `Esc`/`P` to Pause
 - **Mobile / Tablet (APK)**: Drag lower screen to steer • Swipe upper screen or the **`◀ SWIPE CAM ▶`** bar to rotate camera laterally • Twin-thumb simultaneous steer + rotate • Pinch to zoom
 - **Bluetooth / USB Controller (PC & Android APK)**: Left Stick / D-Pad to steer • Right Stick to orbit/pitch camera (`R3` reset) • `L2/LB` & `R2/RB` zoom • `A/Cross` Active Ability & Confirm • `Y/Triangle` Warp/Ping • `X/Square` Upgrades • `Select` Quadrant Map • `B/Circle` Back • `Start` Pause
+
+## Build an Android update
+
+Install Python 3, JDK 21 with `java` and `javac` on your PATH, Android SDK Platform 36, and Android SDK Build Tools 36.0.0. Set `ANDROID_HOME` to the SDK directory. From the repository root, run the build with the intended version name and a version code higher than the currently published APK. For example, the next version after v1.0.21 (code 22) could be:
+
+```sh
+python3 android/apk.py build --version-name 1.0.22 --version-code 23
+```
+
+The build downloads pinned, checksum-verified copies of Three.js and Tailwind and bundles them with the game. The version flags apply to the packaged manifest. The source manifest and web build stay unchanged. The aligned, unsigned APK goes under `android/build/`.
+
+On the machine that holds the original release keystore, sign the APK with `apksigner` from Build Tools 36.0.0. Use the original release alias if the keystore contains multiple keys. Keep the keystore and its passwords outside the repository.
+
+```sh
+apksigner sign --ks /path/to/release.keystore --out android/build/StarTrekQuantumAnomaly.apk \
+  android/build/StarTrekQuantumAnomaly-1.0.22-23-unsigned.apk
+python3 android/apk.py verify-update /path/to/previous-release.apk android/build/StarTrekQuantumAnomaly.apk
+```
+
+Use the latest published APK as the previous release in that check. The verifier checks package ID, increasing version code, and matching signatures against the published signing certificate. Before uploading the signed APK, install it over the previous release on a test device without uninstalling, then confirm that **Continue Saved Run** and permanent upgrades still work.
