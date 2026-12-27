@@ -1287,15 +1287,15 @@
 
       const ANOMALY_STYLES = [
         { id: 'quantum', name: 'Quantum Rift', era: 'TNG', cost: 0, reqWorlds: 0, c1: '#22d3ee', c2: '#a855f7', c3: '#f59e0b', rim: 0x6b5c4d, desc: 'Classic Federation subspace fissure', perkTitle: 'SUBSPACE HARMONICS', perk: '+12% mutation XP gain from all consumption.' },
-        { id: 'doomsday', name: 'Doomsday Maw', era: 'TOS', cost: 250, reqWorlds: 0, c1: '#f97316', c2: '#ef4444', c3: '#fde047', rim: 0x3f3f46, desc: 'Neutronium planet-killer throat', perkTitle: 'ANTIMATTER CONTAINMENT', perk: 'Volatile Energy Silos deal 0 damage when swallowed (no diameter gain or loss; awards score & Shards).' },
-        { id: 'genesis', name: 'Genesis Wave Rift', era: 'TOS', cost: 400, reqWorlds: 1, c1: '#4ade80', c2: '#22d3ee', c3: '#facc15', rim: 0x3f6212, desc: 'Volatile protomatter detonation', perkTitle: 'BIOMASS OVERGROWTH', perk: '+30% faster diameter growth from structures, crew & Tribbles.' },
-        { id: 'crystalline', name: 'Crystalline Entity', era: 'TNG', cost: 550, reqWorlds: 2, c1: '#e0f2fe', c2: '#38bdf8', c3: '#c084fc', rim: 0x94a3b8, desc: 'Refracting diamond-shard vortex', perkTitle: 'RESONANT SIPHON', perk: '+45% faster starship capture lock & Flagship shield drain.' },
-        { id: 'qgrid', name: 'Q-Continuum Grid', era: 'TNG', cost: 750, reqWorlds: 3, c1: '#f43f5e', c2: '#f59e0b', c3: '#38bdf8', rim: 0x7f1d1d, desc: 'Omnipotent crimson energy lattice', perkTitle: 'Q-SNAP STASIS', perk: 'Every 16s automatically freezes the nearest starship in stasis for 4s.' },
-        { id: 'borg', name: 'Transwarp Conduit', era: 'TNG', cost: 950, reqWorlds: 4, c1: '#22c55e', c2: '#4ade80', c3: '#0f766e', rim: 0x1e293b, desc: 'Emerald Borg collective aperture', perkTitle: 'ADAPTIVE HULL', perk: '-25% incoming damage from all starship, turret & patrol weapons.' },
-        { id: 'wormhole', name: 'Bajoran Wormhole', era: 'DS9', cost: 1150, reqWorlds: 5, c1: '#60a5fa', c2: '#38bdf8', c3: '#fde68a', rim: 0x1e3a8a, desc: 'Celestial Temple prophet vortex', perkTitle: 'PROPHET GRAVITY WELL', perk: '+28% wider gravitational suction pull field.' },
-        { id: 'changeling', name: 'Great Link Pool', era: 'DS9', cost: 1350, reqWorlds: 6, c1: '#f59e0b', c2: '#fbbf24', c3: '#b45309', rim: 0x78350f, desc: 'Golden morphogenic ocean', perkTitle: 'MORPHOGENIC YIELD', perk: '+25% bonus Chroniton Shards from every source.' },
-        { id: 'obsidian', name: 'Obsidian Coil', era: 'DS9', cost: 1600, reqBosses: 2, c1: '#94a3b8', c2: '#f97316', c3: '#475569', rim: 0x27272a, desc: 'Cardassian orbital singularity', perkTitle: 'PHANTOM VELOCITY', perk: '+18% anomaly glide speed & sharp evasive handling.' },
-        { id: 'pahwraith', name: 'Pah-Wraith Fire Cave', era: 'DS9', cost: 2000, reqMirror: 1, c1: '#dc2626', c2: '#ea580c', c3: '#450a0a', rim: 0x450a0a, desc: 'Seething crimson fire chasm', perkTitle: 'FIRE CAVE ERUPTION', perk: 'Every 9s erupts a fiery shockwave cracking nearby Energy Silos & structures.' }
+        { id: 'obsidian', name: 'Obsidian Coil', era: 'DS9', cost: 300, reqWorlds: 0, c1: '#94a3b8', c2: '#f97316', c3: '#475569', rim: 0x27272a, desc: 'Cardassian orbital singularity', perkTitle: 'PHANTOM VELOCITY', perk: '+18% anomaly glide speed & sharp evasive handling.' },
+        { id: 'wormhole', name: 'Bajoran Wormhole', era: 'DS9', cost: 450, reqWorlds: 1, c1: '#60a5fa', c2: '#38bdf8', c3: '#fde68a', rim: 0x1e3a8a, desc: 'Celestial Temple prophet vortex', perkTitle: 'PROPHET GRAVITY WELL', perk: '+28% wider gravitational suction pull field.' },
+        { id: 'crystalline', name: 'Crystalline Entity', era: 'TNG', cost: 650, reqWorlds: 2, c1: '#e0f2fe', c2: '#38bdf8', c3: '#c084fc', rim: 0x94a3b8, desc: 'Refracting diamond-shard vortex', perkTitle: 'RESONANT SIPHON', perk: '+45% faster starship capture lock & Flagship shield drain.' },
+        { id: 'genesis', name: 'Genesis Wave Rift', era: 'TOS', cost: 850, reqWorlds: 3, c1: '#4ade80', c2: '#22d3ee', c3: '#facc15', rim: 0x3f6212, desc: 'Volatile protomatter detonation', perkTitle: 'BIOMASS OVERGROWTH', perk: '+30% faster diameter growth from structures, crew & Tribbles.' },
+        { id: 'changeling', name: 'Great Link Pool', era: 'DS9', cost: 1050, reqWorlds: 4, c1: '#f59e0b', c2: '#fbbf24', c3: '#b45309', rim: 0x78350f, desc: 'Golden morphogenic ocean', perkTitle: 'MORPHOGENIC YIELD', perk: '+25% bonus Chroniton Shards from every source.' },
+        { id: 'qgrid', name: 'Q-Continuum Grid', era: 'TNG', cost: 1300, reqWorlds: 5, c1: '#f43f5e', c2: '#f59e0b', c3: '#38bdf8', rim: 0x7f1d1d, desc: 'Omnipotent crimson energy lattice', perkTitle: 'Q-SNAP STASIS', perk: 'Every 16s automatically freezes the nearest starship in stasis for 4s.' },
+        { id: 'pahwraith', name: 'Pah-Wraith Fire Cave', era: 'DS9', cost: 1550, reqWorlds: 6, c1: '#dc2626', c2: '#ea580c', c3: '#450a0a', rim: 0x450a0a, desc: 'Seething crimson fire chasm', perkTitle: 'FIRE CAVE ERUPTION', perk: 'Every 9s erupts a fiery shockwave cracking nearby Energy Silos & structures.' },
+        { id: 'borg', name: 'Transwarp Conduit', era: 'TNG', cost: 1850, reqBosses: 2, c1: '#22c55e', c2: '#4ade80', c3: '#0f766e', rim: 0x1e293b, desc: 'Emerald Borg collective aperture', perkTitle: 'ADAPTIVE HULL', perk: '-25% incoming damage from all starship, turret & patrol weapons.' },
+        { id: 'doomsday', name: 'Doomsday Maw', era: 'TOS', cost: 2200, reqMirror: 1, c1: '#f97316', c2: '#ef4444', c3: '#fde047', rim: 0x3f3f46, desc: 'Apex neutronium planet-killer throat', perkTitle: 'ANTIMATTER CONTAINMENT', perk: 'Volatile Energy Silos deal 0 damage when swallowed (no diameter gain or loss; awards score & Shards).' }
       ];
 
       // =====================================================================
@@ -1377,11 +1377,14 @@
       ];
 
       const TECH_DEFS = [
-        { id: 'skyWell', name: 'Orbital Gravity Well', desc: 'Unlocks vertical siphon to pull down & devour flying starships', max: 1, baseCost: 350, costGrowth: 1.0 },
-        { id: 'pull', name: 'Graviton Amplifier', desc: '+7% suction radius & drag force per level (max +35%)', max: 5, baseCost: 120, costGrowth: 1.85 },
-        { id: 'speed', name: 'Warp Slipstream', desc: '+7% base anomaly glide speed per level (max +35%)', max: 5, baseCost: 140, costGrowth: 1.85 },
-        { id: 'startSize', name: 'Subspace Seed', desc: '+0.5m starting diameter per level (max 10.0m)', max: 4, baseCost: 220, costGrowth: 2.0 },
-        { id: 'shardsBonus', name: 'Dilithium Harvester', desc: '+8% Shard yield bonus per level (max +40%)', max: 5, baseCost: 180, costGrowth: 1.9 }
+        { id: 'skyWell', name: 'Orbital Siphon Reach', desc: '+4.5m horizontal starship & flagship pull reach per level once Orbital Gravity Well is unlocked in-run (max +36m standoff snare)', max: 8, baseCost: 160, costGrowth: 1.65 },
+        { id: 'pull', name: 'Graviton Amplifier', desc: '+6% ground suction radius & drag force per level (max +60%)', max: 10, baseCost: 110, costGrowth: 1.58 },
+        { id: 'speed', name: 'Warp Slipstream', desc: '+5% base anomaly glide speed per level (max +50%)', max: 10, baseCost: 130, costGrowth: 1.58 },
+        { id: 'startSize', name: 'Subspace Seed', desc: '+0.5m starting diameter per level (max 12.0m)', max: 8, baseCost: 180, costGrowth: 1.65 },
+        { id: 'shardsBonus', name: 'Dilithium Harvester', desc: '+8% Chroniton Shard yield bonus per level (max +80%)', max: 10, baseCost: 160, costGrowth: 1.62 },
+        { id: 'armor', name: 'Event Horizon Armor', desc: '-5% diameter damage from enemy phasers, torpedoes & turrets per level (max -40%)', max: 8, baseCost: 150, costGrowth: 1.62 },
+        { id: 'cooldown', name: 'Chroniton Cooldown Matrix', desc: '-6% Active Ability recharge cooldown per level (max -36%)', max: 6, baseCost: 190, costGrowth: 1.72 },
+        { id: 'omegaCore', name: 'Omega Resonance Core', desc: '+8% Hole XP & Omega Infamy XP gain per level (max +64%)', max: 8, baseCost: 170, costGrowth: 1.62 }
       ];
       function getTechCost(def, lvl) {
         return Math.round((def.baseCost * Math.pow(def.costGrowth || 1.85, lvl)) / 10) * 10;
@@ -1430,7 +1433,7 @@
       }
 
       const DEFAULT_TECH = {
-        shards: 0, careerScore: 0, anomalyId: 'quantum', unlockedStyles: ['quantum'], skyWell: 0, pull: 0, speed: 0, startSize: 0, shardsBonus: 0,
+        shards: 0, careerScore: 0, anomalyId: 'quantum', unlockedStyles: ['quantum'], skyWell: 0, pull: 0, speed: 0, startSize: 0, shardsBonus: 0, armor: 0, cooldown: 0, omegaCore: 0,
         omegaTier: 0, omegaXp: 0, directivesCompleted: 0, bossesDefeated: 0, highestSector: 1,
         mirrorTier: 0, conqueredWorlds: [], unlockedPowers: [], equippedActive: null, equippedPassives: [],
         sfxVolumes: {}, codex: {}
@@ -1669,14 +1672,14 @@
         state.combo = saved.combo || 1;
         state.draftCooldown = saved.draftCooldown || 0;
         state.draftQueue = saved.draftQueue || 0;
-        state.canDevourShips = Boolean(saved.canDevourShips || tech.skyWell > 0);
+        state.canDevourShips = Boolean(saved.canDevourShips);
         state.pullBonus = saved.pullBonus || 0;
         state.shearLevel = saved.shearLevel || 0;
         state.magnetLevel = saved.magnetLevel || 0;
         state.shipsDevoured = saved.shipsDevoured || 0;
         state.activePowers = Array.isArray(saved.activePowers) ? [...saved.activePowers] : [];
         const savedPhaseCount = state.activePowers.filter(p => p === 'PHASE ACCELERATOR').length;
-        const computedSpeedMult = 1.0 + (tech.speed || 0) * 0.07 + savedPhaseCount * 0.16;
+        const computedSpeedMult = 1.0 + (tech.speed || 0) * 0.05 + savedPhaseCount * 0.16;
         state.speedMult = Math.max(saved.speedMult || 1.0, computedSpeedMult);
         state.camYaw = saved.camYaw || 0;
         state.camPitchOffset = saved.camPitchOffset || 0;
@@ -4285,7 +4288,8 @@
 
       function awardOmegaXp(amount) {
         if (!amount || amount <= 0) return;
-        tech.omegaXp = (tech.omegaXp || 0) + Math.round(amount);
+        const omegaCoreMult = 1.0 + (tech.omegaCore || 0) * 0.08;
+        tech.omegaXp = (tech.omegaXp || 0) + Math.round(amount * omegaCoreMult);
         let leveled = false;
         while (tech.omegaXp >= getOmegaXpNeeded(tech.omegaTier || 0)) {
           tech.omegaXp -= getOmegaXpNeeded(tech.omegaTier || 0);
@@ -9408,9 +9412,9 @@
           state.combo = 1;
           state.draftCooldown = 0;
           state.draftQueue = 0;
-          state.canDevourShips = Boolean(tech.skyWell > 0);
+          state.canDevourShips = false;
           state.shipsDevoured = 0;
-          state.speedMult = 1.0 + (tech.speed || 0) * 0.07;
+          state.speedMult = 1.0 + (tech.speed || 0) * 0.05;
         } else {
           state.pos.set(0, 0);
           state.vel.set(0, 0);
@@ -9989,7 +9993,7 @@
         const raceLabel = raceName.toUpperCase();
         const crewUnitLabel = currentBiome.race === 'borg' ? 'BORG DRONES' : `${raceLabel} CREW`;
         const modId = state.sectorMod ? state.sectorMod.id : '';
-        const hasSkyWell = state.canDevourShips || tech.skyWell > 0;
+        const hasSkyWell = state.canDevourShips || tech.skyWell > 0 || state.sector >= 2;
         const dirs = [];
 
         if (state.hasBoss) {
@@ -9999,30 +10003,30 @@
             motive: `Break the ${raceName} command flagship coordinating planetary containment.`,
             target: 1,
             getVal: () => state.sectorBossDefeated,
-            shards: 30, omegaXp: 75, done: false
+            shards: 40, omegaXp: 75, done: false
           });
         }
 
         const liveTurretCount = props.filter(p => p.isTurret && !p.swallowed).length;
         const liveRoverCount0 = rovers.filter(r => !r.swallowed).length;
         const pool = [
-          { id: 'clean_bldg', text: 'Collapse Structures w/o Silo Detonation', motive: 'Harvest clean structural mass without triggering an energy silo overload.', target: Math.min(24, 14 + state.sector * 2), getVal: () => state.sectorCleanBuildings, shards: 16, omegaXp: 40, done: false },
-          { id: 'shuttles', text: `Intercept ${raceLabel} Evac Shuttles`, motive: `Prevent evacuating ${raceName} vessels from alerting nearby orbital fleets.`, target: modId === 'evac_rush' ? 3 : 2, getVal: () => state.sectorShuttlesEaten, shards: 18, omegaXp: 45, done: false },
-          { id: 'crew', text: `Consume Panicked ${crewUnitLabel}`, motive: `Disrupt emergency ${raceName} containment teams before they mobilize.`, target: 25 + Math.min(25, state.sector * 5), getVal: () => state.sectorCrewEaten, shards: 12, omegaXp: 30, done: false },
-          { id: 'combo', text: 'Reach a x6 Consumption Combo', motive: 'Build sustained gravimetric resonance to amplify mass conversion.', target: 6, getVal: () => state.sectorPeakCombo, shards: 12, omegaXp: 30, done: false }
+          { id: 'clean_bldg', text: 'Collapse Structures w/o Silo Detonation', motive: 'Harvest clean structural mass without triggering an energy silo overload.', target: Math.min(24, 14 + state.sector * 2), getVal: () => state.sectorCleanBuildings, shards: 10, omegaXp: 40, done: false },
+          { id: 'shuttles', text: `Intercept ${raceLabel} Evac Shuttles`, motive: `Prevent evacuating ${raceName} vessels from alerting nearby orbital fleets.`, target: modId === 'evac_rush' ? 3 : 2, getVal: () => state.sectorShuttlesEaten, shards: 15, omegaXp: 45, done: false },
+          { id: 'crew', text: `Consume Panicked ${crewUnitLabel}`, motive: `Disrupt emergency ${raceName} containment teams before they mobilize.`, target: 25 + Math.min(25, state.sector * 5), getVal: () => state.sectorCrewEaten, shards: 8, omegaXp: 30, done: false },
+          { id: 'combo', text: 'Reach a x6 Consumption Combo', motive: 'Build sustained gravimetric resonance to amplify mass conversion.', target: 6, getVal: () => state.sectorPeakCombo, shards: 8, omegaXp: 30, done: false }
         ];
         if (liveTurretCount >= 3) {
-          pool.push({ id: 'turrets', text: `Destroy ${raceLabel} Defense Turrets`, motive: `Silence ${raceName} planetary weapon grids destabilizing your event horizon.`, target: Math.min(modId === 'heavy_garrison' ? 6 : 4, liveTurretCount), getVal: () => state.sectorTurretsEaten, shards: 14, omegaXp: 35, done: false });
+          pool.push({ id: 'turrets', text: `Destroy ${raceLabel} Defense Turrets`, motive: `Silence ${raceName} planetary weapon grids destabilizing your event horizon.`, target: Math.min(modId === 'heavy_garrison' ? 6 : 4, liveTurretCount), getVal: () => state.sectorTurretsEaten, shards: 12, omegaXp: 35, done: false });
         }
         if (liveRoverCount0 >= 3) {
           const roverGoal = Math.min(modId === 'heavy_garrison' ? 8 : 5, Math.max(3, liveRoverCount0 - 1));
-          pool.push({ id: 'rovers', text: `Devour Patrolling ${raceLabel} Vehicles`, motive: `Eliminate territorial ${raceName} ground patrols defending colony districts.`, target: roverGoal, getVal: () => state.sectorRoversEaten, shards: 14, omegaXp: 35, done: false });
+          pool.push({ id: 'rovers', text: `Devour Patrolling ${raceLabel} Vehicles`, motive: `Eliminate territorial ${raceName} ground patrols defending colony districts.`, target: roverGoal, getVal: () => state.sectorRoversEaten, shards: 12, omegaXp: 35, done: false });
         }
         if (hasSkyWell) {
           pool.push({ id: 'ships', text: `Siphon & Devour ${raceLabel} Starships`, motive: `Anchor beneath hostile ${raceName} starships and crush their warp containment.`, target: Math.min(3, 1 + Math.floor(state.sector / 2)), getVal: () => state.sectorShipsEaten, shards: 20, omegaXp: 50, done: false });
         }
         if (modId === 'ion_storm') {
-          dirs.push({ id: 'fissures', text: 'Absorb Subspace Energy Fissures', motive: 'Channel ambient ion-storm ruptures directly into your core.', target: 2, getVal: () => state.sectorFissuresEaten, shards: 16, omegaXp: 40, done: false });
+          dirs.push({ id: 'fissures', text: 'Absorb Subspace Energy Fissures', motive: 'Channel ambient ion-storm ruptures directly into your core.', target: 2, getVal: () => state.sectorFissuresEaten, shards: 12, omegaXp: 40, done: false });
         }
 
         const shuffled = pool.sort(() => Math.random() - 0.5);
@@ -10719,8 +10723,8 @@
         const gain = Math.round(pts * modScoreMult * (1 + (state.combo - 1) * 0.15));
         state.score += gain;
         state.voxelsSwallowed += Math.max(1, Math.round(pts / 2));
-        // Paced un-multiplied XP so a single building never triggers rapid-fire upgrade spam (Quantum Rift style: +12% XP!)
-        const xpStyleMult = tech.anomalyId === 'quantum' ? 1.12 : 1.0;
+        // Paced un-multiplied XP so a single building never triggers rapid-fire upgrade spam (Quantum Rift +12% & Omega Resonance Core +8%/lvl!)
+        const xpStyleMult = (tech.anomalyId === 'quantum' ? 1.12 : 1.0) * (1.0 + (tech.omegaCore || 0) * 0.08);
         state.xp += Math.max(1, Math.round(pts * 0.42 * xpStyleMult));
         tech.careerScore += gain;
         if (shards > 0) {
@@ -10892,7 +10896,7 @@
                 abBtn.style.borderColor = '#fbbf24';
               } else if (cd > 0) {
                 keyEl.textContent = `${Math.ceil(cd)}s`;
-                barEl.style.width = `${clamp((1 - cd / Math.max(1, eqAct.cd)) * 100, 0, 100)}%`;
+                barEl.style.width = `${clamp((1 - cd / Math.max(1, state.activeAbMaxCd || eqAct.cd)) * 100, 0, 100)}%`;
                 abBtn.style.borderColor = 'rgba(148,163,184,0.45)';
               } else {
                 keyEl.textContent = IS_MOBILE_GPU ? (gamepadState.connected ? 'A' : 'TAP') : (gamepadState.connected ? 'SPACE / A' : 'SPACE');
@@ -10930,7 +10934,8 @@
         const modal = document.getElementById('reward-modal');
         const wrap = document.getElementById('reward-options');
         wrap.innerHTML = '';
-        const hasSkyWell = state.canDevourShips || tech.skyWell > 0;
+        // Orbital Gravity Well is unlocked in-run via Level-Up (Tech Tree expands its horizontal reach!)
+        const hasSkyWell = Boolean(state.canDevourShips);
         // Dynamically filter out maxed-out perks so dead/wasted options NEVER appear!
         const pool = REWARD_POOL.filter(r => {
           if (r.id === 'skywell' && hasSkyWell) return false;
@@ -10996,11 +11001,7 @@
             card.querySelector('button').addEventListener('click', () => {
               tech.shards -= cost;
               tech[def.id] = lvl + 1;
-              if (def.id === 'speed') state.speedMult += 0.07;
-              if (def.id === 'skyWell') {
-                state.canDevourShips = true;
-                if (!state.activePowers.includes('ORBITAL GRAVITY WELL')) state.activePowers.push('ORBITAL GRAVITY WELL');
-              }
+              if (def.id === 'speed') state.speedMult += 0.05;
               saveTech();
               if (state.started && !state.gameOver) saveRunState();
               SoundFX.lcars();
@@ -12181,7 +12182,7 @@
           state.draftQueue = 0;
           state.canDevourShips = Boolean(tech.skyWell > 0);
           state.shipsDevoured = 0;
-          state.speedMult = 1.0 + (tech.speed || 0) * 0.07;
+          state.speedMult = 1.0 + (tech.speed || 0) * 0.05;
 
           if (retryBiome) {
             generateSector(retrySec, { biome: retryBiome, systemName: retryName, mod: retryMod });
@@ -12283,8 +12284,7 @@
         });
         document.getElementById('btn-tech-reset').addEventListener('click', () => {
           SoundFX.init(); SoundFX.lcars();
-          tech.skyWell = 0; tech.pull = 0; tech.speed = 0; tech.startSize = 0; tech.shardsBonus = 0;
-          state.canDevourShips = false;
+          tech.skyWell = 0; tech.pull = 0; tech.speed = 0; tech.startSize = 0; tech.shardsBonus = 0; tech.armor = 0; tech.cooldown = 0; tech.omegaCore = 0;
           state.speedMult = 1.0;
           saveTech();
           renderTechModal();
@@ -12583,6 +12583,8 @@
       function applyEnemyDamageToAnomaly(rawDmg, causeText) {
         state.combatIdleTimer = 0;
         let dmg = rawDmg;
+        // Event Horizon Armor Tech Tree node: -5% incoming enemy weapon damage per rank (max -40%)
+        if ((tech.armor || 0) > 0) dmg *= Math.max(0.55, 1.0 - (tech.armor || 0) * 0.05);
         // Borg Transwarp Conduit style perk: -25% incoming weapon damage
         if (tech.anomalyId === 'borg') dmg *= 0.75;
         // Borg Adaptive Shielding passive: triggers 12s emerald shield cutting all weapon damage by 50%!
@@ -12644,8 +12646,10 @@
           showToast(`${pwr.name} RECHARGING (${Math.ceil(state.activeAbCd)}s)`);
           return;
         }
-        state.activeAbCd = pwr.cd;
-        state.activeAbMaxCd = pwr.cd;
+        const cdScale = Math.max(0.60, 1.0 - (tech.cooldown || 0) * 0.06);
+        const effCd = Math.max(3, Math.round(pwr.cd * cdScale * 10) / 10);
+        state.activeAbCd = effCd;
+        state.activeAbMaxCd = effCd;
         state.activeAbType = pwr.id;
         state.activeAbDur = pwr.dur || 0;
 
@@ -13356,7 +13360,7 @@
           }
 
           const pullPerkMult = (tech.anomalyId === 'wormhole' ? 1.28 : 1.0);
-          const pullR = state.radius * (1.42 + state.pullBonus * 0.34 + (tech.pull || 0) * 0.07 + state.magnetLevel * 0.22 + getOmegaPullBonus()) * surgeMult * pullPerkMult;
+          const pullR = state.radius * (1.42 + state.pullBonus * 0.34 + (tech.pull || 0) * 0.06 + state.magnetLevel * 0.22 + getOmegaPullBonus()) * surgeMult * pullPerkMult;
           let underLocked = false;
 
           // Update Buildings, Voxels & Continuous Building Evacuations
@@ -14388,7 +14392,7 @@
           }
 
           // Update Shuttles (Active boarding until full -> Liftoff -> Orbit -> Return & land in nearby/surrounding evacuation zones!)
-          const hasSkyWellNow = state.canDevourShips || tech.skyWell > 0;
+          const hasSkyWellNow = Boolean(state.canDevourShips);
           let nearbyActiveShuttles = 0;
           let orbitReadyShuttle = null;
           for (const sh of shuttles) {
@@ -14918,7 +14922,8 @@
           if (state.sectorGraceTimer > 0) state.sectorGraceTimer = Math.max(0, state.sectorGraceTimer - dt);
           if (state.fleetFireStagger > 0) state.fleetFireStagger = Math.max(0, state.fleetFireStagger - dt);
           const inOpeningGrace = (state.sectorGraceTimer || 0) > 0;
-          const hasSkyWell = state.canDevourShips || tech.skyWell > 0;
+          const hasSkyWell = Boolean(state.canDevourShips);
+          const techHorizReach = hasSkyWell ? (tech.skyWell || 0) * 4.5 : 0;
           let activeBoss = null;
           for (let i = enemyShips.length - 1; i >= 0; i--) {
             const s = enemyShips[i];
@@ -15048,7 +15053,7 @@
             // Ships can fire while invisible, BUT moving the anomaly beneath them immediately shatters their cloak so they can be devoured!
             if (s.canCloak) {
               if (s.cloakRipple > 0) s.cloakRipple = Math.max(0, s.cloakRipple - dt * 1.45);
-              const disruptR = state.radius * (s.isBoss ? 1.35 : 1.25);
+              const disruptR = state.radius * (s.isBoss ? 1.35 : 1.25) + techHorizReach;
               if ((s.cloaked || s.cloakAmt > 0.08) && d < disruptR) {
                 s.cloaked = false;
                 s.cloakAmt = Math.min(s.cloakAmt, 0.22);
@@ -15088,16 +15093,17 @@
               if (sizeWarnTimer <= 0.05) setSizeWarning(s.cls.name, s.cls.minR);
             }
 
-            // With Orbital Gravity Well (or Boss Emergency Lock) + sufficient diameter, ship locks strictly into the devour pull sequence!
-            // Mobile APK gets slightly wider pull-lock forgiveness & gentler anchor motion tolerance for touchscreen controls!
+            // With Orbital Gravity Well (unlocked in-run) + sufficient diameter, ship locks into the devour pull sequence!
+            // Orbital Siphon Reach (Tech Tree) expands horizontal capture reach (+4.5m/lvl) so you can snare fleeing ships from standoff distance!
             const pullEntryMult = s.isBoss ? (IS_MOBILE_GPU ? 1.40 : 1.32) : (IS_MOBILE_GPU ? 1.28 : 1.18);
-            if (canEat && d < state.radius * pullEntryMult) {
+            const siphonHorizR = state.radius * pullEntryMult + techHorizReach;
+            if (canEat && d < siphonHorizR) {
               s.siphoning = true;
               s.recoverTimer = 0;
               s.dashTimer = 0;
               s.dashCd = Math.max(s.dashCd || 0, 5.5);
               const nx = dx / d, nz = dz / d; // Toward anomaly center
-              const centerLock = clamp(1 - d / (state.radius * pullEntryMult), 0, 1);
+              const centerLock = clamp(1 - d / siphonHorizR, 0, 1);
               // Slow, deliberate pilot evasive weave instead of rapid side-to-side wobble
               const strafe = Math.sin(tSec * 0.72 + (s.strugglePhase || 0)) * 0.34;
 
@@ -15162,9 +15168,10 @@
               s.escapeDirZ = ez;
               const crippledBoss = Boolean(s.isBoss && s.bossCrippled);
               const escapeHoriz = crippledBoss ? 0 : (s.cls.speed * (IS_MOBILE_GPU ? 1.24 : 1.48) * shipTime);
+              const techTetherBoost = hasSkyWell ? (tech.skyWell || 0) * 1.15 : 0;
               const pullHoriz = crippledBoss
                 ? (18.0 + centerLock * 14.0)
-                : ((2.8 + centerLock * 4.5) + anchor * (7.5 + centerLock * 9.5 + (s.lockCharge || 0) * 7.5));
+                : ((2.8 + centerLock * 4.5) + anchor * (7.5 + centerLock * 9.5 + (s.lockCharge || 0) * 7.5 + techTetherBoost));
               const escapeUp = crippledBoss ? 0 : ((s.y > 4.8 ? 4.4 : 0.4) * shipTime);
               const pullDown = crippledBoss
                 ? (15.5 + centerLock * 9.5) // Engines dead — plunges rapidly into the event horizon!

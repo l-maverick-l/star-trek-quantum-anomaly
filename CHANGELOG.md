@@ -4,6 +4,12 @@ All notable updates written in plain English so anyone can see what changed and 
 
 ---
 
+## v1.0.16 — Expanded 8-Node Tech Tree, Horizontal Starship Siphon Reach, Power-Ranked Style Shop & Directive Payout Rebalance
+- **In-Run Orbital Gravity Well + Tech Tree Horizontal Siphon Reach (`0/8`)**: Kept **Orbital Gravity Well** as an in-run Level-Up perk to unlock vertical ship devouring, while turning the Tech Tree node into **Orbital Siphon Reach (`0/8`)**, extending horizontal starship & flagship capture reach by `+4.5m` per rank (up to `+36m` standoff snare + tether pull boost) and extending cloak disruption reach.
+- **Expanded 8-Node Chroniton Tech Tree (`68` Ranks)**: Expanded caps on `Graviton Amplifier (0/10)`, `Warp Slipstream (0/10)`, `Subspace Seed (0/8)`, and `Dilithium Harvester (0/10)` and added 3 brand-new permanent nodes: `Event Horizon Armor (0/8)` (`-5%` weapon damage/lvl), `Chroniton Cooldown Matrix (0/6)` (`-6%` Active Ability CD/lvl), and `Omega Resonance Core (0/8)` (`+8%` Hole XP & Omega Infamy XP/lvl).
+- **Power-Ranked Anomaly Style Shard Shop**: Audited all 10 styles by real mechanical advantage—repricing `Obsidian Coil` (`+18%` speed) down to `300 ◆` early tier, ordering mid/high tiers cleanly (`Wormhole 450`, `Crystalline 650`, `Genesis 850`, `Great Link 1,050`, `Q-Grid 1,300`, `Pah-Wraith 1,550`, `Transwarp Conduit 1,850`), and elevating silo-immune `Doomsday Maw` to the pinnacle `2,200 ◆` Sector 001 mastery unlock.
+- **Rebalanced Directive Base Shard Ladder**: Tuned base Chroniton Shard payouts to create a true 2× Flagship Boss gap (`Crew / Combo: 8 ◆`, `Clean Buildings: 10 ◆`, `Turrets / Patrols / Fissures: 12 ◆`, `Evac Shuttles: 15 ◆`, `Regular Starships: 20 ◆`, `Flagship Boss: 40 ◆`).
+
 ## v1.0.15 — Ultra-Clean Minimal Mobile HUD (Horizontal & Vertical), Top-Bar Hole XP & Corner Flagship Bar
 - **Stretched Slim Horizontal Top Bar with Inline Hole XP & Shards**: Expanded `.lcars-top-accent` horizontally in landscape phone mode to embed a compact inline `XP` progress bar and Chroniton Shard pill right inside the single-row top strip—eliminating the separate bottom-left XP card while keeping total top-bar height slim (~42px).
 - **Stripped-Down Flagship Boss Bar**: Removed the percentage pill and verbose helper subtitle so `#boss-bar-wrap` displays only the Flagship name and integrity bar across all devices, anchored cleanly into the empty top-left corner in landscape phone mode.

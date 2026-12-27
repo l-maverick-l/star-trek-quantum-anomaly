@@ -16,6 +16,14 @@ A 3D Star Trek world-devouring anomaly action-roguelite built with Three.js, Tai
 
 ## What's New (Plain-English Summary)
 
+### v1.0.16 — Expanded 8-Node Tech Tree, Horizontal Starship Siphon Reach, Power-Ranked Style Shop & Directive Payout Rebalance
+- **Expanded 8-Node Chroniton Tech Tree (68 Total Ranks)**: Replaced the old 5-node tree with 8 deep permanent upgrades:
+  - **Orbital Siphon Reach (`0/8`)**: Keeps **Orbital Gravity Well** as an exciting in-run level-up perk to unlock vertical ship devouring, while each Tech Tree rank permanently expands your **horizontal starship & flagship pull reach (+4.5m per rank, max +36m)** so you can snare and reel in fleeing ships from safe standoff distance!
+  - Expanded **Graviton Amplifier (`0/10`)**, **Warp Slipstream (`0/10`)**, **Subspace Seed (`0/8`)**, and **Dilithium Harvester (`0/10`)**.
+  - Added **3 brand-new permanent nodes**: **Event Horizon Armor (`0/8`, up to `-40%` enemy weapon damage)**, **Chroniton Cooldown Matrix (`0/6`, up to `-36%` Active Ability cooldown)**, and **Omega Resonance Core (`0/8`, up to `+64%` Hole XP & Omega Infamy XP)**.
+- **Power-Ranked Anomaly Style Shard Shop**: Re-ordered and repriced all 10 Anomaly Styles strictly by their true gameplay advantage—moving speed-only **Obsidian Coil** down to an accessible **`300 ◆`** early tier and elevating silo-immune **Doomsday Maw** to the ultimate **`2,200 ◆` apex unlock** (`Quantum 0 → Obsidian 300 → Wormhole 450 → Crystalline 650 → Genesis 850 → Great Link 1,050 → Q-Grid 1,300 → Pah-Wraith 1,550 → Transwarp Conduit 1,850 → Doomsday Maw 2,200`).
+- **Rebalanced Sector Directive Shard Ladder (2× Flagship Boss Gap)**: Tuned base Directive payouts to **Crew/Combo `8 ◆`**, **Clean Buildings `10 ◆`**, **Turrets/Patrols/Fissures `12 ◆`**, **Evac Shuttles `15 ◆`**, **Regular Starships `20 ◆`**, and **Flagship Boss `40 ◆`**.
+
 ### v1.0.15 — Ultra-Clean Minimal Mobile HUD (Horizontal & Vertical), Top-Bar Hole XP & Corner Flagship Bar
 - **Wide-Open Horizontal Mobile View**: Stretched the top LCARS bar horizontally to integrate **Hole XP** and **Chroniton Shards** inline at zero extra height—removing the bottom-left XP card and slimming the top bar down to ~42px so nearly **80% of the vertical center playfield** stays completely unobstructed.
 - **Minimal Flagship Boss Bar (Corner-Anchored in Horizontal)**: Stripped out the integrity percentage and verbose helper subtitle so the Flagship bar shows only the **Flagship name and integrity bar**, and anchored it neatly in the empty **top-left corner** in horizontal mode (mirroring `DIRECTIVES` and `HOSTILES` on the top-right).
