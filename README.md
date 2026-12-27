@@ -16,6 +16,9 @@ A 3D Star Trek world-devouring anomaly action-roguelite built with Three.js, Tai
 
 ## What's New (Plain-English Summary)
 
+### v1.0.9 — Controller Start / Options Pause Menu Fix (Android APK)
+- **Instant Controller Pause Menu**: Fixed an Android issue where pressing the controller's **Options / Start** button froze gameplay while held instead of opening the full Pause Menu. Android now routes **Options / Start**, **Select / Share**, and **B / Circle** directly into the game so a single tap opens or closes the full Pause Menu overlay cleanly.
+
 ### v1.0.8 — Compact Horizontal / Landscape Phone HUD
 - **Right-Sized Landscape Minimap**: Fixed an issue where flipping a phone horizontally triggered desktop-sized HUD elements. In horizontal mode, the Tactical Minimap now scales down cleanly (`104×78px` in the bottom-left corner) so it no longer blocks half the screen.
 - **Slimmer Horizontal HUD Controls**: Scaled down the top LCARS bar, Directives toggle (collapsed by default in landscape), XP bar, Active Ability button, Warp Jump button, camera swipe strip, and bottom-right menu buttons so the entire horizontal playfield stays wide open with zero overlap.

@@ -12404,7 +12404,84 @@
         moveY: 0,
         prevButtons: [],
         rewardCursor: 0,
-        dpadRepeatCd: 0
+        dpadRepeatCd: 0,
+        lastPauseToggleTs: 0,
+        lastMapToggleTs: 0,
+        lastBackTs: 0
+      };
+
+      // Unified debounced Controller Pause / Map / Back bridge (works seamlessly for BOTH Web Gamepad API AND Android KeyEvents!)
+      window.toggleGamePause = function () {
+        const nowTs = performance.now();
+        if (nowTs - gamepadState.lastPauseToggleTs < 320) return;
+        gamepadState.lastPauseToggleTs = nowTs;
+        const isOpen = (id) => {
+          const el = document.getElementById(id);
+          return Boolean(el && !el.classList.contains('hidden'));
+        };
+        const subModals = ['tech-modal', 'anomaly-modal', 'sfx-modal', 'codex-modal', 'loadout-modal', 'starchart-modal'];
+        const openSub = subModals.find(isOpen);
+        if (openSub) {
+          if (openSub === 'codex-modal') closeCodexModal();
+          else {
+            document.getElementById(openSub).classList.add('hidden');
+            if (isOpen('briefing-modal')) renderBriefingLoadout();
+            else if (state.started && !state.gameOver) state.paused = false;
+          }
+          SoundFX.lcars();
+          return;
+        }
+        if (isOpen('briefing-modal')) {
+          const b = document.getElementById('btn-briefing-deploy');
+          if (b) b.click();
+          return;
+        }
+        if (isOpen('start-overlay')) {
+          const cont = document.getElementById('btn-continue-run');
+          const startB = (cont && !cont.classList.contains('hidden')) ? cont : document.getElementById('btn-start');
+          if (startB) startB.click();
+          return;
+        }
+        if (!state.started || state.gameOver || isOpen('reward-modal')) return;
+        if (isOpen('pause-modal')) closePauseMenu();
+        else openPauseMenu();
+      };
+
+      window.toggleGameMap = function () {
+        const nowTs = performance.now();
+        if (nowTs - gamepadState.lastMapToggleTs < 320) return;
+        gamepadState.lastMapToggleTs = nowTs;
+        const el = document.getElementById('starchart-modal');
+        if (el && !el.classList.contains('hidden')) {
+          el.classList.add('hidden');
+          if (state.started && !state.gameOver) state.paused = false;
+          SoundFX.lcars();
+        } else if (state.started && !state.paused && !state.gameOver) {
+          openStarChartModal(true);
+        }
+      };
+
+      window.controllerBack = function () {
+        const nowTs = performance.now();
+        if (nowTs - gamepadState.lastBackTs < 280) return;
+        gamepadState.lastBackTs = nowTs;
+        const isOpen = (id) => {
+          const el = document.getElementById(id);
+          return Boolean(el && !el.classList.contains('hidden'));
+        };
+        const subModals = ['tech-modal', 'anomaly-modal', 'sfx-modal', 'codex-modal', 'loadout-modal', 'starchart-modal'];
+        const openSub = subModals.find(isOpen);
+        if (openSub) {
+          if (openSub === 'codex-modal') closeCodexModal();
+          else {
+            document.getElementById(openSub).classList.add('hidden');
+            if (isOpen('briefing-modal')) renderBriefingLoadout();
+            else if (state.started && !state.gameOver) state.paused = false;
+          }
+          SoundFX.lcars();
+        } else if (isOpen('pause-modal')) {
+          closePauseMenu();
+        }
       };
 
       window.addEventListener('gamepadconnected', (e) => {
@@ -12514,11 +12591,11 @@
             // X / Square: Open Chroniton Upgrades
             openTech();
           } else if (justPressed(8)) {
-            // Select / Back / View: Open Galactic Quadrant Map
-            openStarChartModal(true);
+            // Select / Back / View: Toggle Galactic Quadrant Map
+            window.toggleGameMap();
           } else if (justPressed(9)) {
-            // Start / Options: Pause Menu
-            openPauseMenu();
+            // Start / Options: Open full UI Pause Menu!
+            window.toggleGamePause();
           }
         } else {
           // Menu / Modal Controller Navigation so players can launch, warp & resume hands-free!
@@ -12529,29 +12606,16 @@
           const subModals = ['tech-modal', 'anomaly-modal', 'sfx-modal', 'codex-modal', 'loadout-modal', 'starchart-modal'];
           const openSub = subModals.find(isOpen);
 
-          if (justPressed(1) || justPressed(8)) {
+          if (justPressed(1)) {
             // B / Circle: Close active sub-modal or Resume from Pause
-            if (openSub) {
-              if (openSub === 'codex-modal') closeCodexModal();
-              else {
-                document.getElementById(openSub).classList.add('hidden');
-                if (isOpen('briefing-modal')) renderBriefingLoadout();
-                else if (state.started && !state.gameOver) state.paused = false;
-              }
-              SoundFX.lcars();
-            } else if (isOpen('pause-modal')) {
-              closePauseMenu();
-              SoundFX.lcars();
-            }
+            window.controllerBack();
+          } else if (justPressed(8)) {
+            // Select / View: Close Star Chart if open
+            if (isOpen('starchart-modal')) window.toggleGameMap();
+            else window.controllerBack();
           } else if (justPressed(9)) {
-            // Start / Options: Toggle Resume from Pause, or Deploy Briefing / Start Run
-            if (isOpen('pause-modal')) { closePauseMenu(); SoundFX.lcars(); }
-            else if (isOpen('briefing-modal')) { const b = document.getElementById('btn-briefing-deploy'); if (b) b.click(); }
-            else if (isOpen('start-overlay') && !openSub) {
-              const cont = document.getElementById('btn-continue-run');
-              const startB = (cont && !cont.classList.contains('hidden')) ? cont : document.getElementById('btn-start');
-              if (startB) startB.click();
-            }
+            // Start / Options: Toggle Resume from Pause, close sub-modal, or Deploy Briefing / Start Run
+            window.toggleGamePause();
           } else if (isOpen('reward-modal')) {
             // D-Pad / L-Stick Left-Right to pick a Mutation card + A to confirm!
             const cards = Array.from(document.querySelectorAll('#reward-cards button'));

@@ -193,13 +193,29 @@ public class MainActivity extends Activity {
 
     @Override
     public boolean dispatchKeyEvent(KeyEvent event) {
-        // Route Bluetooth/USB gamepad B/Circle & controller keys directly to WebView instead of Android's exit-app Back handler!
+        // Route Bluetooth/USB gamepad Start/Options, Select & B/Circle directly into game JS so Android never freezes WebView or triggers Exit!
         int src = event.getSource();
+        int code = event.getKeyCode();
         boolean fromController = ((src & InputDevice.SOURCE_GAMEPAD) == InputDevice.SOURCE_GAMEPAD)
                 || ((src & InputDevice.SOURCE_JOYSTICK) == InputDevice.SOURCE_JOYSTICK)
-                || KeyEvent.isGamepadButton(event.getKeyCode());
+                || KeyEvent.isGamepadButton(code);
         if (fromController && webView != null) {
-            if (event.getKeyCode() == KeyEvent.KEYCODE_BACK || event.getKeyCode() == KeyEvent.KEYCODE_BUTTON_B) {
+            if (code == KeyEvent.KEYCODE_BUTTON_START || code == KeyEvent.KEYCODE_MENU) {
+                if (event.getAction() == KeyEvent.ACTION_DOWN && event.getRepeatCount() == 0) {
+                    webView.evaluateJavascript("window.toggleGamePause && window.toggleGamePause();", null);
+                }
+                return true;
+            }
+            if (code == KeyEvent.KEYCODE_BUTTON_SELECT) {
+                if (event.getAction() == KeyEvent.ACTION_DOWN && event.getRepeatCount() == 0) {
+                    webView.evaluateJavascript("window.toggleGameMap && window.toggleGameMap();", null);
+                }
+                return true;
+            }
+            if (code == KeyEvent.KEYCODE_BACK || code == KeyEvent.KEYCODE_BUTTON_B) {
+                if (event.getAction() == KeyEvent.ACTION_DOWN && event.getRepeatCount() == 0) {
+                    webView.evaluateJavascript("window.controllerBack && window.controllerBack();", null);
+                }
                 webView.dispatchKeyEvent(event);
                 return true;
             }

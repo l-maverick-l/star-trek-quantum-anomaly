@@ -4,6 +4,9 @@ All notable updates written in plain English so anyone can see what changed and 
 
 ---
 
+## v1.0.9 — Controller Start / Options Pause Menu Fix (Android APK)
+- **Fixed Controller Options / Start Button on Android**: Intercepted hardware controller `START` / `MENU`, `SELECT`, and `B / BACK` key events inside Android's `MainActivity` and bridged them to debounced in-game pause/map/back handlers. Tapping **Options / Start** now immediately opens the full Pause Menu overlay (and tapping again resumes) instead of temporarily freezing the screen while held.
+
 ## v1.0.8 — Compact Horizontal / Landscape Phone HUD
 - **Compact Landscape Minimap**: Added dedicated horizontal-phone layout rules so rotating a phone sideways no longer enlarges the Tactical Minimap to desktop size (`104×78px` compact corner view instead of taking up half the screen height).
 - **Rescaled All Landscape HUD Elements**: Slimmed down the top status bar (with non-truncated compact labels), collapsed Directives by default on short landscape heights, shrunk the XP bar, Active Ability button, centered Warp Jump pill, camera swipe strip, and bottom-right menu buttons with zero overlaps verified at `844×390`.
