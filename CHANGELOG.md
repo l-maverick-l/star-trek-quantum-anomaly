@@ -4,6 +4,10 @@ All notable updates written in plain English so anyone can see what changed and 
 
 ---
 
+## v1.0.13 — Compact Flagship Boss Bar & Clean Notification Stacking
+- **Fixed Flagship Boss Bar Overlap & Size**: Replaced invalid `z-25` with `z-30`, shifted `#boss-bar-wrap` safely below the top LCARS command bar across desktop, portrait phone, and landscape phone, and reduced its width, padding, bar height, and font sizes.
+- **Fixed All Pop-Up Notifications Overlapping Top HUD**: Added safe-area-aware top offsets to `#toast-box`, `#size-warning`, and `#directives-panel` so no pop-up banner ever sits on top of the main top HUD bar—and toasts/warnings automatically offset cleanly beneath `#boss-bar-wrap` while a Flagship is active.
+
 ## v1.0.12 — Controller Options/Start Pause & X/Square Upgrades Scope Fix
 - **Fixed Controller Pause & Tech Button ReferenceError**: Hoisted `openPauseMenu()` and `closePauseMenu()` out of `bindEvents()`'s local scope and routed controller `X / Square` cleanly to `#btn-tech`. Previously, `window.toggleGamePause()` and `pollGamepad()` silently threw a `ReferenceError` when calling `openPauseMenu()` or `openTech()`, preventing the GameSir/Xbox/PlayStation hamburger/Options button from opening the Pause Menu.
 

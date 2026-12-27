@@ -16,6 +16,10 @@ A 3D Star Trek world-devouring anomaly action-roguelite built with Three.js, Tai
 
 ## What's New (Plain-English Summary)
 
+### v1.0.13 — Compact Flagship Boss Bar & Clean Notification Stacking
+- **Shrunk & Repositioned Flagship Boss Bar**: Fixed an issue where the Flagship Boss integrity banner was oversized and clipped underneath the main top HUD bar. It is now noticeably smaller (`max-w-[20.5rem]` desktop / `17.5rem` horizontal phone) with proper layering (`z-30`) positioned cleanly below the top command bar.
+- **No More Notifications Overlapping the Top HUD**: Updated every top notification (`#toast-box`, `#size-warning`, `#directives-panel`, and `#boss-bar-wrap`) with safe-area-aware spacing cleanly below the main top HUD across PC, notched portrait phones, and landscape phones—and notifications automatically shift below the Flagship Boss bar whenever a Flagship is active.
+
 ### v1.0.12 — Controller Options/Start Pause & X/Square Upgrades Real Scope Fix
 - **Fixed Controller Options / Hamburger Pause Button & X / Square Upgrades**: Found and fixed the exact JavaScript scope bug where `openPauseMenu()`, `closePauseMenu()`, and `openTech()` were trapped inside a local setup function—causing the GameSir/Xbox/PlayStation **Options / Hamburger** button and **X / Square** button to silently fail even though Android was routing them properly. Tapping the **hamburger button (right)** now reliably opens and closes the full Pause Menu overlay, **two overlapping squares (left)** toggles the Quadrant Map, and **X / Square** opens Upgrades.
 

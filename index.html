@@ -346,10 +346,17 @@
       }
       #btn-directives-toggle { padding: 3px 8px !important; }
       #directives-body { padding: 4px 8px !important; }
-      #boss-bar-wrap { top: 2.75rem !important; max-width: 21rem !important; }
-      #boss-bar-wrap > div { padding: 4px 10px !important; }
-      #toast-box { top: 2.85rem !important; font-size: 9px !important; padding: 3px 10px !important; }
-      #size-warning { top: 4.35rem !important; font-size: 9px !important; padding: 3px 10px !important; }
+      #boss-bar-wrap {
+        top: calc(max(2px, env(safe-area-inset-top)) + 62px) !important;
+        max-width: 17.5rem !important;
+      }
+      #boss-bar-wrap > div { padding: 3px 8px !important; border-radius: 9px !important; }
+      #boss-bar-name { font-size: 8.5px !important; }
+      #boss-bar-shields { font-size: 7.5px !important; padding: 1px 4px !important; }
+      #boss-bar-wrap .boss-bar-track { margin-top: 3px !important; height: 4px !important; }
+      #boss-bar-wrap .boss-bar-meta { margin-top: 2px !important; font-size: 7px !important; }
+      #toast-box { top: calc(max(2px, env(safe-area-inset-top)) + 62px) !important; font-size: 9px !important; padding: 3px 10px !important; }
+      #size-warning { top: calc(max(2px, env(safe-area-inset-top)) + 98px) !important; font-size: 9px !important; padding: 3px 10px !important; }
 
       /* Force compact 3-zone landscape dock at ALL phone landscape widths (640px - 1024px) */
       #hud-bottom-dock {
@@ -554,7 +561,7 @@
   </div>
 
   <!-- Top-Right Collapsible Sector Directives Tracker (Procedural Contracts) -->
-  <div id="directives-panel" class="pointer-events-auto fixed right-2 top-[4.55rem] z-20 hidden w-[13.5rem] sm:right-4 sm:top-[5.15rem] sm:w-[16.5rem]">
+  <div id="directives-panel" class="pointer-events-auto fixed right-2 top-[calc(max(0.5rem,env(safe-area-inset-top))+3.75rem)] z-20 hidden w-[13.5rem] sm:right-4 sm:top-[5.35rem] sm:w-[16.5rem]">
     <div class="lcars-card overflow-hidden rounded-xl border-cyan-400/50 shadow-[0_6px_22px_rgba(0,0,0,0.45)]">
       <button id="btn-directives-toggle" class="flex w-full items-center justify-between gap-2 bg-slate-900/75 px-2.5 py-1.5 text-left transition hover:bg-slate-800/80">
         <div class="flex min-w-0 items-center gap-1.5">
@@ -570,19 +577,19 @@
     </div>
   </div>
 
-  <!-- Active Flagship Boss Integrity Banner -->
-  <div id="boss-bar-wrap" class="pointer-events-none fixed left-1/2 top-[4.35rem] z-25 hidden w-[92vw] max-w-md -translate-x-1/2 sm:top-[4.85rem]">
-    <div class="lcars-card rounded-xl border-rose-500/85 bg-slate-950/92 px-3.5 py-2 shadow-[0_0_30px_rgba(244,63,94,0.45)]">
-      <div class="flex items-center justify-between gap-2">
-        <span id="boss-bar-name" class="font-display truncate text-[10px] font-black tracking-wider text-rose-300 sm:text-xs">FLAGSHIP BOSS</span>
-        <span id="boss-bar-shields" class="shrink-0 rounded bg-rose-500/25 px-1.5 py-0.5 font-display text-[9px] font-black text-amber-300 border border-rose-400/60">3/3 SHIELDS</span>
+  <!-- Active Flagship Boss Integrity Banner (Compact & Safely Below Top HUD Across All Orientations!) -->
+  <div id="boss-bar-wrap" class="pointer-events-none fixed left-1/2 top-[calc(max(0.5rem,env(safe-area-inset-top))+3.65rem)] z-30 hidden w-[78vw] max-w-[20.5rem] -translate-x-1/2 sm:top-[5.45rem]">
+    <div class="lcars-card rounded-xl border-rose-500/85 bg-slate-950/92 px-2.5 py-1.5 shadow-[0_0_24px_rgba(244,63,94,0.42)]">
+      <div class="flex items-center justify-between gap-1.5">
+        <span id="boss-bar-name" class="font-display truncate text-[9px] font-black tracking-wider text-rose-300 sm:text-[10px]">FLAGSHIP BOSS</span>
+        <span id="boss-bar-shields" class="shrink-0 rounded border border-rose-400/60 bg-rose-500/25 px-1.5 py-0.5 font-display text-[8px] font-black text-amber-300">3/3 SHIELDS</span>
       </div>
-      <div class="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-slate-800/95">
+      <div class="boss-bar-track mt-1 h-1.5 w-full overflow-hidden rounded-full bg-slate-800/95">
         <div id="boss-bar-fill" class="h-full w-full rounded-full bg-gradient-to-r from-rose-600 via-orange-500 to-amber-300 transition-all duration-100"></div>
       </div>
-      <div class="mt-1 flex items-center justify-between text-[8px] font-bold tracking-wider text-slate-300">
-        <span id="boss-bar-hint" class="text-cyan-300">ANCHOR STILL BENEATH FLAGSHIP TO DRAIN SHIELDS</span>
-        <span id="boss-bar-lock" class="tabular-nums text-amber-300">LOCK 0%</span>
+      <div class="boss-bar-meta mt-0.5 flex items-center justify-between gap-2 text-[7.5px] font-bold tracking-wider text-slate-300">
+        <span id="boss-bar-hint" class="truncate text-cyan-300">ANCHOR STILL BENEATH FLAGSHIP TO DRAIN SHIELDS</span>
+        <span id="boss-bar-lock" class="shrink-0 tabular-nums text-amber-300">LOCK 0%</span>
       </div>
     </div>
   </div>
@@ -885,7 +892,7 @@
   </div>
 
   <!-- Toast Banner -->
-  <div id="toast-box" class="pointer-events-none fixed left-1/2 top-[4.2rem] z-30 hidden max-w-[92vw] -translate-x-1/2 rounded-full border border-cyan-300/75 bg-slate-950/90 px-3.5 py-1 text-center font-display text-[10px] font-bold leading-snug tracking-wider text-cyan-200 shadow-[0_0_24px_rgba(56,189,248,0.45)] backdrop-blur sm:top-[4.6rem] sm:max-w-lg sm:px-4 sm:text-xs"></div>
+  <div id="toast-box" class="pointer-events-none fixed left-1/2 top-[calc(max(0.5rem,env(safe-area-inset-top))+4.0rem)] z-30 hidden max-w-[92vw] -translate-x-1/2 rounded-full border border-cyan-300/75 bg-slate-950/90 px-3.5 py-1 text-center font-display text-[10px] font-bold leading-snug tracking-wider text-cyan-200 shadow-[0_0_24px_rgba(56,189,248,0.45)] backdrop-blur sm:top-[5.55rem] sm:max-w-lg sm:px-4 sm:text-xs"></div>
 
   <!-- Level-Up 3-Choice Reward Modal -->
   <div id="reward-modal" class="safe-overlay pointer-events-auto fixed inset-0 z-40 hidden flex items-center justify-center bg-slate-950/75 backdrop-blur-sm">
@@ -1021,7 +1028,7 @@
   </div>
 
   <!-- Oversized Target Pill -->
-  <div id="size-warning" class="pointer-events-none fixed left-1/2 top-[6.2rem] z-30 hidden max-w-[92vw] -translate-x-1/2 rounded-full border border-amber-400/85 bg-slate-950/95 px-3.5 py-1.5 text-center shadow-[0_0_24px_rgba(245,158,11,0.5)] backdrop-blur sm:top-24 sm:max-w-xl sm:px-4">
+  <div id="size-warning" class="pointer-events-none fixed left-1/2 top-[calc(max(0.5rem,env(safe-area-inset-top))+6.5rem)] z-30 hidden max-w-[92vw] -translate-x-1/2 rounded-full border border-amber-400/85 bg-slate-950/95 px-3.5 py-1.5 text-center shadow-[0_0_24px_rgba(245,158,11,0.5)] backdrop-blur sm:top-[8.2rem] sm:max-w-xl sm:px-4">
     <div id="size-warning-text" class="font-display text-[9px] font-extrabold leading-snug tracking-wider text-amber-300 sm:text-xs">TOO LARGE &bull; NEED 12.0m</div>
   </div>
 
@@ -10551,6 +10558,8 @@
         const dur = priority === 'redAlert' ? 4200 : (priority === 'high' ? 3500 : 2800);
         toastLockUntil = nowTs + (isUrgent ? 2400 : 1200);
         const el = document.getElementById('toast-box');
+        const bossEl = document.getElementById('boss-bar-wrap');
+        el.style.marginTop = (bossEl && !bossEl.classList.contains('hidden')) ? '3.2rem' : '';
         el.textContent = msg;
         el.classList.toggle('red-alert-box', priority === 'redAlert');
         el.classList.toggle('toast-red', priority === 'redAlert');
@@ -10566,6 +10575,8 @@
       let sizeWarnTimer = 0;
       function setSizeWarning(name, needR) {
         const el = document.getElementById('size-warning');
+        const bossEl = document.getElementById('boss-bar-wrap');
+        el.style.marginTop = (bossEl && !bossEl.classList.contains('hidden')) ? '2.4rem' : '';
         el.classList.remove('red-alert-box');
         document.getElementById('size-warning-text').textContent = `TOO LARGE: ${name} • NEED ${(needR * 2).toFixed(1)}m (NOW ${(state.radius * 2).toFixed(1)}m)`;
         el.classList.remove('hidden');
@@ -10574,6 +10585,8 @@
 
       function setCustomWarning(msg, dur = 1.9, isRedAlert = false) {
         const el = document.getElementById('size-warning');
+        const bossEl = document.getElementById('boss-bar-wrap');
+        el.style.marginTop = (bossEl && !bossEl.classList.contains('hidden')) ? '2.4rem' : '';
         el.classList.toggle('red-alert-box', Boolean(isRedAlert));
         document.getElementById('size-warning-text').textContent = msg;
         el.classList.remove('hidden');
