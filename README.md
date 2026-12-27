@@ -16,6 +16,9 @@ A 3D Star Trek world-devouring anomaly action-roguelite built with Three.js, Tai
 
 ## What's New (Plain-English Summary)
 
+### v1.0.19 — Removed Accidental Reset Tech Button
+- **Protected Permanent Upgrades**: Removed the **RESET TECH** button from the Chroniton Tech Tree modal altogether so you can never accidentally wipe your permanent upgrades or lose spent Chroniton Shards.
+
 ### v1.0.18 — Cloaked Flagship Smoke Trails After First Escape & Second-Encounter Cloak Failure
 - **Two-Stage Stealth Flagship Hunt**: After a cloaking Romulan or Klingon Flagship takes its **first damage and escapes**, its hull is breached—**yet it can still re-cloak**, leaving an eerie, trackable **trail of dark plasma smoke and glowing embers leaking visibly through the cloak in midair** (while staying hidden on the minimap!).
 - **Permanent Cloak Failure on Follow-Up Damage**: The instant you track that smoke trail down and inflict **any further damage after the first encounter**, the Flagship's cloaking device blows out permanently (`CLOAKING DEVICE DESTROYED — STEALTH OFFLINE!`) so it stays fully exposed for the rest of the battle.

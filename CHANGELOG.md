@@ -4,6 +4,9 @@ All notable updates written in plain English so anyone can see what changed and 
 
 ---
 
+## v1.0.19 — Removed Reset Tech Button
+- **Removed `RESET TECH` Button**: Removed `#btn-tech-reset` and its handler from the Chroniton Tech Tree modal to eliminate accidental upgrade wipes without refund.
+
 ## v1.0.18 — Cloaked Flagship Smoke Trails After First Escape & Second-Encounter Cloak Failure
 - **First-Escape Cloak Retention with Visible Smoke Trail**: Updated Romulan and Klingon Flagship stealth progression so after sustaining their first hull damage and escaping (`postFirstEscape`), they can still re-cloak—while emitting boosted dark plasma smoke & glowing embers visibly through their cloaking field in 3D space so players can hunt them down by their leaking trail.
 - **Permanent Cloak Failure on Any Subsequent Damage**: Tracking down the smoking cloaked Flagship and inflicting any additional damage after the first encounter (or dropping to final hull stage) permanently disables its cloaking device (`cloakDisabled`) for the remainder of the fight.
