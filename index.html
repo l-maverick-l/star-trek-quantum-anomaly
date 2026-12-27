@@ -649,12 +649,12 @@
     <div class="lcars-card flex max-h-[86dvh] w-full max-w-2xl flex-col rounded-2xl border-cyan-400/70 p-4 shadow-[0_0_45px_rgba(56,189,248,0.32)] sm:p-5">
       <div class="mb-3 flex items-start justify-between gap-3">
         <div>
-          <h2 class="font-display text-base font-extrabold tracking-wider text-cyan-200 sm:text-lg">ANOMALY STYLES</h2>
-          <p class="mt-0.5 text-[11px] text-slate-300">Unlock rift variants from TOS, TNG &amp; DS9 with your lifetime score</p>
+          <h2 class="font-display text-base font-extrabold tracking-wider text-cyan-200 sm:text-lg">ANOMALY STYLE SHARD SHOP</h2>
+          <p class="mt-0.5 text-[11px] text-slate-300">Purchase TOS, TNG &amp; DS9 anomaly forms with Chroniton Shards &amp; Galactic Mastery</p>
         </div>
         <div class="shrink-0 rounded-xl border border-amber-400/50 bg-slate-900/90 px-3 py-1.5 text-right">
-          <div class="text-[9px] font-bold tracking-wider text-slate-400">CAREER SCORE</div>
-          <div id="anomaly-score-val" class="font-display text-sm font-black text-amber-300">0</div>
+          <div class="text-[9px] font-bold tracking-wider text-slate-400">CHRONITON SHARDS</div>
+          <div id="anomaly-score-val" class="font-display text-sm font-black text-amber-300">0 ◆</div>
         </div>
       </div>
       <div id="anomaly-grid" class="modal-scroll min-h-0 grid grid-cols-1 gap-2.5 overflow-y-auto pr-1 sm:grid-cols-2"></div>
@@ -1037,16 +1037,16 @@
       ];
 
       const ANOMALY_STYLES = [
-        { id: 'quantum', name: 'Quantum Rift', era: 'TNG', cost: 0, c1: '#22d3ee', c2: '#a855f7', c3: '#f59e0b', rim: 0x6b5c4d, desc: 'Classic Federation subspace fissure', perkTitle: 'SUBSPACE HARMONICS', perk: '+12% mutation XP gain from all consumption.' },
-        { id: 'doomsday', name: 'Doomsday Maw', era: 'TOS', cost: 1500, c1: '#f97316', c2: '#ef4444', c3: '#fde047', rim: 0x3f3f46, desc: 'Neutronium planet-killer throat', perkTitle: 'ANTIMATTER CONTAINMENT', perk: 'Volatile Energy Silos deal 0 damage when swallowed (no diameter gain or loss; awards score & Shards).' },
-        { id: 'genesis', name: 'Genesis Wave Rift', era: 'TOS', cost: 3500, c1: '#4ade80', c2: '#22d3ee', c3: '#facc15', rim: 0x3f6212, desc: 'Volatile protomatter detonation', perkTitle: 'BIOMASS OVERGROWTH', perk: '+30% faster diameter growth from structures, crew & Tribbles.' },
-        { id: 'crystalline', name: 'Crystalline Entity', era: 'TNG', cost: 6500, c1: '#e0f2fe', c2: '#38bdf8', c3: '#c084fc', rim: 0x94a3b8, desc: 'Refracting diamond-shard vortex', perkTitle: 'RESONANT SIPHON', perk: '+45% faster starship capture lock & Flagship shield drain.' },
-        { id: 'qgrid', name: 'Q-Continuum Grid', era: 'TNG', cost: 10000, c1: '#f43f5e', c2: '#f59e0b', c3: '#38bdf8', rim: 0x7f1d1d, desc: 'Omnipotent crimson energy lattice', perkTitle: 'Q-SNAP STASIS', perk: 'Every 16s automatically freezes the nearest starship in stasis for 4s.' },
-        { id: 'borg', name: 'Transwarp Conduit', era: 'TNG', cost: 15000, c1: '#22c55e', c2: '#4ade80', c3: '#0f766e', rim: 0x1e293b, desc: 'Emerald Borg collective aperture', perkTitle: 'ADAPTIVE HULL', perk: '-25% incoming damage from all starship, turret & patrol weapons.' },
-        { id: 'wormhole', name: 'Bajoran Wormhole', era: 'DS9', cost: 22000, c1: '#60a5fa', c2: '#38bdf8', c3: '#fde68a', rim: 0x1e3a8a, desc: 'Celestial Temple prophet vortex', perkTitle: 'PROPHET GRAVITY WELL', perk: '+28% wider gravitational suction pull field.' },
-        { id: 'changeling', name: 'Great Link Pool', era: 'DS9', cost: 30000, c1: '#f59e0b', c2: '#fbbf24', c3: '#b45309', rim: 0x78350f, desc: 'Golden morphogenic ocean', perkTitle: 'MORPHOGENIC YIELD', perk: '+30% bonus Chroniton Shards from every source.' },
-        { id: 'obsidian', name: 'Obsidian Coil', era: 'DS9', cost: 40000, c1: '#94a3b8', c2: '#f97316', c3: '#475569', rim: 0x27272a, desc: 'Cardassian orbital singularity', perkTitle: 'PHANTOM VELOCITY', perk: '+18% anomaly glide speed & sharp evasive handling.' },
-        { id: 'pahwraith', name: 'Pah-Wraith Fire Cave', era: 'DS9', cost: 55000, c1: '#dc2626', c2: '#ea580c', c3: '#450a0a', rim: 0x450a0a, desc: 'Seething crimson fire chasm', perkTitle: 'FIRE CAVE ERUPTION', perk: 'Every 9s erupts a fiery shockwave cracking nearby Energy Silos & structures.' }
+        { id: 'quantum', name: 'Quantum Rift', era: 'TNG', cost: 0, reqWorlds: 0, c1: '#22d3ee', c2: '#a855f7', c3: '#f59e0b', rim: 0x6b5c4d, desc: 'Classic Federation subspace fissure', perkTitle: 'SUBSPACE HARMONICS', perk: '+12% mutation XP gain from all consumption.' },
+        { id: 'doomsday', name: 'Doomsday Maw', era: 'TOS', cost: 250, reqWorlds: 0, c1: '#f97316', c2: '#ef4444', c3: '#fde047', rim: 0x3f3f46, desc: 'Neutronium planet-killer throat', perkTitle: 'ANTIMATTER CONTAINMENT', perk: 'Volatile Energy Silos deal 0 damage when swallowed (no diameter gain or loss; awards score & Shards).' },
+        { id: 'genesis', name: 'Genesis Wave Rift', era: 'TOS', cost: 400, reqWorlds: 1, c1: '#4ade80', c2: '#22d3ee', c3: '#facc15', rim: 0x3f6212, desc: 'Volatile protomatter detonation', perkTitle: 'BIOMASS OVERGROWTH', perk: '+30% faster diameter growth from structures, crew & Tribbles.' },
+        { id: 'crystalline', name: 'Crystalline Entity', era: 'TNG', cost: 550, reqWorlds: 2, c1: '#e0f2fe', c2: '#38bdf8', c3: '#c084fc', rim: 0x94a3b8, desc: 'Refracting diamond-shard vortex', perkTitle: 'RESONANT SIPHON', perk: '+45% faster starship capture lock & Flagship shield drain.' },
+        { id: 'qgrid', name: 'Q-Continuum Grid', era: 'TNG', cost: 750, reqWorlds: 3, c1: '#f43f5e', c2: '#f59e0b', c3: '#38bdf8', rim: 0x7f1d1d, desc: 'Omnipotent crimson energy lattice', perkTitle: 'Q-SNAP STASIS', perk: 'Every 16s automatically freezes the nearest starship in stasis for 4s.' },
+        { id: 'borg', name: 'Transwarp Conduit', era: 'TNG', cost: 950, reqWorlds: 4, c1: '#22c55e', c2: '#4ade80', c3: '#0f766e', rim: 0x1e293b, desc: 'Emerald Borg collective aperture', perkTitle: 'ADAPTIVE HULL', perk: '-25% incoming damage from all starship, turret & patrol weapons.' },
+        { id: 'wormhole', name: 'Bajoran Wormhole', era: 'DS9', cost: 1150, reqWorlds: 5, c1: '#60a5fa', c2: '#38bdf8', c3: '#fde68a', rim: 0x1e3a8a, desc: 'Celestial Temple prophet vortex', perkTitle: 'PROPHET GRAVITY WELL', perk: '+28% wider gravitational suction pull field.' },
+        { id: 'changeling', name: 'Great Link Pool', era: 'DS9', cost: 1350, reqWorlds: 6, c1: '#f59e0b', c2: '#fbbf24', c3: '#b45309', rim: 0x78350f, desc: 'Golden morphogenic ocean', perkTitle: 'MORPHOGENIC YIELD', perk: '+25% bonus Chroniton Shards from every source.' },
+        { id: 'obsidian', name: 'Obsidian Coil', era: 'DS9', cost: 1600, reqBosses: 2, c1: '#94a3b8', c2: '#f97316', c3: '#475569', rim: 0x27272a, desc: 'Cardassian orbital singularity', perkTitle: 'PHANTOM VELOCITY', perk: '+18% anomaly glide speed & sharp evasive handling.' },
+        { id: 'pahwraith', name: 'Pah-Wraith Fire Cave', era: 'DS9', cost: 2000, reqMirror: 1, c1: '#dc2626', c2: '#ea580c', c3: '#450a0a', rim: 0x450a0a, desc: 'Seething crimson fire chasm', perkTitle: 'FIRE CAVE ERUPTION', perk: 'Every 9s erupts a fiery shockwave cracking nearby Energy Silos & structures.' }
       ];
 
       // =====================================================================
@@ -1083,7 +1083,7 @@
         { id: 'pwr_borg', worldId: 'borg', kind: 'passive', name: 'ADAPTIVE SHIELDING', cd: 0, dur: 0, color: '#00ff66', desc: 'Taking weapon damage triggers a 12s Borg hex-shield cutting all incoming enemy weapon damage by 50% (18s CD).' },
         { id: 'pwr_klingon', worldId: 'klingon', kind: 'passive', name: 'DISRUPTOR AFTERSHOCK', cd: 0, dur: 0, color: '#ef4444', desc: 'Every building collapse blasts a 26m disruptor wave cracking nearby Energy Silos & shattering nearby patrols/turrets.' },
         { id: 'pwr_federation', worldId: 'federation', kind: 'passive', name: 'TRACTOR ANCHOR LOCK', cd: 0, dur: 0, color: '#38bdf8', desc: 'Holds starship capture anchor even while gliding slowly (2.2x move tolerance) + 25% faster capture & Boss shield drain.' },
-        { id: 'pwr_ferengi', worldId: 'ferengi', kind: 'passive', name: 'LATINUM MAGNETISM', cd: 0, dur: 0, color: '#fbbf24', desc: 'Pulls Shards, Convoys & Orbital Meteors from 2.4x distance and boosts all Chroniton Shard yields by +30%.' },
+        { id: 'pwr_ferengi', worldId: 'ferengi', kind: 'passive', name: 'LATINUM MAGNETISM', cd: 0, dur: 0, color: '#fbbf24', desc: 'Pulls Shards, Convoys & Orbital Meteors from 2.4x distance and boosts all Chroniton Shard yields by +25%.' },
         { id: 'pwr_dominion', worldId: 'dominion', kind: 'passive', name: 'POLARON SIPHON', cd: 0, dur: 0, color: '#c084fc', desc: 'Devouring any starship instantly expands your diameter by +2.0m (+4.0m for Flagships!).' },
         { id: 'pwr_andorian', worldId: 'andorian', kind: 'passive', name: 'CRYO-PHASE GLIDE', cd: 0, dur: 0, color: '#7dd3fc', desc: '+16% anomaly glide speed and chills nearby fleeing vehicles & shuttles by 30%.' },
         { id: 'pwr_risa', worldId: 'risa', kind: 'passive', name: 'RESONANCE RECOVERY', cd: 0, dur: 0, color: '#fb7185', desc: 'Regenerates +0.22m/s diameter when wounded below 12m (after 2.5s out of fire) and doubles Energy Fissure mass.' }
@@ -1124,7 +1124,7 @@
         { id: 'shear', title: 'SUBSPACE SHEAR', desc: 'Periodic shockwave cracks rubble & destroys Energy Silos', color: 'purple', apply: () => { state.shearLevel += 1; } },
         { id: 'phase', title: 'PHASE ACCELERATOR', desc: 'Faster gliding & sharper turn response', color: 'emerald', apply: () => { state.speedMult += 0.16; } },
         { id: 'tractor', title: 'GRAVITY SIPHON', desc: 'Pulls nearby crates & rovers from further away', color: 'cyan', apply: () => { state.magnetLevel += 1; state.pullBonus += 0.5; } },
-        { id: 'overcharge', title: 'CHRONITON SURGE', desc: '+40 Shards & boosts consumption score', color: 'amber', apply: () => { tech.shards += 40; saveTech(); } }
+        { id: 'overcharge', title: 'CHRONITON SURGE', desc: '+15 Shards & boosts consumption score', color: 'amber', apply: () => { tech.shards += 15; saveTech(); } }
       ];
 
       const TECH_DEFS = [
@@ -1132,7 +1132,7 @@
         { id: 'pull', name: 'Graviton Amplifier', desc: '+7% suction radius & drag force per level (max +35%)', max: 5, baseCost: 120, costGrowth: 1.85 },
         { id: 'speed', name: 'Warp Slipstream', desc: '+7% base anomaly glide speed per level (max +35%)', max: 5, baseCost: 140, costGrowth: 1.85 },
         { id: 'startSize', name: 'Subspace Seed', desc: '+0.5m starting diameter per level (max 10.0m)', max: 4, baseCost: 220, costGrowth: 2.0 },
-        { id: 'shardsBonus', name: 'Dilithium Harvester', desc: '+10% Shard yield multiplier per level (max +50%)', max: 5, baseCost: 180, costGrowth: 1.9 }
+        { id: 'shardsBonus', name: 'Dilithium Harvester', desc: '+8% Shard yield bonus per level (max +40%)', max: 5, baseCost: 180, costGrowth: 1.9 }
       ];
       function getTechCost(def, lvl) {
         return Math.round((def.baseCost * Math.pow(def.costGrowth || 1.85, lvl)) / 10) * 10;
@@ -1181,17 +1181,21 @@
       }
 
       const DEFAULT_TECH = {
-        shards: 0, careerScore: 0, anomalyId: 'quantum', skyWell: 0, pull: 0, speed: 0, startSize: 0, shardsBonus: 0,
+        shards: 0, careerScore: 0, anomalyId: 'quantum', unlockedStyles: ['quantum'], skyWell: 0, pull: 0, speed: 0, startSize: 0, shardsBonus: 0,
         omegaTier: 0, omegaXp: 0, directivesCompleted: 0, bossesDefeated: 0, highestSector: 1,
         mirrorTier: 0, conqueredWorlds: [], unlockedPowers: [], equippedActive: null, equippedPassives: [],
         sfxVolumes: {}, codex: {}
       };
-      let tech = { ...DEFAULT_TECH, conqueredWorlds: [], unlockedPowers: [], equippedPassives: [], sfxVolumes: {}, codex: {} };
+      let tech = { ...DEFAULT_TECH, unlockedStyles: ['quantum'], conqueredWorlds: [], unlockedPowers: [], equippedPassives: [], sfxVolumes: {}, codex: {} };
       try {
         const saved = JSON.parse(localStorage.getItem('stqa_tech_v2') || 'null');
         if (saved && typeof saved === 'object') {
+          const ownedStyles = Array.isArray(saved.unlockedStyles) ? [...saved.unlockedStyles] : ['quantum'];
+          if (!ownedStyles.includes('quantum')) ownedStyles.unshift('quantum');
+          if (saved.anomalyId && !ownedStyles.includes(saved.anomalyId)) ownedStyles.push(saved.anomalyId);
           tech = {
             ...DEFAULT_TECH, ...saved,
+            unlockedStyles: ownedStyles,
             conqueredWorlds: Array.isArray(saved.conqueredWorlds) ? [...saved.conqueredWorlds] : [],
             unlockedPowers: Array.isArray(saved.unlockedPowers) ? [...saved.unlockedPowers] : [],
             equippedPassives: Array.isArray(saved.equippedPassives) ? [...saved.equippedPassives] : [],
@@ -1626,7 +1630,7 @@
       }
       function getOmegaXpNeeded(tier) { return 100 + tier * 65; }
       function getOmegaPullBonus() { return Math.min(0.20, (tech.omegaTier || 0) * 0.02); }
-      function getOmegaShardMult() { return 1.0 + Math.min(0.45, (tech.omegaTier || 0) * 0.03); }
+      function getOmegaShardMult() { return 1.0 + Math.min(0.30, (tech.omegaTier || 0) * 0.02); }
 
       // Procedural Star Chart System Names, Modifiers & Flagship Boss Pools
       const STAR_SYSTEM_PREFIXES = [
@@ -1751,6 +1755,11 @@
         sectorWarpBreaches: 0,
         sectorBossDefeated: 0,
         worldConquestAwarded: false,
+        sectorExhausted: false,
+        sectorCollapseTimer: 0,
+        postClearGrace: 0,
+        collapseModalTriggered: false,
+        enforcerFired: false,
         isSector001: false,
         activeAbCd: 0,
         activeAbMaxCd: 1,
@@ -3905,6 +3914,8 @@
       const phaserBeams = [];
       const shockwaves = [];
       const warpStreaks = [];
+      const hullDamagePuffs = [];
+      let planetaryEnforcer = null;
 
       // Touch & virtual thumbstick state (supports simultaneous Left-Thumb Steer + Right-Thumb/Top-Swipe Lateral Camera Rotate!)
       const activeTouches = new Map();
@@ -4614,6 +4625,17 @@
         }
         for (const sw of shockwaves) disposeObject3D(sw.mesh);
         for (const ws of warpStreaks) disposeObject3D(ws.group);
+        for (const hp of hullDamagePuffs) disposeObject3D(hp.sprite);
+        if (planetaryEnforcer) {
+          disposeObject3D(planetaryEnforcer.mesh);
+          disposeObject3D(planetaryEnforcer.shadowDisc);
+          disposeObject3D(planetaryEnforcer.chargeOrb);
+          disposeObject3D(planetaryEnforcer.targetRing);
+          disposeObject3D(planetaryEnforcer.beamGroup);
+          planetaryEnforcer = null;
+        }
+        if (sunLight) sunLight.intensity = 1.98;
+        if (hemiLight) hemiLight.intensity = 0.54;
         for (const cv of convoys) {
           disposeObject3D(cv.mesh);
           if (cv.ring) disposeObject3D(cv.ring);
@@ -4647,6 +4669,7 @@
         phaserBeams.length = 0;
         shockwaves.length = 0;
         warpStreaks.length = 0;
+        hullDamagePuffs.length = 0;
         voxelInst.count = 0;
         if (voxelGlowInst) voxelGlowInst.count = 0;
         solidVoxelCount = 0;
@@ -6071,7 +6094,7 @@
         grp.add(base, shaft, panelA, panelB, orb);
         grp.position.set(x, 0, z);
         scene.add(grp);
-        props.push({ name: 'LCARS HOLO-PYLON', mesh: grp, x, z, y: 0, vy: 0, vx: 0, vz: 0, minR: 2.2, pts: 15, shards: 1, falling: false, swallowed: false });
+        props.push({ name: 'LCARS HOLO-PYLON', mesh: grp, x, z, y: 0, vy: 0, vx: 0, vz: 0, minR: 2.2, pts: 15, shards: 0, falling: false, swallowed: false });
       }
 
       function buildCanyonMesas() {
@@ -6243,7 +6266,7 @@
         grp.position.set(x, 0, z);
         grp.rotation.y = Math.random() * Math.PI * 2;
         scene.add(grp);
-        props.push({ name: 'CARGO CRATES', mesh: grp, x, z, y: 0, vy: 0, vx: 0, vz: 0, minR: 1.9, pts: 14, shards: 1, falling: false, swallowed: false });
+        props.push({ name: 'CARGO CRATES', mesh: grp, x, z, y: 0, vy: 0, vx: 0, vz: 0, minR: 1.9, pts: 14, shards: 0, falling: false, swallowed: false });
       }
 
       function spawnSolarPanel(x, z) {
@@ -6262,7 +6285,7 @@
         grp.add(foot, post, frame, panel);
         grp.position.set(x, 0, z);
         scene.add(grp);
-        props.push({ name: 'SOLAR ARRAY', mesh: grp, x, z, y: 0, vy: 0, vx: 0, vz: 0, minR: 2.6, pts: 18, shards: 1, falling: false, swallowed: false });
+        props.push({ name: 'SOLAR ARRAY', mesh: grp, x, z, y: 0, vy: 0, vx: 0, vz: 0, minR: 2.6, pts: 18, shards: 0, falling: false, swallowed: false });
       }
 
       function spawnDefenseTurret(x, z, yaw = 0) {
@@ -6299,7 +6322,7 @@
         grp.add(b1, b2, ped, turretPivot);
         grp.position.set(x, 0, z);
         scene.add(grp);
-        props.push({ name: 'PHASER TURRET', mesh: grp, turretPivot, isTurret: true, fireTimer: 2.0 + Math.random() * 1.6, x, z, y: 0, vy: 0, vx: 0, vz: 0, minR: 2.8, pts: 30, shards: 2, falling: false, swallowed: false });
+        props.push({ name: 'PHASER TURRET', mesh: grp, turretPivot, isTurret: true, fireTimer: 2.0 + Math.random() * 1.6, x, z, y: 0, vy: 0, vx: 0, vz: 0, minR: 2.8, pts: 30, shards: 1, falling: false, swallowed: false });
       }
 
       function spawnLandingPad(x, z, yaw = 0) {
@@ -6322,7 +6345,7 @@
               tile.add(s);
             }
             scene.add(tile);
-            props.push({ name: 'LANDING PAD', mesh: tile, x: tile.position.x, z: tile.position.z, y: 0.24, vy: 0, vx: 0, vz: 0, minR: 3.4, pts: 16, shards: 1, falling: false, swallowed: false });
+            props.push({ name: 'LANDING PAD', mesh: tile, x: tile.position.x, z: tile.position.z, y: 0.24, vy: 0, vx: 0, vz: 0, minR: 3.4, pts: 16, shards: 0, falling: false, swallowed: false });
           }
         }
         // HERO-GRADE Starfleet Type-6 / Type-11 Shuttlecraft parked on this Landing Pad
@@ -6911,7 +6934,7 @@
           badgeCanvas, badgeTex, badgeSprite, badgeText: '',
           x, z, y: startY, targetX: x, targetZ: z,
           vx: 0, vy: 0, vz: 0, yaw,
-          minR: 4.6, pts: 75, shards: 5,
+          minR: 4.6, pts: 75, shards: 2,
           status: startStatus, // idle | boarding | launching | in_orbit | landing | swallowed
           boarded: 0, climbingCount: 0, maxCapacity: 8, boardTimer: 0, idleBoardTimer: 0,
           returnTimer: 0,
@@ -6985,7 +7008,7 @@
         grp.add(tube, innerCore, chamber, base, baseFlange, cap, hazardRing, hazardOuter);
         grp.position.set(x, 0, z);
         scene.add(grp);
-        warpCores.push({ name: 'ENERGY SILO (HAZARD)', mesh: grp, tube, chamber, hazardRing, hazardOuter, x, z, y: 0, minR: 5.0, pts: 90, shards: 12, hp: 2, maxHp: 2, active: true });
+        warpCores.push({ name: 'ENERGY SILO (HAZARD)', mesh: grp, tube, chamber, hazardRing, hazardOuter, x, z, y: 0, minR: 5.0, pts: 90, shards: 3, hp: 2, maxHp: 2, active: true });
       }
 
       function spawnEnergyFissure(x, z) {
@@ -7061,10 +7084,10 @@
         const roll = forceKindIdx === 0 ? 0.1 : (forceKindIdx === 1 ? 0.4 : (forceKindIdx === 2 ? 0.8 : Math.random()));
         const kindIdx = roll < 0.22 ? 0 : (roll < 0.58 ? 1 : 2);
         const kind = kindIdx === 0
-          ? { name: 'NEUTRONIUM METEOR', rockCol: 0x2a2238, veinCol: 0xc084fc, glowCol: 0xd946ef, mapCol: '#e879f9', scale: 1.52, radiusBoost: 2.0, pts: 100, shards: 8 }
+          ? { name: 'NEUTRONIUM METEOR', rockCol: 0x2a2238, veinCol: 0xc084fc, glowCol: 0xd946ef, mapCol: '#e879f9', scale: 1.52, radiusBoost: 2.0, pts: 100, shards: 4 }
           : (kindIdx === 1
-            ? { name: 'CHRONITON BOLIDE', rockCol: 0x243242, veinCol: 0x38bdf8, glowCol: 0x22d3ee, mapCol: '#38bdf8', scale: 1.28, radiusBoost: 1.4, pts: 70, shards: 6 }
-            : { name: 'DILITHIUM METEOR', rockCol: 0x382a22, veinCol: 0xf59e0b, glowCol: 0xfbbf24, mapCol: '#fbbf24', scale: 1.08, radiusBoost: 1.0, pts: 50, shards: 4 });
+            ? { name: 'CHRONITON BOLIDE', rockCol: 0x243242, veinCol: 0x38bdf8, glowCol: 0x22d3ee, mapCol: '#38bdf8', scale: 1.28, radiusBoost: 1.4, pts: 70, shards: 3 }
+            : { name: 'DILITHIUM METEOR', rockCol: 0x382a22, veinCol: 0xf59e0b, glowCol: 0xfbbf24, mapCol: '#fbbf24', scale: 1.08, radiusBoost: 1.0, pts: 50, shards: 2 });
 
         const grp = new THREE.Group();
         const rockMat = new THREE.MeshStandardMaterial({ color: kind.rockCol, roughness: 0.88, metalness: 0.25, flatShading: true });
@@ -8802,6 +8825,91 @@
         warpStreaks.push({ group, outerMat, coreMat, flashSphere, flashMat, t: 0, dur: 1.05 });
       }
 
+      function spawnHullDamagePuff(x, y, z, kind = 'smoke', scale = 1.0) {
+        const maxPuffs = IS_MOBILE_GPU ? 24 : 52;
+        if (hullDamagePuffs.length >= maxPuffs) return;
+        const isSpark = kind === 'spark';
+        const col = isSpark
+          ? (Math.random() < 0.65 ? 0xf97316 : (Math.random() < 0.5 ? 0xfef08a : 0x38bdf8))
+          : (Math.random() < 0.72 ? 0x1e293b : 0x475569);
+        const mat = new THREE.SpriteMaterial({
+          map: sharedGlowTex,
+          color: col,
+          transparent: true,
+          opacity: isSpark ? 0.95 : 0.62,
+          blending: isSpark ? THREE.AdditiveBlending : THREE.NormalBlending,
+          depthWrite: false
+        });
+        const sprite = new THREE.Sprite(mat);
+        sprite.position.set(x, y, z);
+        const baseSc = (isSpark ? (1.15 + Math.random() * 1.1) : (2.2 + Math.random() * 1.8)) * scale;
+        sprite.scale.set(baseSc, baseSc, 1);
+        scene.add(sprite);
+        hullDamagePuffs.push({
+          sprite, mat, isSpark, baseSc,
+          vx: (Math.random() - 0.5) * (isSpark ? 11.5 : 2.8),
+          vy: isSpark ? (2.5 + Math.random() * 6.5) : (2.4 + Math.random() * 2.2),
+          vz: (Math.random() - 0.5) * (isSpark ? 11.5 : 2.8),
+          t: 0,
+          dur: isSpark ? (0.32 + Math.random() * 0.24) : (1.15 + Math.random() * 0.55)
+        });
+      }
+
+      function syncFlagshipHullBreaches(s, tSec) {
+        if (!s || !s.isBoss || !s.mesh) return;
+        const dmgStages = s.bossCrippled
+          ? 3
+          : Math.min(3, Math.max(0, (s.bossMaxHp - s.bossHp) + ((s.bossDrain || 0) >= 0.45 ? 1 : 0)));
+        if (!s.hullBreaches) s.hullBreaches = [];
+        const sc = s.cls ? (s.cls.scale || 1.8) : 1.8;
+        // Pre-positioned breach points on upper saucer/hull flanks so scars ride cleanly on any race's Flagship model!
+        const breachSlots = [
+          { x: 1.05 * sc, y: 0.62 * sc, z: 0.55 * sc, r: 0.85 * sc },
+          { x: -1.15 * sc, y: 0.58 * sc, z: -0.35 * sc, r: 0.98 * sc },
+          { x: 0.25 * sc, y: 0.78 * sc, z: -1.05 * sc, r: 1.08 * sc }
+        ];
+        while (s.hullBreaches.length < dmgStages && s.hullBreaches.length < breachSlots.length) {
+          const idx = s.hullBreaches.length;
+          const slot = breachSlots[idx];
+          const bGrp = new THREE.Group();
+          bGrp.position.set(slot.x, slot.y, slot.z);
+          // Charred dark hull cavity/scorch mark
+          const scorch = new THREE.Mesh(
+            new THREE.CylinderGeometry(slot.r * 0.85, slot.r * 1.05, 0.24 * sc, 9),
+            new THREE.MeshBasicMaterial({ color: 0x090b10 })
+          );
+          // Molten glowing plasma fracture rim around the breach
+          const rim = new THREE.Mesh(
+            new THREE.TorusGeometry(slot.r * 0.72, 0.14 * sc, 6, 12),
+            new THREE.MeshBasicMaterial({ color: idx >= 1 ? 0xf43f5e : 0xf97316 })
+          );
+          rim.rotation.x = Math.PI / 2;
+          rim.position.y = 0.08 * sc;
+          // Flickering internal fire/plasma ember glow sprite
+          const emberMat = new THREE.SpriteMaterial({
+            map: sharedGlowTex,
+            color: idx >= 1 ? 0xff4500 : 0xf59e0b,
+            transparent: true,
+            opacity: 0.85,
+            blending: THREE.AdditiveBlending,
+            depthWrite: false
+          });
+          const ember = new THREE.Sprite(emberMat);
+          ember.position.y = 0.35 * sc;
+          ember.scale.set(slot.r * 2.8, slot.r * 2.8, 1);
+          bGrp.add(scorch, rim, ember);
+          s.mesh.add(bGrp);
+          s.hullBreaches.push({ grp: bGrp, ember, emberMat, slot, phase: idx * 2.1 });
+        }
+        // Animate flickering plasma embers inside every open hull breach!
+        for (const br of s.hullBreaches) {
+          const flick = 0.55 + 0.45 * Math.sin(tSec * 14.0 + br.phase) * Math.cos(tSec * 7.3 + br.phase);
+          br.emberMat.opacity = 0.48 + flick * 0.45;
+          const es = br.slot.r * (2.3 + flick * 0.9);
+          br.ember.scale.set(es, es, 1);
+        }
+      }
+
       function teleportFlagshipAcrossMap(s, reasonToast) {
         if (s.warpEscape) return;
         const oldX = s.x, oldZ = s.z;
@@ -8846,8 +8954,96 @@
           arrived: false
         };
         SoundFX.shuttleWarp();
+        syncFlagshipHullBreaches(s, performance.now() * 0.001);
+        for (let k = 0; k < 5; k++) {
+          spawnHullDamagePuff(oldX + (Math.random() - 0.5) * 8, Math.max(s.y || 18, 14) + Math.random() * 3, oldZ + (Math.random() - 0.5) * 8, k < 3 ? 'smoke' : 'spark', 1.35);
+        }
         spawnShockwave(oldX, oldZ, 0x38bdf8, 22, 0.45);
         if (reasonToast) showToast(reasonToast, 'high');
+      }
+
+      function spawnPlanetaryEnforcer() {
+        if (planetaryEnforcer) return;
+        const fleet = (currentBiome && currentBiome.fleet && currentBiome.fleet.length) ? currentBiome.fleet : ['entd'];
+        let heaviestId = fleet[0], bestScale = 0;
+        for (const id of fleet) {
+          const c = getShipClassById(id);
+          if (c.scale > bestScale) { bestScale = c.scale; heaviestId = id; }
+        }
+        const prevLen = enemyShips.length;
+        spawnEnemyShip(heaviestId, Math.random() * Math.PI * 2, false, null);
+        if (enemyShips.length <= prevLen) return;
+        const spawned = enemyShips.pop();
+        if (spawned.ring) disposeObject3D(spawned.ring);
+
+        const colScale = heaviestId === 'borg_cube' ? 6.6 : 9.4;
+        const startX = state.pos.x + Math.sin(state.camYaw) * 95;
+        const startZ = state.pos.y + Math.cos(state.camYaw) * 95;
+        const hoverY = 78;
+        spawned.mesh.position.set(startX, hoverY + 42, startZ);
+        spawned.mesh.scale.set(colScale * 0.65, colScale * 0.65, colScale * 3.4);
+        spawned.mesh.rotation.order = 'YXZ';
+        spawned.mesh.rotation.set(0, Math.atan2(state.pos.x - startX, state.pos.y - startZ), 0);
+
+        // Massive world-covering eclipse shadow plane (single lightweight textured quad — virtually zero mobile GPU weight!)
+        const shadowMat = new THREE.MeshBasicMaterial({
+          map: sharedAOTex, color: 0x02040a, transparent: true, opacity: 0.0, depthWrite: false, side: THREE.DoubleSide
+        });
+        const shadowDisc = new THREE.Mesh(new THREE.PlaneGeometry(340, 340), shadowMat);
+        shadowDisc.rotation.x = -Math.PI / 2;
+        shadowDisc.position.set(startX, 0.19, startZ);
+        scene.add(shadowDisc);
+
+        // Ventral Super-Weapon Charge Core
+        const beamCol = spawned.cls.beamColor || 0xf43f5e;
+        const chargeMat = new THREE.SpriteMaterial({
+          map: sharedGlowTex, color: beamCol, transparent: true, opacity: 0.0,
+          blending: THREE.AdditiveBlending, depthWrite: false
+        });
+        const chargeOrb = new THREE.Sprite(chargeMat);
+        chargeOrb.position.set(startX, hoverY - 8, startZ);
+        chargeOrb.scale.set(1, 1, 1);
+        scene.add(chargeOrb);
+
+        // Ground Targeting Lock Reticle narrowing around the anomaly
+        const targetMat = new THREE.MeshBasicMaterial({ color: 0xf43f5e, transparent: true, opacity: 0.0, side: THREE.DoubleSide, depthWrite: false });
+        const targetRing = new THREE.Mesh(new THREE.RingGeometry(0.86, 1.0, 48), targetMat);
+        targetRing.rotation.x = -Math.PI / 2;
+        targetRing.position.set(state.pos.x, 0.28, state.pos.y);
+        scene.add(targetRing);
+
+        // Planet-Cracking Orbital Phaser / Antimatter Lance (outer plasma sheath + white-hot core)
+        const beamGroup = new THREE.Group();
+        const beamOuterMat = new THREE.MeshBasicMaterial({ color: beamCol, transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending, depthWrite: false });
+        const beamCoreMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.96, blending: THREE.AdditiveBlending, depthWrite: false });
+        const beamOuter = new THREE.Mesh(new THREE.CylinderGeometry(5.5, 9.5, hoverY, 16, 1, true), beamOuterMat);
+        beamOuter.position.y = hoverY * 0.5;
+        const beamCore = new THREE.Mesh(new THREE.CylinderGeometry(2.2, 4.0, hoverY, 12, 1, true), beamCoreMat);
+        beamCore.position.y = hoverY * 0.5;
+        beamGroup.add(beamOuter, beamCore);
+        beamGroup.visible = false;
+        scene.add(beamGroup);
+
+        spawnWarpContrail(startX + Math.sin(state.camYaw) * 160, hoverY + 95, startZ + Math.cos(state.camYaw) * 160, state.pos.x, hoverY, state.pos.y, beamCol);
+        spawnShockwave(state.pos.x, state.pos.y, beamCol, 95, 1.15);
+        SoundFX.shipWarpIn();
+        SoundFX.explosion();
+        state.shake = Math.max(state.shake, 1.15);
+        showToast(`RED ALERT • COLOSSAL ${getRaceName(currentBiome).toUpperCase()} PLANETARY ENFORCER ECLIPSED THE SECTOR — WARP OUT NOW!`, 'high');
+
+        planetaryEnforcer = {
+          cls: spawned.cls,
+          mesh: spawned.mesh,
+          engineHalos: spawned.engineHalos,
+          impulseMeshes: spawned.impulseMeshes,
+          shadowDisc, shadowMat,
+          chargeOrb, chargeMat,
+          targetRing, targetMat,
+          beamGroup, beamOuterMat, beamCoreMat,
+          beamCol, colScale,
+          x: startX, y: hoverY + 42, z: startZ, hoverY,
+          t: 0, fired: false, fireTime: 6.4, modalOpened: false
+        };
       }
 
       function spawnBossFlagship() {
@@ -8906,6 +9102,11 @@
         state.sectorWarpBreaches = 0;
         state.sectorBossDefeated = 0;
         state.worldConquestAwarded = false;
+        state.sectorExhausted = false;
+        state.sectorCollapseTimer = 0;
+        state.postClearGrace = 0;
+        state.collapseModalTriggered = false;
+        state.enforcerFired = false;
         state.isSector001 = (getWorldId(currentBiome) === 'sector_001');
         state.activeAbCd = 0;
         state.activeAbDur = 0;
@@ -9533,30 +9734,30 @@
             motive: `Break the ${raceName} command flagship coordinating planetary containment.`,
             target: 1,
             getVal: () => state.sectorBossDefeated,
-            shards: 65, omegaXp: 75, done: false
+            shards: 30, omegaXp: 75, done: false
           });
         }
 
         const liveTurretCount = props.filter(p => p.isTurret && !p.swallowed).length;
         const liveRoverCount0 = rovers.filter(r => !r.swallowed).length;
         const pool = [
-          { id: 'clean_bldg', text: 'Collapse Structures w/o Silo Detonation', motive: 'Harvest clean structural mass without triggering an energy silo overload.', target: Math.min(24, 14 + state.sector * 2), getVal: () => state.sectorCleanBuildings, shards: 35, omegaXp: 40, done: false },
-          { id: 'shuttles', text: `Intercept ${raceLabel} Evac Shuttles`, motive: `Prevent evacuating ${raceName} vessels from alerting nearby orbital fleets.`, target: modId === 'evac_rush' ? 3 : 2, getVal: () => state.sectorShuttlesEaten, shards: 40, omegaXp: 45, done: false },
-          { id: 'crew', text: `Consume Panicked ${crewUnitLabel}`, motive: `Disrupt emergency ${raceName} containment teams before they mobilize.`, target: 25 + Math.min(25, state.sector * 5), getVal: () => state.sectorCrewEaten, shards: 25, omegaXp: 30, done: false },
-          { id: 'combo', text: 'Reach a x6 Consumption Combo', motive: 'Build sustained gravimetric resonance to amplify mass conversion.', target: 6, getVal: () => state.sectorPeakCombo, shards: 25, omegaXp: 30, done: false }
+          { id: 'clean_bldg', text: 'Collapse Structures w/o Silo Detonation', motive: 'Harvest clean structural mass without triggering an energy silo overload.', target: Math.min(24, 14 + state.sector * 2), getVal: () => state.sectorCleanBuildings, shards: 16, omegaXp: 40, done: false },
+          { id: 'shuttles', text: `Intercept ${raceLabel} Evac Shuttles`, motive: `Prevent evacuating ${raceName} vessels from alerting nearby orbital fleets.`, target: modId === 'evac_rush' ? 3 : 2, getVal: () => state.sectorShuttlesEaten, shards: 18, omegaXp: 45, done: false },
+          { id: 'crew', text: `Consume Panicked ${crewUnitLabel}`, motive: `Disrupt emergency ${raceName} containment teams before they mobilize.`, target: 25 + Math.min(25, state.sector * 5), getVal: () => state.sectorCrewEaten, shards: 12, omegaXp: 30, done: false },
+          { id: 'combo', text: 'Reach a x6 Consumption Combo', motive: 'Build sustained gravimetric resonance to amplify mass conversion.', target: 6, getVal: () => state.sectorPeakCombo, shards: 12, omegaXp: 30, done: false }
         ];
         if (liveTurretCount >= 3) {
-          pool.push({ id: 'turrets', text: `Destroy ${raceLabel} Defense Turrets`, motive: `Silence ${raceName} planetary weapon grids destabilizing your event horizon.`, target: Math.min(modId === 'heavy_garrison' ? 6 : 4, liveTurretCount), getVal: () => state.sectorTurretsEaten, shards: 30, omegaXp: 35, done: false });
+          pool.push({ id: 'turrets', text: `Destroy ${raceLabel} Defense Turrets`, motive: `Silence ${raceName} planetary weapon grids destabilizing your event horizon.`, target: Math.min(modId === 'heavy_garrison' ? 6 : 4, liveTurretCount), getVal: () => state.sectorTurretsEaten, shards: 14, omegaXp: 35, done: false });
         }
         if (liveRoverCount0 >= 3) {
           const roverGoal = Math.min(modId === 'heavy_garrison' ? 8 : 5, Math.max(3, liveRoverCount0 - 1));
-          pool.push({ id: 'rovers', text: `Devour Patrolling ${raceLabel} Vehicles`, motive: `Eliminate territorial ${raceName} ground patrols defending colony districts.`, target: roverGoal, getVal: () => state.sectorRoversEaten, shards: 30, omegaXp: 35, done: false });
+          pool.push({ id: 'rovers', text: `Devour Patrolling ${raceLabel} Vehicles`, motive: `Eliminate territorial ${raceName} ground patrols defending colony districts.`, target: roverGoal, getVal: () => state.sectorRoversEaten, shards: 14, omegaXp: 35, done: false });
         }
         if (hasSkyWell) {
-          pool.push({ id: 'ships', text: `Siphon & Devour ${raceLabel} Starships`, motive: `Anchor beneath hostile ${raceName} starships and crush their warp containment.`, target: Math.min(3, 1 + Math.floor(state.sector / 2)), getVal: () => state.sectorShipsEaten, shards: 45, omegaXp: 50, done: false });
+          pool.push({ id: 'ships', text: `Siphon & Devour ${raceLabel} Starships`, motive: `Anchor beneath hostile ${raceName} starships and crush their warp containment.`, target: Math.min(3, 1 + Math.floor(state.sector / 2)), getVal: () => state.sectorShipsEaten, shards: 20, omegaXp: 50, done: false });
         }
         if (modId === 'ion_storm') {
-          dirs.push({ id: 'fissures', text: 'Absorb Subspace Energy Fissures', motive: 'Channel ambient ion-storm ruptures directly into your core.', target: 2, getVal: () => state.sectorFissuresEaten, shards: 35, omegaXp: 40, done: false });
+          dirs.push({ id: 'fissures', text: 'Absorb Subspace Energy Fissures', motive: 'Channel ambient ion-storm ruptures directly into your core.', target: 2, getVal: () => state.sectorFissuresEaten, shards: 16, omegaXp: 40, done: false });
         }
 
         const shuffled = pool.sort(() => Math.random() - 0.5);
@@ -9816,11 +10017,11 @@
 
         if (wid === 'sector_001') {
           tech.mirrorTier = (tech.mirrorTier || 0) + 1;
-          tech.shards += 250;
+          tech.shards += 120;
           saveTech();
           awardOmegaXp(250);
           SoundFX.levelUp();
-          showToast(`GALAXY CONQUERED • SECTOR 001 FALLEN! MIRROR TIER ${tech.mirrorTier} UNLOCKED (+250 ◆)!`, 'high');
+          showToast(`GALAXY CONQUERED • SECTOR 001 FALLEN! MIRROR TIER ${tech.mirrorTier} UNLOCKED (+120 ◆)!`, 'high');
           refreshMainMenuButtons();
           updateHUD();
           return;
@@ -9934,8 +10135,8 @@
         starChartBrowseOnly = Boolean(browseOnly);
         const canWarpNow = !starChartBrowseOnly && state.started && state.totalBuildings > 0 && state.clearedBuildings >= state.totalBuildings;
         const nextSec = state.sector + 1;
-        const mirrorMult = 1 + (tech.mirrorTier || 0) * 0.35;
-        const clearShards = Math.round((25 + state.sector * 8) * state.shardMult * getOmegaShardMult() * mirrorMult);
+        const mirrorBonus = (tech.mirrorTier || 0) * 0.25;
+        const clearShards = Math.round((12 + state.sector * 3) * (1 + ((state.shardMult || 1) - 1) + (getOmegaShardMult() - 1) + mirrorBonus));
         const clearOmega = Math.round((35 + state.sector * 10) * state.omegaMult);
 
         const conqueredSet = new Set(tech.conqueredWorlds || []);
@@ -9949,7 +10150,7 @@
         if (mirrorPill) {
           if ((tech.mirrorTier || 0) > 0) {
             mirrorPill.classList.remove('hidden');
-            mirrorPill.textContent = `MIRROR UNIVERSE TIER ${tech.mirrorTier} (+${Math.round((tech.mirrorTier || 0) * 35)}% ◆)`;
+            mirrorPill.textContent = `MIRROR UNIVERSE TIER ${tech.mirrorTier} (+${Math.round((tech.mirrorTier || 0) * 25)}% ◆)`;
           } else mirrorPill.classList.add('hidden');
         }
         const conqEl = document.getElementById('sc-conquest-count');
@@ -10220,6 +10421,7 @@
       }
 
       function addScore(pts, shards = 0, noGrow = false) {
+        if (state.sectorExhausted) return;
         state.comboTimer = 3.5;
         state.combo = Math.min(8, state.combo + (pts >= 20 ? 1 : 0));
         if (state.combo > state.sectorPeakCombo) {
@@ -10235,11 +10437,15 @@
         state.xp += Math.max(1, Math.round(pts * 0.42 * xpStyleMult));
         tech.careerScore += gain;
         if (shards > 0) {
-          const techShardMult = 1.0 + (tech.shardsBonus || 0) * 0.10;
-          const ferengiMult = hasPassivePower('pwr_ferengi') ? 1.30 : 1.0;
-          const linkMult = tech.anomalyId === 'changeling' ? 1.30 : 1.0;
-          const mirrorMult = 1.0 + (tech.mirrorTier || 0) * 0.35;
-          const totalShards = Math.max(1, Math.round(shards * techShardMult * ferengiMult * linkMult * mirrorMult * state.shardMult * getOmegaShardMult()));
+          // Balanced additive Shard bonuses so upgrades & perks stay rewarding without runaway inflation!
+          const shardBonusAdd =
+            (tech.shardsBonus || 0) * 0.08 +
+            (hasPassivePower('pwr_ferengi') ? 0.25 : 0) +
+            (tech.anomalyId === 'changeling' ? 0.25 : 0) +
+            (tech.mirrorTier || 0) * 0.25 +
+            ((state.shardMult || 1) - 1) +
+            (getOmegaShardMult() - 1);
+          const totalShards = Math.max(1, Math.round(shards * (1 + Math.max(0, shardBonusAdd))));
           tech.shards += totalShards;
         }
         saveTech();
@@ -10470,21 +10676,80 @@
       }
 
       function renderAnomalyModal() {
-        document.getElementById('anomaly-score-val').textContent = tech.careerScore.toLocaleString();
+        document.getElementById('anomaly-score-val').textContent = `${(tech.shards || 0).toLocaleString()} ◆`;
         const grid = document.getElementById('anomaly-grid');
         grid.innerHTML = '';
+        if (!Array.isArray(tech.unlockedStyles)) tech.unlockedStyles = ['quantum'];
+        if (!tech.unlockedStyles.includes('quantum')) tech.unlockedStyles.unshift('quantum');
+        const conqueredMainCount = QUADRANT_NODES.filter(n => !n.isFinale && (tech.conqueredWorlds || []).includes(n.worldId)).length;
+        const bossesDone = tech.bossesDefeated || 0;
+        const mirrorDone = tech.mirrorTier || 0;
+
         for (const st of ANOMALY_STYLES) {
-          const unlocked = tech.careerScore >= st.cost;
+          const owned = st.cost === 0 || tech.unlockedStyles.includes(st.id) || tech.anomalyId === st.id;
           const equipped = tech.anomalyId === st.id;
+          let reqGate = '';
+          if (st.reqWorlds && conqueredMainCount < st.reqWorlds) {
+            reqGate = `CONQUER ${st.reqWorlds} WORLD${st.reqWorlds > 1 ? 'S' : ''} (${conqueredMainCount}/${st.reqWorlds})`;
+          } else if (st.reqBosses && bossesDone < st.reqBosses) {
+            reqGate = `DEFEAT ${st.reqBosses} FLAGSHIPS (${bossesDone}/${st.reqBosses})`;
+          } else if (st.reqMirror && mirrorDone < st.reqMirror) {
+            reqGate = `CONQUER SECTOR 001 • EARTH`;
+          }
+          const reqMet = !reqGate;
+          const canBuy = !owned && reqMet && (tech.shards || 0) >= st.cost;
+          const costBadge = st.cost > 0
+            ? `<span class="rounded px-1.5 py-0.5 font-display text-[9px] font-black ${owned ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300'}">${owned ? 'OWNED' : `${st.cost.toLocaleString()} ◆`}</span>`
+            : `<span class="rounded bg-cyan-500/20 px-1.5 py-0.5 font-display text-[9px] font-black text-cyan-200">STARTER</span>`;
+          let btnCls = 'bg-slate-800 text-slate-500 cursor-not-allowed';
+          let btnLabel = reqGate ? `LOCKED • ${reqGate}` : `NEED ${st.cost.toLocaleString()} ◆`;
+          if (equipped) {
+            btnCls = 'bg-amber-500 text-slate-950';
+            btnLabel = 'EQUIPPED';
+          } else if (owned) {
+            btnCls = 'bg-cyan-600 text-white hover:bg-cyan-500';
+            btnLabel = 'EQUIP FORM';
+          } else if (canBuy) {
+            btnCls = 'bg-emerald-500 text-slate-950 hover:bg-emerald-400 shadow-[0_0_14px_rgba(16,185,129,0.35)]';
+            btnLabel = `PURCHASE & EQUIP • ${st.cost.toLocaleString()} ◆`;
+          }
+
           const card = document.createElement('div');
-          card.className = `rounded-xl border p-3 ${equipped ? 'border-amber-300 bg-slate-800/90' : 'border-cyan-400/30 bg-slate-900/85'}`;
-          card.innerHTML = `<div class="flex items-center justify-between"><span class="font-display text-xs font-bold text-white">${st.name}</span><span class="rounded bg-slate-800 px-1.5 py-0.5 text-[9px] font-bold text-cyan-300">${st.era}</span></div><p class="mt-1 text-[10px] text-slate-300">${st.desc}</p><div class="mt-1.5 rounded-lg border border-cyan-400/25 bg-slate-950/75 px-2 py-1"><div class="font-display text-[8px] font-black tracking-wider text-amber-300">★ ${st.perkTitle || 'ANOMALY TRAIT'}</div><div class="text-[9px] leading-snug text-cyan-200">${st.perk || ''}</div></div><button class="mt-2.5 w-full rounded-lg px-2 py-1.5 text-[10px] font-extrabold tracking-wider ${equipped ? 'bg-amber-500 text-slate-950' : unlocked ? 'bg-cyan-600 text-white hover:bg-cyan-500' : 'bg-slate-800 text-slate-500'}">${equipped ? 'EQUIPPED' : unlocked ? 'EQUIP' : `LOCKED • ${st.cost.toLocaleString()} PTS`}</button>`;
-          if (unlocked && !equipped) {
+          card.className = `flex flex-col justify-between rounded-xl border p-3 ${equipped ? 'border-amber-300 bg-slate-800/95 shadow-[0_0_16px_rgba(245,158,11,0.22)]' : (owned ? 'border-cyan-400/40 bg-slate-900/90' : (canBuy ? 'border-emerald-400/55 bg-slate-900/90' : 'border-white/10 bg-slate-950/80 opacity-85'))}`;
+          card.innerHTML = `
+            <div>
+              <div class="flex items-center justify-between gap-1.5">
+                <span class="font-display text-xs font-bold text-white">${st.name}</span>
+                <div class="flex items-center gap-1">${costBadge}<span class="rounded bg-slate-800 px-1.5 py-0.5 text-[9px] font-bold text-cyan-300">${st.era}</span></div>
+              </div>
+              <p class="mt-1 text-[10px] text-slate-300">${st.desc}</p>
+              <div class="mt-1.5 rounded-lg border border-cyan-400/25 bg-slate-950/75 px-2 py-1">
+                <div class="font-display text-[8px] font-black tracking-wider text-amber-300">★ ${st.perkTitle || 'ANOMALY TRAIT'}</div>
+                <div class="text-[9px] leading-snug text-cyan-200">${st.perk || ''}</div>
+              </div>
+              ${!owned && reqGate ? `<div class="mt-1.5 text-[9px] font-bold tracking-wider text-rose-300">MASTERY GATE: ${reqGate}</div>` : ''}
+            </div>
+            <button class="mt-2.5 w-full rounded-lg px-2 py-1.5 font-display text-[10px] font-extrabold tracking-wider transition ${btnCls}">${btnLabel}</button>
+          `;
+          if (owned && !equipped) {
             card.querySelector('button').addEventListener('click', () => {
               tech.anomalyId = st.id;
               saveTech();
               applyAnomalyStyle();
               SoundFX.lcars();
+              renderAnomalyModal();
+              updateHUD();
+            });
+          } else if (canBuy) {
+            card.querySelector('button').addEventListener('click', () => {
+              if ((tech.shards || 0) < st.cost) return;
+              tech.shards -= st.cost;
+              if (!tech.unlockedStyles.includes(st.id)) tech.unlockedStyles.push(st.id);
+              tech.anomalyId = st.id;
+              saveTech();
+              applyAnomalyStyle();
+              SoundFX.levelUp();
+              showToast(`ANOMALY FORM UNLOCKED: ${st.name.toUpperCase()}!`, 'high');
               renderAnomalyModal();
               updateHUD();
             });
@@ -11696,8 +11961,10 @@
             keys[k] = true;
             if (codeToKey[e.code]) keys[codeToKey[e.code]] = true;
           }
-          if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright', ' '].includes(k)) e.preventDefault();
-          if (k === ' ' && !e.repeat && state.started && !state.paused && !state.gameOver) {
+          const isSpace = (k === ' ' || e.code === 'Space');
+          if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(k) || isSpace) e.preventDefault();
+          if (isSpace && !e.repeat && state.started && !state.paused && !state.gameOver) {
+            if (document.activeElement && typeof document.activeElement.blur === 'function') document.activeElement.blur();
             triggerActiveAbility();
           }
           if ((k === 'escape' || k === 'p') && !e.repeat) {
@@ -11904,7 +12171,11 @@
       function triggerActiveAbility() {
         if (!state.started || state.paused || state.gameOver) return;
         const pwr = getPowerById(tech.equippedActive);
-        if (!pwr) return;
+        if (!pwr) {
+          showToast('NO ACTIVE ABILITY EQUIPPED • CONQUER ROMULUS, BAJOR, VULCAN, CARDASSIA OR GORN!', 'high');
+          SoundFX.lcars();
+          return;
+        }
         if ((state.activeAbCd || 0) > 0) {
           showToast(`${pwr.name} RECHARGING (${Math.ceil(state.activeAbCd)}s)`);
           return;
@@ -11916,10 +12187,12 @@
 
         if (pwr.id === 'pwr_romulan') {
           SoundFX.cloak(true);
-          spawnShockwave(state.pos.x, state.pos.y, 0x10b981, Math.max(18, state.radius * 2.6), 0.55);
+          spawnShockwave(state.pos.x, state.pos.y, 0x10b981, Math.max(22, state.radius * 3.0), 0.65);
+          spawnShockwave(state.pos.x, state.pos.y, 0x34d399, Math.max(12, state.radius * 1.8), 0.42);
+          showToast('SUBSPACE CLOAK ENGAGED (5.5s) • ENEMY TARGETING LOCK BROKEN!', 'high');
         } else if (pwr.id === 'pwr_bajoran') {
           SoundFX.warpJump();
-          spawnShockwave(state.pos.x, state.pos.y, 0x38bdf8, Math.max(14, state.radius * 2.2), 0.45);
+          spawnShockwave(state.pos.x, state.pos.y, 0x38bdf8, Math.max(16, state.radius * 2.4), 0.48);
           let bx = state.vel.x, bz = state.vel.y;
           const bSpd = Math.hypot(bx, bz);
           if (bSpd > 0.8) { bx /= bSpd; bz /= bSpd; }
@@ -11929,16 +12202,22 @@
           pushOutsideChasms(blinkPt, state.radius * 0.85);
           clampInsideArena(blinkPt, state.radius + 4);
           state.pos.set(blinkPt.x, blinkPt.z);
-          spawnShockwave(state.pos.x, state.pos.y, 0xa855f7, Math.max(18, state.radius * 2.6), 0.55);
-          state.shake = Math.max(state.shake, 0.45);
+          spawnShockwave(state.pos.x, state.pos.y, 0xa855f7, Math.max(22, state.radius * 3.0), 0.6);
+          spawnShockwave(state.pos.x, state.pos.y, 0x38bdf8, Math.max(12, state.radius * 1.9), 0.4);
+          state.shake = Math.max(state.shake, 0.52);
+          showToast('WORMHOLE BLINK • 48m SUBSPACE JUMP!', 'high');
         } else if (pwr.id === 'pwr_vulcan') {
           SoundFX.levelUp();
-          spawnShockwave(state.pos.x, state.pos.y, 0xf59e0b, 75, 0.75);
+          spawnShockwave(state.pos.x, state.pos.y, 0xf59e0b, 78, 0.82);
+          spawnShockwave(state.pos.x, state.pos.y, 0xfde68a, 46, 0.56);
+          state.shake = Math.max(state.shake, 0.35);
+          showToast('CHRONITON STASIS FIELD (6.5s) • ALL ENEMIES SLOWED 65%!', 'high');
         } else if (pwr.id === 'pwr_cardassian') {
           SoundFX.shear();
           state.empStunTimer = 4.5;
-          state.shake = Math.max(state.shake, 0.72);
-          spawnShockwave(state.pos.x, state.pos.y, 0xfb923c, 68, 0.7);
+          state.shake = Math.max(state.shake, 0.78);
+          spawnShockwave(state.pos.x, state.pos.y, 0xfb923c, 70, 0.75);
+          spawnShockwave(state.pos.x, state.pos.y, 0xfef08a, 42, 0.48);
           for (let pi = projectiles.length - 1; pi >= 0; pi--) {
             if (Math.hypot(projectiles[pi].x - state.pos.x, projectiles[pi].z - state.pos.y) < 72) {
               scene.remove(projectiles[pi].mesh);
@@ -11951,13 +12230,15 @@
               wc.active = false; wc.mesh.visible = false;
               recordCodex('prop_warpcore', 1);
               spawnShockwave(wc.x, wc.z, 0xfb923c, 22, 0.5);
-              addScore(150, 10, true);
+              addScore(150, 3, true);
             }
           }
+          showToast('OBSIDIAN EMP BLAST • HOSTILES STUNNED 4.5s & SILOS SHATTERED!', 'high');
         } else if (pwr.id === 'pwr_gorn') {
           SoundFX.collapse();
-          state.shake = Math.max(state.shake, 0.85);
-          spawnShockwave(state.pos.x, state.pos.y, 0x84cc16, 44, 0.6);
+          state.shake = Math.max(state.shake, 0.88);
+          spawnShockwave(state.pos.x, state.pos.y, 0x84cc16, 46, 0.65);
+          spawnShockwave(state.pos.x, state.pos.y, 0xd9f99d, 26, 0.42);
           for (const b of buildings) {
             const isSh = Boolean(b.shieldRef && b.shieldRef.active);
             if (b.cleared || b.collapsed || isSh || state.radius < b.minR) continue;
@@ -11972,6 +12253,7 @@
             const dr = Math.hypot(state.pos.x - r.x, state.pos.y - r.z);
             if (dr < 44 && dr > 0.1) { r.x += ((state.pos.x - r.x) / dr) * 18; r.z += ((state.pos.y - r.z) / dr) * 18; }
           }
+          showToast('GRAVITON SLAM • 44m COLLAPSE SHOCKWAVE!', 'high');
         }
         updateHUD();
       }
@@ -12110,7 +12392,13 @@
           const empStunned = (state.empStunTimer || 0) > 0;
           const enemyTimeScale = stasisActive ? 0.35 : 1.0;
           if (outerAnomalyRing && outerAnomalyRing.material && outerAnomalyRing.material.uniforms && outerAnomalyRing.material.uniforms.uOpacity) {
-            outerAnomalyRing.material.uniforms.uOpacity.value = playerCloaked ? 0.28 : 1.0;
+            outerAnomalyRing.material.uniforms.uOpacity.value = playerCloaked ? (0.18 + 0.08 * Math.sin(tSec * 10)) : 1.0;
+          }
+          if (holeRimGroup) {
+            holeRimGroup.visible = !playerCloaked;
+          }
+          if (vortexShaderMat && vortexShaderMat.uniforms && vortexShaderMat.uniforms.uOpacity) {
+            vortexShaderMat.uniforms.uOpacity.value = playerCloaked ? 0.35 : 1.0;
           }
 
           // Risa Resonance Recovery Passive: regenerate mass when wounded below 12m after 2.5s out of combat!
@@ -12150,7 +12438,7 @@
                   wc.active = false; wc.mesh.visible = false;
                   recordCodex('prop_warpcore', 1);
                   spawnShockwave(wc.x, wc.z, 0xf97316, 20, 0.45);
-                  addScore(150, 10, true);
+                  addScore(150, 3, true);
                 }
               }
               for (const b of buildings) {
@@ -12317,7 +12605,7 @@
                     state.shake = Math.max(state.shake, 0.72);
                     spawnShockwave(wc.x, wc.z, 0xa855f7, 28, 0.7);
                     spawnShockwave(wc.x, wc.z, 0xfbbf24, 18, 0.48);
-                    addScore(150, 10, true);
+                    addScore(150, 3, true);
                   }
                 }
               }
@@ -12359,8 +12647,8 @@
               state.shake = Math.max(state.shake, 0.9);
               spawnShockwave(ds.genX, ds.genZ, ds.shieldHex, 24, 0.65);
               spawnShockwave(ds.cx, ds.cz, ds.shieldHex, ds.r * 1.35, 0.9);
-              addScore(250, 15);
-              showToast('PLANETARY SHIELD SHATTERED • DISTRICT EXPOSED • +15 ◆!');
+              addScore(250, 8);
+              showToast('PLANETARY SHIELD SHATTERED • DISTRICT EXPOSED • +8 ◆!');
               saveRunState();
             } else if (dGen < state.radius * 1.05 && state.radius < ds.genMinR) {
               if (sizeWarnTimer <= 0.05) setSizeWarning('DEFLECTOR SHIELD GENERATOR', ds.genMinR);
@@ -12441,7 +12729,7 @@
                       wc.active = false; wc.mesh.visible = false;
                       recordCodex('prop_warpcore', 1);
                       spawnShockwave(wc.x, wc.z, 0x22c55e, 18, 0.4);
-                      addScore(150, 10, true);
+                      addScore(150, 3, true);
                     }
                   }
                   for (const rv of rovers) {
@@ -12449,7 +12737,7 @@
                       rv.swallowed = true; rv.mesh.visible = false;
                       recordCodex(rv.isRecon ? 'veh_recon' : 'veh_cargo', 1);
                       state.sectorRoversEaten++;
-                      addScore(35, 3);
+                      addScore(35, 1);
                       checkDirectives();
                     }
                   }
@@ -12500,7 +12788,7 @@
                       else { voxelInst.setMatrixAt(v.instIdx, dummy.matrix); dirtyVoxels = true; }
                     }
                   }
-                  addScore(Math.min(40, realActive * 4), 3);
+                  addScore(Math.min(40, realActive * 4), 1);
                 }
                 b.aliveCount = 0;
                 b.cleared = true;
@@ -12569,7 +12857,7 @@
                 scene.remove(rd.mesh);
                 if (!rd.noScore) {
                   SoundFX.heavy();
-                  addScore(40, 2);
+                  addScore(40, 0);
                 }
               }
             }
@@ -12612,7 +12900,7 @@
               const lastV = fallingVoxels.pop();
               if (fi < fallingVoxels.length) fallingVoxels[fi] = lastV;
               v.bldg.aliveCount--;
-              addScore(4, v.bldg.aliveCount === 0 ? 3 : 0);
+              addScore(4, v.bldg.aliveCount === 0 ? 1 : 0);
               dummy.position.set(0, -50, 0); dummy.scale.set(0, 0, 0);
               if (v.bldg.aliveCount <= 0 && !v.bldg.cleared) {
                 v.bldg.cleared = true;
@@ -12718,7 +13006,7 @@
                 if (propCodexKey) recordCodex(propCodexKey, 1);
                 if (p.name === 'PHASER TURRET' || p.name === 'LANDING PAD') SoundFX.heavy();
                 else SoundFX.swallow();
-                const garrisonBonus = (p.isTurret && state.sectorMod && state.sectorMod.id === 'heavy_garrison') ? 2 : 0;
+                const garrisonBonus = (p.isTurret && state.sectorMod && state.sectorMod.id === 'heavy_garrison') ? 1 : 0;
                 addScore(p.pts, p.shards + garrisonBonus);
                 if (p.isTurret) { state.sectorTurretsEaten++; checkDirectives(); }
               }
@@ -12781,12 +13069,136 @@
             }
           }
 
-          // Subspace Energy Fissures (Balanced Anti-Softlock Mass Recovery — capped right at next building threshold!)
-          const stuckBelowSmallest = (isFinite(smallestRemainingMinR) && (state.radius < smallestRemainingMinR + 0.35)) || (state.radius < 3.8);
+          // Sector Clearance Protocol & Anti-Farming Exhaustion Check
+          const allBuildingsCleared = state.totalBuildings > 0 && state.clearedBuildings >= state.totalBuildings;
+          const allDirectivesDone = state.sectorDirectives.length === 0 || state.sectorDirectives.every(d => d.done);
+          const liveBossShip = enemyShips.find(es => es.isBoss) || null;
+          const bossStillAlive = Boolean(liveBossShip);
+          const needBossAntiSoftlock = Boolean(liveBossShip && state.radius < liveBossShip.cls.minR + 0.35);
+
+          if (allBuildingsCleared && !state.sectorExhausted) {
+            if (allDirectivesDone && !bossStillAlive) {
+              state.sectorExhausted = true;
+              state.sectorCollapseTimer = 10.0;
+              showToast(`SECTOR CLEARED • PLANETARY ENFORCER DREADNOUGHT INBOUND IN 10s — WARP OUT NOW!`, 'high');
+            } else if (!bossStillAlive) {
+              state.postClearGrace = (state.postClearGrace || 0) + dt;
+              if (state.postClearGrace >= 25.0) {
+                state.sectorExhausted = true;
+                state.sectorCollapseTimer = 10.0;
+                showToast(`SECTOR EXHAUSTED • PLANETARY ENFORCER DREADNOUGHT INBOUND IN 10s — WARP OUT NOW!`, 'high');
+              }
+            }
+          }
+
+          if (state.sectorExhausted) {
+            // Despawn leftover farmable convoys, fissures & meteors so zero infinite post-clear farming is possible!
+            for (let fi = fissures.length - 1; fi >= 0; fi--) { scene.remove(fissures[fi].mesh); fissures.splice(fi, 1); }
+            for (let mi = meteors.length - 1; mi >= 0; mi--) {
+              scene.remove(meteors[mi].mesh);
+              if (meteors[mi].targetRing) scene.remove(meteors[mi].targetRing);
+              if (meteors[mi].craterRing) scene.remove(meteors[mi].craterRing);
+              meteors.splice(mi, 1);
+            }
+            for (let ci = convoys.length - 1; ci >= 0; ci--) { scene.remove(convoys[ci].mesh); scene.remove(convoys[ci].ring); convoys.splice(ci, 1); }
+            if (state.sectorCollapseTimer > 0) {
+              state.sectorCollapseTimer = Math.max(0, state.sectorCollapseTimer - dt);
+              setCustomWarning(`RED ALERT • PLANETARY ENFORCER ARRIVING IN ${Math.ceil(state.sectorCollapseTimer)}s — WARP OUT NOW!`, 0.35);
+              if (state.sectorCollapseTimer <= 0 && !planetaryEnforcer && !state.enforcerFired) {
+                spawnPlanetaryEnforcer();
+              }
+            } else if (!planetaryEnforcer) {
+              setCustomWarning('SECTOR EXHAUSTED • CLICK WARP TO JUMP TO YOUR NEXT WORLD', 0.35);
+            }
+          }
+
+          // Planetary Enforcer Dreadnought Cinema Loop (world-covering shadow, weapon charge, and baseline-diameter obliteration!)
+          if (planetaryEnforcer) {
+            const pe = planetaryEnforcer;
+            pe.t += dt;
+            const arriveK = clamp(pe.t / 2.2, 0, 1);
+            const easeOut = 1 - Math.pow(1 - arriveK, 3);
+            const targetEX = state.pos.x;
+            const targetEZ = state.pos.y - 8.0;
+            pe.x = lerp(pe.x, targetEX, Math.min(1, dt * (arriveK < 1 ? 2.4 : 1.6)));
+            pe.z = lerp(pe.z, targetEZ, Math.min(1, dt * (arriveK < 1 ? 2.4 : 1.6)));
+            pe.y = lerp(pe.hoverY + 42, pe.hoverY, easeOut) + Math.sin(tSec * 0.9) * 1.4;
+            pe.mesh.position.set(pe.x, pe.y, pe.z);
+            const warpStretch = Math.max(0, 1 - pe.t / 1.4);
+            pe.mesh.scale.set(
+              pe.colScale * (1 - warpStretch * 0.32),
+              pe.colScale * (1 - warpStretch * 0.32),
+              pe.colScale * (1 + warpStretch * 2.4)
+            );
+            const desiredEYaw = Math.atan2(state.pos.x - pe.x, state.pos.y - pe.z);
+            if (Math.hypot(state.pos.x - pe.x, state.pos.y - pe.z) > 4) {
+              const eDiff = Math.atan2(Math.sin(desiredEYaw - pe.mesh.rotation.y), Math.cos(desiredEYaw - pe.mesh.rotation.y));
+              pe.mesh.rotation.y += clamp(eDiff, -0.6 * dt, 0.6 * dt);
+            }
+            // Eclipse the entire colony basin in colossal shadow & dim sunlight!
+            pe.shadowDisc.position.set(pe.x, 0.19, pe.z);
+            pe.shadowMat.opacity = 0.78 * easeOut;
+            if (sunLight) sunLight.intensity = lerp(1.98, 0.54, easeOut);
+            if (hemiLight) hemiLight.intensity = lerp(0.54, 0.24, easeOut);
+            updateThrusterOverdrive(pe.engineHalos, pe.fired ? 0.3 : (0.55 + arriveK * 0.45), tSec, 0, pe.impulseMeshes);
+
+            if (!pe.fired) {
+              const chargeFrac = clamp((pe.t - 1.6) / (pe.fireTime - 1.6), 0, 1);
+              pe.chargeOrb.position.set(pe.x, pe.y - 8.5, pe.z);
+              pe.chargeMat.opacity = chargeFrac > 0 ? (0.45 + 0.55 * chargeFrac) : 0;
+              const orbSc = 6 + chargeFrac * 34 + Math.sin(tSec * 22) * (2.5 * chargeFrac);
+              pe.chargeOrb.scale.set(orbSc, orbSc, 1);
+              pe.targetRing.position.set(state.pos.x, 0.28, state.pos.y);
+              const lockR = Math.max(state.radius * 1.15, (state.radius * 3.6) * (1 - chargeFrac * 0.68));
+              pe.targetRing.scale.set(lockR, lockR, 1);
+              pe.targetMat.opacity = chargeFrac > 0 ? (0.35 + 0.55 * Math.abs(Math.sin(tSec * (6 + chargeFrac * 14)))) : 0;
+              const remSec = Math.max(1, Math.ceil(pe.fireTime - pe.t));
+              setCustomWarning(`PLANETARY ENFORCER WEAPONS LOCK (${remSec}s) • WARP OUT NOW OR LOSE YOUR DIAMETER!`, 0.35);
+
+              if (pe.t >= pe.fireTime) {
+                pe.fired = true;
+                state.enforcerFired = true;
+                pe.beamGroup.position.set(state.pos.x, 0, state.pos.y);
+                pe.beamGroup.visible = true;
+                pe.targetMat.opacity = 0;
+                SoundFX.explosion();
+                SoundFX.shipDestroy();
+                state.shake = 1.65;
+                spawnShockwave(state.pos.x, state.pos.y, pe.beamCol, 68, 1.05);
+                spawnShockwave(state.pos.x, state.pos.y, 0xffffff, 42, 0.72);
+                spawnShockwave(state.pos.x, state.pos.y, 0xfbbf24, 28, 0.55);
+
+                // Immersive Penalty: preserve 100% of world destruction & conquest, but shatter anomaly diameter back to baseline for next wave!
+                const baseR = 4.0 + (tech.startSize || 0) * 0.25;
+                state.radius = baseR;
+                state.visualRadius = baseR;
+                saveRunState();
+                updateHUD();
+                showToast(`ENFORCER ORBITAL STRIKE! DIAMETER RESET TO ${(baseR * 2).toFixed(1)}m FOR NEXT WAVE — WORLD CONQUEST PRESERVED!`, 'high');
+              }
+            } else {
+              const postT = pe.t - pe.fireTime;
+              const fade = clamp(1 - postT / 1.5, 0, 1);
+              pe.beamGroup.position.set(state.pos.x, 0, state.pos.y);
+              pe.beamOuterMat.opacity = 0.9 * fade;
+              pe.beamCoreMat.opacity = 0.98 * fade;
+              pe.beamGroup.scale.set(0.6 + fade * 1.1, 1, 0.6 + fade * 1.1);
+              pe.chargeMat.opacity = 0.85 * fade;
+              setCustomWarning('EVENT HORIZON SHATTERED TO BASELINE • WARPING TO GALACTIC STAR CHART...', 0.35);
+              if (postT >= 1.75 && !pe.modalOpened) {
+                pe.modalOpened = true;
+                state.collapseModalTriggered = true;
+                openStarChartModal(false);
+              }
+            }
+          }
+
+          // Subspace Energy Fissures (Balanced Anti-Softlock Mass Recovery — stops spawning once all buildings are cleared!)
+          const stuckBelowSmallest = (!allBuildingsCleared && ((isFinite(smallestRemainingMinR) && (state.radius < smallestRemainingMinR + 0.35)) || (state.radius < 3.8))) || needBossAntiSoftlock;
           state.fissureSpawnTimer = (state.fissureSpawnTimer || 3.0) - dt;
           const activeFissures = fissures.filter(f => f.active).length;
           const isIonStorm = Boolean(state.sectorMod && state.sectorMod.id === 'ion_storm');
-          if (stuckBelowSmallest && activeFissures < 3 && state.fissureSpawnTimer <= 0) {
+          if (!state.sectorExhausted && stuckBelowSmallest && activeFissures < 3 && state.fissureSpawnTimer <= 0) {
             const spot = findEnergyFissureSpot();
             if (spot) {
               spawnEnergyFissure(spot.x, spot.z);
@@ -12795,7 +13207,7 @@
             } else {
               state.fissureSpawnTimer = 1.6;
             }
-          } else if (!stuckBelowSmallest && (isIonStorm || state.clearedBuildings >= 20) && activeFissures < (isIonStorm ? 3 : 1) && state.fissureSpawnTimer <= 0) {
+          } else if (!allBuildingsCleared && !state.sectorExhausted && !stuckBelowSmallest && (isIonStorm || state.clearedBuildings >= 20) && activeFissures < (isIonStorm ? 3 : 1) && state.fissureSpawnTimer <= 0) {
             const spot = findEnergyFissureSpot();
             if (spot) spawnEnergyFissure(spot.x, spot.z);
             state.fissureSpawnTimer = isIonStorm ? 12.0 : 28.0;
@@ -12825,11 +13237,11 @@
                 const boost = Math.min(0.85 * risaMult, recoveryCap - state.radius);
                 state.radius = Math.min(MAX_RADIUS, state.radius + boost);
                 if (state.radius > state.peakRadius) state.peakRadius = state.radius;
-                addScore(35, 3, true);
+                addScore(35, 1, true);
               } else {
                 // Anti-exploit cap: already large enough for remaining buildings -> tiny bonus only!
                 state.radius = Math.min(MAX_RADIUS, state.radius + 0.06 * risaMult);
-                addScore(35, 3, true);
+                addScore(35, 1, true);
               }
               checkDirectives();
             } else if (f.life <= 0) {
@@ -12839,11 +13251,11 @@
             }
           }
 
-          // Orbital Dilithium / Chroniton / Neutronium Meteors (Active from the very start of every world & continue through/after 100% clear!)
+          // Orbital Dilithium / Chroniton / Neutronium Meteors (Active throughout the sector; stops spawning once all buildings are cleared!)
           if (typeof state.meteorSpawnTimer !== 'number') state.meteorSpawnTimer = 10.0;
           state.meteorSpawnTimer -= dt;
           const activeMeteorCount = meteors.filter(m => m.active).length;
-          if (state.meteorSpawnTimer <= 0 && activeMeteorCount < 4) {
+          if (!state.sectorExhausted && (!allBuildingsCleared || needBossAntiSoftlock) && state.meteorSpawnTimer <= 0 && activeMeteorCount < 4) {
             const mSpot = findMeteorLandingSpot();
             if (mSpot) {
               spawnOrbitalMeteor(mSpot.x, mSpot.z);
@@ -12997,7 +13409,7 @@
                 recordCodex(`crew_${c.race || 'federation'}`, 1);
                 if (state.sectorCrewEaten % 3 === 0 || state.sectorCrewEaten >= 20) checkDirectives();
               }
-              addScore(c.isTribble ? 14 : 10, c.isTribble ? 2 : 0);
+              addScore(c.isTribble ? 14 : 10, 0);
               continue;
             }
 
@@ -13231,7 +13643,7 @@
                     SoundFX.scream(true, currentBiome.species);
                   }
                   SoundFX.shipDestroy();
-                  addScore(sh.pts + sh.boarded * 20, sh.shards + Math.ceil(sh.boarded / 2));
+                  addScore(sh.pts + sh.boarded * 20, sh.shards + (sh.boarded > 0 ? 1 : 0));
                   state.sectorShuttlesEaten++; checkDirectives();
                   continue;
                 }
@@ -13303,7 +13715,7 @@
                 }
                 SoundFX.shipDestroy();
                 spawnShockwave(sh.x, sh.z, 0x38bdf8, 16, 0.5);
-                addScore(sh.pts + 30 + sh.boarded * 22, sh.shards + 2 + Math.ceil(sh.boarded / 2));
+                addScore(sh.pts + 30 + sh.boarded * 22, sh.shards + 1);
                 state.sectorShuttlesEaten++; checkDirectives();
                 continue;
               }
@@ -13377,7 +13789,7 @@
                 recordCodex(`shuttle_${sh.race || 'federation'}`, 1);
                 SoundFX.shipDestroy();
                 spawnShockwave(sh.x, sh.z, 0x38bdf8, 16, 0.5);
-                addScore(sh.pts + 25, sh.shards + 2);
+                addScore(sh.pts + 25, sh.shards + 1);
                 state.sectorShuttlesEaten++; checkDirectives();
                 continue;
               }
@@ -13456,8 +13868,8 @@
               r.swallowed = true; r.mesh.visible = false;
               recordCodex(r.isRecon ? 'veh_recon' : 'veh_cargo', 1);
               SoundFX.heavy();
-              const gBonus = (state.sectorMod && state.sectorMod.id === 'heavy_garrison') ? 2 : 0;
-              addScore(r.isRecon ? 38 : 28, (r.isRecon ? 3 : 2) + gBonus);
+              const gBonus = (state.sectorMod && state.sectorMod.id === 'heavy_garrison') ? 1 : 0;
+              addScore(r.isRecon ? 38 : 28, 1 + gBonus);
               state.sectorRoversEaten++;
               checkDirectives();
               continue;
@@ -13585,10 +13997,10 @@
             }
           }
 
-          // Cross-Map High-Value Armored Dilithium Convoys (tempts player off the outer rim for big mass & Shard jackpots!)
+          // Cross-Map High-Value Armored Dilithium Convoys (stops spawning once 100% of buildings are cleared!)
           if (typeof state.convoySpawnTimer !== 'number') state.convoySpawnTimer = 22.0;
           state.convoySpawnTimer -= dt;
-          if (state.convoySpawnTimer <= 0 && convoys.length < 1) {
+          if (!allBuildingsCleared && !state.sectorExhausted && state.convoySpawnTimer <= 0 && convoys.length < 1) {
             spawnDilithiumConvoy();
             state.convoySpawnTimer = 38.0 + Math.random() * 14.0;
           }
@@ -13608,9 +14020,9 @@
               if (state.radius > state.peakRadius) state.peakRadius = state.radius;
               recordCodex('veh_cargo', 1);
               state.sectorRoversEaten++;
-              addScore(220, 18, true);
+              addScore(220, 10, true);
               checkDirectives();
-              showToast(`INTERCEPTED DILITHIUM CONVOY • +${((state.radius - prevR) * 2).toFixed(1)}m MASS & +18 ◆!`);
+              showToast(`INTERCEPTED DILITHIUM CONVOY • +${((state.radius - prevR) * 2).toFixed(1)}m MASS & +10 ◆!`);
               continue;
             }
             const convoyPullR = pullR * (hasPassivePower('pwr_ferengi') ? 2.4 : 1.05);
@@ -13769,12 +14181,24 @@
                 applyShipCloakVisuals(s, tSec);
                 continue;
               }
-              // Persistent visual hull damage sparks & plasma bursts whenever the Flagship has sustained damage!
+              // Persistent visual hull breach scars, trailing plasma smoke & crackling hull sparks whenever the Flagship has sustained damage!
+              syncFlagshipHullBreaches(s, tSec);
               const bossDmgFrac = 1 - ((s.bossHp - (s.bossDrain || 0)) / Math.max(1, s.bossMaxHp));
-              if (bossDmgFrac > 0.08 || s.bossCrippled) {
+              if (bossDmgFrac > 0.10 || s.bossCrippled) {
+                const dmgSeverity = s.bossCrippled ? 1.0 : clamp(bossDmgFrac, 0.12, 1.0);
+                s.dmgSmokeTimer = (s.dmgSmokeTimer || 0) - dt;
+                if (s.dmgSmokeTimer <= 0) {
+                  s.dmgSmokeTimer = (IS_MOBILE_GPU ? 0.28 : 0.16) * (1.45 - dmgSeverity * 0.85);
+                  const brOff = (Math.random() - 0.5) * (3.2 * (s.cls.scale * 0.55));
+                  const brOffZ = (Math.random() - 0.5) * (3.2 * (s.cls.scale * 0.55));
+                  spawnHullDamagePuff(s.x + brOff, s.y + 1.6, s.z + brOffZ, 'smoke', 0.9 + dmgSeverity * 0.75);
+                  if (Math.random() < 0.45 + dmgSeverity * 0.4) {
+                    spawnHullDamagePuff(s.x + brOff, s.y + 1.4, s.z + brOffZ, 'spark', 0.85 + dmgSeverity * 0.65);
+                  }
+                }
                 s.dmgSparkTimer = (s.dmgSparkTimer || 0) - dt;
                 if (s.dmgSparkTimer <= 0) {
-                  s.dmgSparkTimer = s.bossCrippled ? 0.32 : clamp(1.75 - bossDmgFrac * 1.25, 0.48, 1.75);
+                  s.dmgSparkTimer = s.bossCrippled ? 0.36 : clamp(1.8 - dmgSeverity * 1.25, 0.55, 1.8);
                   const spAng = Math.random() * Math.PI * 2;
                   const spRad = (2.0 + Math.random() * 4.5) * (s.cls.scale * 0.42);
                   spawnShockwave(s.x + Math.cos(spAng) * spRad, s.z + Math.sin(spAng) * spRad, s.bossHp === 1 ? 0xf43f5e : 0xf97316, s.bossHp === 1 ? 11 : 7.5, 0.34);
@@ -13835,18 +14259,23 @@
               if (sizeWarnTimer <= 0.05) setSizeWarning(s.cls.name, s.cls.minR);
             }
 
-            // With Orbital Gravity Well (or Boss Emergency Lock) + sufficient diameter, ship fights to escape — HOLD STILL to anchor & overpower it!
-            if (canEat && d < state.radius * (s.isBoss ? 1.32 : 1.18)) {
+            // With Orbital Gravity Well (or Boss Emergency Lock) + sufficient diameter, ship locks strictly into the devour pull sequence!
+            // Mobile APK gets slightly wider pull-lock forgiveness & gentler anchor motion tolerance for touchscreen controls!
+            const pullEntryMult = s.isBoss ? (IS_MOBILE_GPU ? 1.40 : 1.32) : (IS_MOBILE_GPU ? 1.28 : 1.18);
+            if (canEat && d < state.radius * pullEntryMult) {
               s.siphoning = true;
               s.recoverTimer = 0;
+              s.dashTimer = 0;
+              s.dashCd = Math.max(s.dashCd || 0, 5.5);
               const nx = dx / d, nz = dz / d; // Toward anomaly center
-              const centerLock = clamp(1 - d / (state.radius * (s.isBoss ? 1.32 : 1.18)), 0, 1);
+              const centerLock = clamp(1 - d / (state.radius * pullEntryMult), 0, 1);
               // Slow, deliberate pilot evasive weave instead of rapid side-to-side wobble
               const strafe = Math.sin(tSec * 0.72 + (s.strugglePhase || 0)) * 0.34;
 
               // Moving weakens gravitational anchor so escaping starships can break free; holding still builds full capture lock!
               const holeSpd = Math.hypot(state.vel.x, state.vel.y);
-              const anchor = clamp(1 - holeSpd / (hasPassivePower('pwr_federation') ? 22.0 : 10.0), 0.0, 1.0);
+              const anchorTol = hasPassivePower('pwr_federation') ? (IS_MOBILE_GPU ? 26.0 : 22.0) : (IS_MOBILE_GPU ? 14.0 : 10.0);
+              const anchor = clamp(1 - holeSpd / anchorTol, 0.0, 1.0);
               const lockMult = (hasPassivePower('pwr_federation') ? 1.25 : 1.0) * (tech.anomalyId === 'crystalline' ? 1.45 : 1.0);
               if (anchor >= 0.65) {
                 s.lockCharge = Math.min(1.0, (s.lockCharge || 0) + dt * 0.72 * lockMult);
@@ -13903,7 +14332,7 @@
               s.escapeDirX = ex;
               s.escapeDirZ = ez;
               const crippledBoss = Boolean(s.isBoss && s.bossCrippled);
-              const escapeHoriz = crippledBoss ? 0 : (s.cls.speed * 1.48 * shipTime);
+              const escapeHoriz = crippledBoss ? 0 : (s.cls.speed * (IS_MOBILE_GPU ? 1.24 : 1.48) * shipTime);
               const pullHoriz = crippledBoss
                 ? (18.0 + centerLock * 14.0)
                 : ((2.8 + centerLock * 4.5) + anchor * (7.5 + centerLock * 9.5 + (s.lockCharge || 0) * 7.5));
@@ -13990,13 +14419,13 @@
                   spawnShockwave(s.x, s.z, 0xf59e0b, 38, 0.95);
                   spawnShockwave(s.x, s.z, 0x38bdf8, 24, 0.65);
                   state.shake = Math.max(state.shake, 1.15);
-                  addScore(1500, 80);
+                  addScore(1500, 30);
                   const bossOmega = Math.round(100 * state.omegaMult);
                   showToast(`FLAGSHIP DEVOURED: ${s.cls.name} • +${bossOmega} OMEGA INFAMY${polaronTxt}!`, 'high');
                   awardOmegaXp(bossOmega);
                 } else {
                   spawnShockwave(s.x, s.z, 0x38bdf8, 22, 0.6);
-                  addScore(320, 20);
+                  addScore(320, 8);
                   awardOmegaXp(Math.round(18 * state.omegaMult));
                   showToast(`OVERPOWERED & DEVOURED ${s.cls.name}${polaronTxt}!`);
                 }
@@ -14088,13 +14517,42 @@
               continue;
             }
 
-            // Tactical Flanking, Interceptor Cut-Off AI & Ship-to-Ship Separation!
+            // Energetic, Intelligent Tactical Flanking, Impulse Sweeps & Mobile-Balanced Evasion!
+            // (Attack cadence, fleet stagger & damage scaling stay 100% unchanged; gravity entry immediately locks into devour pull!)
             if (s.flankSlot === undefined) s.flankSlot = (i / Math.max(1, enemyShips.length)) * Math.PI * 2 + (Math.random() - 0.5) * 0.5;
-            s.flankSlot += dt * (s.isBoss ? 0.12 : (i % 2 === 0 ? 0.22 : -0.22));
+            if (s.flankDir === undefined) s.flankDir = (i % 2 === 0) ? 1 : -1;
+            if (s.flankSwitchCd === undefined) s.flankSwitchCd = 8.0 + Math.random() * 6.0;
+            if (s.dashCd === undefined) s.dashCd = 5.0 + Math.random() * 4.5;
+            if (s.dashTimer === undefined) s.dashTimer = 0;
+
+            s.flankSwitchCd -= dt * shipTime;
+            if (s.flankSwitchCd <= 0) {
+              s.flankDir = -s.flankDir;
+              s.flankSwitchCd = 9.0 + Math.random() * 6.0;
+            }
+            const orbitRate = s.isBoss ? (IS_MOBILE_GPU ? 0.14 : 0.18) : (IS_MOBILE_GPU ? 0.28 : 0.36);
+            s.flankSlot += dt * orbitRate * s.flankDir * shipTime;
             // During the opening 14s grace window on a new world, starships patrol wide outside firing range so you aren't ambushed on start!
             const desiredDist = inOpeningGrace
               ? (135 + state.radius * 1.2)
               : (canEat ? (36 + state.radius * 0.82) : (30 + state.radius * 0.88));
+            const safeAnomalyR = inOpeningGrace
+              ? Math.max(115.0, state.radius * 2.5 + 80.0)
+              : Math.max(state.radius * (canEat ? 1.85 : 1.55) + 14.0, desiredDist * 0.76);
+
+            // Periodic tactical impulse repositioning sweeps ONLY when safely outside close chase range (never lets chased ships outrun you!)
+            if (!inOpeningGrace && d > safeAnomalyR + 12.0 && !s.charging) {
+              s.dashCd -= dt * shipTime;
+              if (s.dashCd <= 0 && s.dashTimer <= 0) {
+                s.flankSlot += (1.25 + Math.random() * 0.75) * s.flankDir;
+                s.dashTimer = IS_MOBILE_GPU ? 1.1 : 1.35;
+                s.dashCd = (IS_MOBILE_GPU ? 8.5 : 6.5) + Math.random() * 4.0;
+              }
+            } else if (d <= safeAnomalyR + 12.0) {
+              s.dashTimer = 0;
+            }
+            if (s.dashTimer > 0) s.dashTimer = Math.max(0, s.dashTimer - dt * shipTime);
+
             const holeSpdNow = Math.hypot(state.vel.x, state.vel.y);
             const isInterceptor = !inOpeningGrace && !s.isBoss && INTERCEPTOR_IDS.has(s.cls.id);
             let targetFlankX, targetFlankZ;
@@ -14102,7 +14560,7 @@
               // Fast escort interceptors predict anomaly movement and cut off AHEAD of your path (breaking circle kiting!)
               const vnx = state.vel.x / holeSpdNow, vnz = state.vel.y / holeSpdNow;
               const leadDist = desiredDist + 14.0;
-              const latSign = (i % 2 === 0) ? 1 : -1;
+              const latSign = s.flankDir;
               targetFlankX = state.pos.x + vnx * leadDist - vnz * (16.0 * latSign);
               targetFlankZ = state.pos.y + vnz * leadDist + vnx * (16.0 * latSign);
             } else {
@@ -14133,10 +14591,8 @@
               steerX /= sl2; steerZ /= sl2;
             }
 
-            // Anomaly Keep-Out & Tangential Orbit Avoidance: starships NEVER voluntarily fly through or across the anomaly!
-            const safeAnomalyR = inOpeningGrace
-              ? Math.max(115.0, state.radius * 2.5 + 80.0)
-              : Math.max(state.radius * (canEat ? 1.85 : 1.55) + 14.0, desiredDist * 0.76);
+            // Anomaly Keep-Out & Tangential Orbit Avoidance: starships NEVER voluntarily fly through the anomaly,
+            // yet retreat gently enough when chased that players (especially on mobile APK!) can steadily catch & lock them!
             const awayX = -dx / d, awayZ = -dz / d;
             // Check if the direct line to targetFlank passes across the anomaly danger zone -> orbit around it instead!
             const projT = clamp(((state.pos.x - s.x) * steerX + (state.pos.y - s.z) * steerZ), 0, stLen);
@@ -14147,19 +14603,19 @@
               const orbSign = crossA >= 0 ? 1 : -1;
               // Pure tangential orbit around the anomaly perimeter (plus slight outward bias if close)
               const tangX = -awayZ * orbSign, tangZ = awayX * orbSign;
-              const outBias = d < safeAnomalyR ? 0.65 : 0.2;
+              const outBias = d < safeAnomalyR ? 0.52 : 0.18;
               steerX = tangX + awayX * outBias;
               steerZ = tangZ + awayZ * outBias;
               const sL = Math.hypot(steerX, steerZ) || 1;
               steerX /= sL; steerZ /= sL;
             }
             if (d < safeAnomalyR) {
-              // Strong evasive repulsion whenever inside safe standoff distance so ships actively avoid entering the event horizon!
-              const pushA = ((safeAnomalyR - d) / Math.max(12.0, safeAnomalyR)) * (canEat ? 4.2 : 3.0);
+              // Measured evasive standoff whenever inside safe distance (kept catchable on both PC & mobile!)
+              const pushA = ((safeAnomalyR - d) / Math.max(12.0, safeAnomalyR)) * (canEat ? (IS_MOBILE_GPU ? 2.6 : 3.3) : 2.6);
               const crossA = awayX * steerZ - awayZ * steerX;
               const orbSign = crossA >= 0 ? 1 : -1;
-              steerX += (awayX * 1.45 - awayZ * 0.85 * orbSign) * pushA;
-              steerZ += (awayZ * 1.45 + awayX * 0.85 * orbSign) * pushA;
+              steerX += (awayX * 1.25 - awayZ * 0.95 * orbSign) * pushA;
+              steerZ += (awayZ * 1.25 + awayX * 0.95 * orbSign) * pushA;
             }
 
             // Strong inter-ship separation AND impassable mountain obstacle avoidance so starships navigate cleanly AROUND mountains!
@@ -14193,22 +14649,32 @@
             const combX = steerX + sepX, combZ = steerZ + sepZ;
             const combLen = Math.hypot(combX, combZ) || 1;
             const modShipMult = (state.sectorMod && (state.sectorMod.id === 'graviton_surge' || state.sectorMod.id === 'omega_convergence')) ? 1.12 : 1.0;
-            const pursueSpd = s.cls.speed * 1.06 * modShipMult * shipTime;
-            const moveFactor = clamp(stLen / 10.0, 0.35, 1.0);
+            const isCloseEvading = (d < safeAnomalyR);
+            const cruiseMult = isCloseEvading
+              ? (IS_MOBILE_GPU ? 0.82 : 0.94)
+              : (s.dashTimer > 0 ? (IS_MOBILE_GPU ? 1.22 : 1.38) : (IS_MOBILE_GPU ? 1.08 : 1.24));
+            const pursueSpd = s.cls.speed * cruiseMult * modShipMult * shipTime;
+            const moveFactor = clamp(stLen / 9.0, 0.48, 1.0);
             s.x += (combX / combLen) * pursueSpd * moveFactor * dt;
             s.z += (combZ / combLen) * pursueSpd * moveFactor * dt;
             pushOutsideMountains(s, shipMtnPad);
             clampInsideArena(s, s.isBoss ? 44 : 38);
-            s.mesh.position.set(s.x, s.y + Math.sin(now * 0.002 + i) * 0.7, s.z);
+            const swoopY = Math.sin(tSec * 1.22 + i * 1.85) * (s.isBoss ? 1.3 : 2.3);
+            s.mesh.position.set(s.x, s.y + swoopY, s.z);
             s.mesh.rotation.order = 'YXZ';
-            const chaseYaw = Math.atan2(dx, dz);
-            const cyDiff = Math.atan2(Math.sin(chaseYaw - s.mesh.rotation.y), Math.cos(chaseYaw - s.mesh.rotation.y));
-            s.mesh.rotation.y += clamp(cyDiff, -2.5 * dt, 2.5 * dt);
-            s.mesh.rotation.x = lerp(s.mesh.rotation.x, (s.isBoss && s.bossHp === 1) ? 0.08 : 0, Math.min(1, dt * 2.6));
+            // Dynamic Star Trek flight attitude: fly nose-first & bank smoothly into flanking maneuvers, sweeping nose onto target only to fire!
+            const aimingAtAnomaly = Boolean(s.charging || (s.fireTimer < 1.35 && d < ((s.cls.range || 40) + (s.isBoss ? 22 : 0) + state.radius * 0.85)));
+            const desiredYaw = aimingAtAnomaly ? Math.atan2(dx, dz) : Math.atan2(combX, combZ);
+            const cyDiff = Math.atan2(Math.sin(desiredYaw - s.mesh.rotation.y), Math.cos(desiredYaw - s.mesh.rotation.y));
+            const turnRate = s.isBoss ? 2.2 : 3.2;
+            s.mesh.rotation.y += clamp(cyDiff, -turnRate * dt, turnRate * dt);
+            const targetPitch = (s.isBoss && s.bossHp === 1) ? 0.08 : clamp(-Math.cos(tSec * 1.22 + i * 1.85) * 0.08, -0.1, 0.1);
+            s.mesh.rotation.x = lerp(s.mesh.rotation.x, targetPitch, Math.min(1, dt * 2.8));
             const damagedList = (s.isBoss && s.bossHp < s.bossMaxHp) ? (s.bossHp === 1 ? 0.16 : 0.07) : 0;
-            s.mesh.rotation.z = lerp(s.mesh.rotation.z, clamp(-cyDiff * 0.22 + damagedList, -0.26, 0.26), Math.min(1, dt * 2.8));
+            s.mesh.rotation.z = lerp(s.mesh.rotation.z, clamp(-cyDiff * 0.34 + damagedList, -0.36, 0.36), Math.min(1, dt * 3.4));
             s.ring.position.set(s.x, 0.24, s.z);
-            s.thrustBoost = lerp(s.thrustBoost || 0, 0.0, Math.min(1, dt * 3.2));
+            const cruiseBoost = s.dashTimer > 0 ? 0.48 : (moveFactor > 0.72 && !isCloseEvading ? 0.16 : 0.0);
+            s.thrustBoost = lerp(s.thrustBoost || 0, cruiseBoost, Math.min(1, dt * 3.6));
             updateThrusterOverdrive(s.engineHalos, s.thrustBoost, tSec, i, s.impulseMeshes);
             applyShipCloakVisuals(s, tSec);
 
@@ -14293,9 +14759,9 @@
             }
           }
 
-          // Random Starship Warp-In Reinforcements (race-pure fleet continues trying to stop the anomaly!)
+          // Random Starship Warp-In Reinforcements (halts automatically once sector buildings & directives are exhausted!)
           const maxSectorShips = Math.min(4, Math.max(2, 1 + Math.floor(state.sector / 2)));
-          if (enemyShips.length < maxSectorShips) {
+          if (!state.sectorExhausted && !(allBuildingsCleared && allDirectivesDone) && enemyShips.length < maxSectorShips) {
             if (state.warpReinforceTimer <= 0) {
               state.warpReinforceTimer = 14 + Math.random() * 14;
             } else {
@@ -14354,6 +14820,29 @@
             sw.mesh.scale.set(sc, sc, 1);
             sw.mesh.material.opacity = (1 - k) * 0.7;
             if (k >= 1) { disposeObject3D(sw.mesh); shockwaves.splice(i, 1); }
+          }
+
+          for (let i = hullDamagePuffs.length - 1; i >= 0; i--) {
+            const hp = hullDamagePuffs[i];
+            hp.t += dt;
+            const k = clamp(hp.t / hp.dur, 0, 1);
+            hp.sprite.position.x += hp.vx * dt;
+            hp.sprite.position.y += hp.vy * dt;
+            hp.sprite.position.z += hp.vz * dt;
+            if (hp.isSpark) {
+              hp.vy -= 14.0 * dt;
+              const sc = hp.baseSc * (1 - k * 0.75);
+              hp.sprite.scale.set(sc, sc, 1);
+              hp.mat.opacity = 0.95 * (1 - k);
+            } else {
+              const sc = hp.baseSc * (1 + k * 2.1);
+              hp.sprite.scale.set(sc, sc, 1);
+              hp.mat.opacity = 0.58 * Math.pow(1 - k, 1.35);
+            }
+            if (k >= 1) {
+              disposeObject3D(hp.sprite);
+              hullDamagePuffs.splice(i, 1);
+            }
           }
 
           for (let i = warpStreaks.length - 1; i >= 0; i--) {

@@ -16,6 +16,13 @@ A 3D Star Trek world-devouring anomaly action-roguelite built with Three.js, Tai
 
 ## What's New (Plain-English Summary)
 
+### v1.0.5 — Anomaly Style Shard Shop, Smarter Starship Flight, Flagship Hull Damage & Anti-Farm Warp Timer
+- **Anomaly Style Shard Shop & Balanced Shard Economy**: All 10 anomaly forms now unlock through a Chroniton Shard Shop (`250 ◆` to `2,000 ◆`) paired with world conquest, Flagship, and Sector 001 mastery milestones. Routine street clutter no longer drops Shards and Shard bonuses stack cleanly so unlocking every form feels earned.
+- **Livelier, Smarter Starship Flight (Balanced for PC & Mobile)**: Enemy starships now bank into turns, weave vertically, and execute periodic impulse flanking sweeps—while keeping their exact same fair weapon speed and damage. Close-range evasion stays catchable (especially tuned for phone touch controls on the APK), and the instant a ship enters your gravity pull it locks straight into the devour sequence.
+- **Visible Flagship Hull Damage**: Every time a Flagship takes heavy damage or warps away to escape, persistent scorched hull breaches with flickering molten embers, trailing dark plasma smoke, and crackling electrical sparks stay burned onto its hull until you finish it off.
+- **Planetary Enforcer Dreadnought (Anti-Farm Enforcer)**: Once every building in a sector is destroyed, new convoys, meteors, fissures, and reinforcements stop spawning so empty maps can't be farmed forever. Linger too long after clearing all objectives and a **world-covering colossal flagship** warps overhead, blanketing the colony in eclipse shadow before firing an orbital lance that shatters your anomaly back to baseline starting diameter for the next wave (while keeping your world destruction and conquest intact!).
+- **Clearer Active Ability (`[SPACE]`) Feedback**: Pressing Spacebar now shows bold confirmation banners, stronger shockwave/cloak visuals, and a helpful prompt if you haven't equipped an Active Power yet.
+
 ### v1.0.4 — Full Voxel Collapses & Smooth Mobile Performance
 - **Restored Voxel Building Collapses**: Fixed a bug where collapsed buildings stopped tumbling into the anomaly on PC and mobile. Every destroyed structure now crumbles smoothly into the vortex again.
 - **Smooth Mobile City Performance**: Kept full PC-style building collapses on Android while preventing lag spikes in crowded downtown areas (optimized falling-block tracking, lighter mobile crew models, distance culling, and an automatic burst accelerator when multiple skyscrapers collapse at once).

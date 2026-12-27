@@ -4,6 +4,13 @@ All notable updates written in plain English so anyone can see what changed and 
 
 ---
 
+## v1.0.5 — Anomaly Style Shard Shop, Smarter Starship Flight, Flagship Hull Damage & Anti-Farm Warp Timer
+- **Anomaly Style Shard Shop & Tighter Economy**: Replaced instant score unlocks on all 10 Anomaly Styles with a Chroniton Shard Shop (`250 ◆` to `2,000 ◆`) gated by world conquests, Flagship kills, and conquering Sector 001. Removed Shard drops from street clutter and Tribbles, tuned base payouts, and switched Shard multipliers to additive stacking so progression stays meaningful across long runs.
+- **Energetic Starship Flanking AI & Mobile Balance**: Starships now cruise faster, bank smoothly into flanking paths, swoop gently in altitude, and perform periodic impulse sweeps to new firing angles—while keeping the exact same fair weapon cadence and damage. Ships cannot outrun you at close range (with extra mobile-friendly tuning and pull-lock forgiveness on the APK), and entering your gravity well immediately locks them into the existing devour pull animation.
+- **Persistent Flagship Hull Scars, Smoke & Sparks**: Damaged Flagships now accumulate glowing charred hull breaches, rising dark plasma smoke trails, and crackling electrical sparks across every warp escape so their battle damage is unmistakably visible as you hunt them down.
+- **Planetary Enforcer Dreadnought & Anti-Farm Protocol**: Clearing 100% of buildings halts new Dilithium Convoys, Orbital Meteors, Energy Fissures, and farmable spawns. If you linger past the 10-second warning after clearing the sector, a colossal world-covering faction dreadnought warps overhead, casts an eclipse shadow across the valley, and fires a one-shot orbital lance—resetting your anomaly diameter back to baseline for the next wave while preserving 100% of your world conquest and destruction.
+- **Improved Active Ability (`[SPACE]`) Feedback**: Fixed Spacebar focus/code handling, added unmistakable cloak shimmer and double shockwave effects, and added an instant status banner (including a clear prompt if no Active Power is equipped yet).
+
 ## v1.0.4 — Voxel Collapse Fix & Mobile Performance
 - **Fixed Building Collapses**: Repaired a missed hook that caused collapsed voxel buildings to freeze instead of tumbling into the anomaly on both PC and Android.
 - **Smooth Downtown Mobile Gameplay**: Replaced full-map voxel scans with an active collapsing-block list, simplified distant/mobile crew models, added distance culling for off-screen props, and added a mobile cascade boost so collapsing multiple skyscrapers simultaneously stays smooth without lag spikes.
