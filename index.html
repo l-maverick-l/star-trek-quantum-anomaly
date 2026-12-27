@@ -1763,7 +1763,7 @@
             const bossOv = ls.isBoss ? {
               isBoss: true, name: state.bossName || generateBossName(currentBiome.race),
               scale: base.scale * 3.1, minR: 9.2, speed: base.speed * 1.08,
-              fireCd: base.fireCd * 0.84, dmg: base.dmg * 1.65, hasTorp: true, bossMaxHp: ls.bossMaxHp || 3
+              fireCd: base.fireCd * 0.84, dmg: base.dmg * 3.0, hasTorp: true, bossMaxHp: ls.bossMaxHp || 3
             } : null;
             spawnEnemyShip(ls.clsId, 0, false, bossOv);
             const sp = enemyShips[enemyShips.length - 1];
@@ -5592,8 +5592,14 @@
         buildings.push(b);
       }
 
+      function getArchStyle() {
+        if (!currentBiome) return 'federation';
+        if (currentBiome.landmark === 'risa_pavilion') return 'risa';
+        return currentBiome.race || 'federation';
+      }
+
       function buildBioDome(x, z, radCells, minR, label) {
-        // Concept-art ultra-crisp micro-voxel geodesic Bio-Dome (0.56m fine voxels, smooth spherical dome!)
+        const arch = getArchStyle();
         const vs = 0.56;
         const rC = radCells <= 3 ? 9 : 11;
         const b = { name: label, x, z, minR, footR: rC * vs * 1.15, voxelIndices: [], aliveCount: 0, initCount: 0, collapsed: false, cleared: false };
@@ -5601,6 +5607,195 @@
         const warmWin = '#e8a43a';
         const plinthCol = '#3d4654';
         const ribCol = '#727e8f';
+
+        if (arch === 'borg') {
+          // Borg Perforated Tactical Node Cube with recessed glowing emerald internal conduits
+          const half = radCells <= 3 ? 5 : 6;
+          const bvs = 0.82;
+          const hMax = half * 2 - 1;
+          for (let y = 0; y <= hMax; y++) {
+            for (let dx = -half; dx <= half; dx++) {
+              for (let dz = -half; dz <= half; dz++) {
+                const onShell = (Math.abs(dx) === half || Math.abs(dz) === half || y === 0 || y === hMax);
+                if (!onShell) continue;
+                const isTrench = ((y === Math.floor(hMax / 2) || y === Math.floor(hMax / 2) + 1) && (Math.abs(dx) <= 1 || Math.abs(dz) <= 1));
+                const isCutout = (y > 1 && y < hMax - 1 && (Math.abs(dx) === half && Math.abs(dz) === half) && (y % 2 === 1));
+                if (isCutout) continue;
+                const col = isTrench ? '#00ff66' : (((dx + y + dz) % 3 === 0) ? currentBiome.bldgB : currentBiome.bldgA);
+                addVoxel(b, dx, y, dz, col, bvs, bvs, bvs);
+              }
+            }
+          }
+          addVoxel(b, 0, hMax + 1, 0, '#00ff66', bvs * 1.2, bvs * 1.6, bvs * 1.2);
+          finalizeBuilding(b);
+          return;
+        }
+
+        if (arch === 'klingon') {
+          // Klingon Jagged Octagonal Armored Keep with corner spikes & crimson battle slits
+          const rK = radCells <= 3 ? 6 : 7;
+          const kvs = 0.72;
+          const hK = rK + 3;
+          for (let y = 0; y <= hK; y++) {
+            const rw = Math.max(2, rK - Math.floor(y * 0.42));
+            for (let dx = -rw; dx <= rw; dx++) {
+              for (let dz = -rw; dz <= rw; dz++) {
+                if (Math.abs(dx) + Math.abs(dz) > rw * 1.48) continue;
+                const onEdge = (Math.abs(dx) === rw || Math.abs(dz) === rw || Math.abs(dx) + Math.abs(dz) >= Math.floor(rw * 1.42) || y === 0 || y === hK);
+                if (!onEdge) continue;
+                const isSlit = (y >= 2 && y <= hK - 2 && (dx === 0 || dz === 0));
+                const col = y === 0 ? plinthCol : (isSlit ? currentBiome.accent : (y % 3 === 0 ? currentBiome.trim : currentBiome.bldgA));
+                addVoxel(b, dx, y, dz, col, kvs, kvs, kvs);
+              }
+            }
+          }
+          // Jagged Klingon corner buttress blades + twin roof horns
+          [[-rK, 0], [rK, 0], [0, -rK], [0, rK]].forEach(([sx, sz]) => {
+            for (let y = 0; y <= 5; y++) addVoxel(b, sx, y, sz, y === 5 ? currentBiome.accent : currentBiome.bldgB, kvs, kvs, kvs);
+          });
+          for (let y = hK + 1; y <= hK + 3; y++) {
+            addVoxel(b, -1, y, 0, currentBiome.trim, kvs, kvs, kvs);
+            addVoxel(b, 1, y, 0, currentBiome.trim, kvs, kvs, kvs);
+          }
+          finalizeBuilding(b);
+          return;
+        }
+
+        if (arch === 'vulcan' || arch === 'gorn') {
+          // Vulcan Stepped Desert Sanctuary / Gorn Stepped Stone Ziggurat
+          const rZ = radCells <= 3 ? 6 : 7;
+          const zvs = 0.74;
+          const tiers = arch === 'vulcan' ? 9 : 8;
+          for (let y = 0; y < tiers; y++) {
+            const rw = Math.max(1, rZ - Math.floor(y * 0.65));
+            for (let dx = -rw; dx <= rw; dx++) {
+              for (let dz = -rw; dz <= rw; dz++) {
+                const onEdge = (Math.abs(dx) === rw || Math.abs(dz) === rw || y === 0 || y === tiers - 1);
+                if (!onEdge) continue;
+                if (arch === 'gorn' && dz === rw && Math.abs(dx) <= 1 && y < 4) {
+                  addVoxel(b, dx, y, dz, currentBiome.bldgB, zvs, zvs, zvs);
+                  continue;
+                }
+                const col = y === 0 ? plinthCol : (y % 2 === 1 ? currentBiome.bldgB : (y === tiers - 1 ? currentBiome.accent : (y % 3 === 0 ? currentBiome.trim : currentBiome.bldgA)));
+                addVoxel(b, dx, y, dz, col, zvs, zvs, zvs);
+              }
+            }
+          }
+          if (arch === 'vulcan') {
+            // Slender Vulcan ceremonial spire & corner obelisks
+            for (let y = tiers; y < tiers + 4; y++) addVoxel(b, 0, y, 0, y === tiers + 3 ? currentBiome.accent : currentBiome.trim, zvs * 0.8, zvs, zvs * 0.8);
+            [[-rZ, -rZ], [rZ, -rZ], [-rZ, rZ], [rZ, rZ]].forEach(([ox, oz]) => {
+              for (let y = 0; y < 5; y++) addVoxel(b, ox, y, oz, y === 4 ? currentBiome.accent : currentBiome.bldgB, zvs * 0.85, zvs, zvs * 0.85);
+            });
+          } else {
+            // Gorn notched fortress crown braziers
+            [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([bx, bz]) => addVoxel(b, bx, tiers, bz, currentBiome.accent, zvs, zvs, zvs));
+          }
+          finalizeBuilding(b);
+          return;
+        }
+
+        if (arch === 'romulan') {
+          // Romulan Twin-Wing Crescent Sanctuary framing a glowing emerald central courtyard
+          const rR = radCells <= 3 ? 6 : 7;
+          const rvs = 0.74;
+          for (let y = 0; y < 8; y++) {
+            for (let dx = -rR; dx <= rR; dx++) {
+              for (let dz = -rR; dz <= rR; dz++) {
+                const rad = Math.hypot(dx, dz);
+                if (rad > rR + 0.25 || rad < rR - 1.55) continue;
+                if (dz > 1 && Math.abs(dx) < rR - 2 && y > 0) continue; // Open sweeping crescent courtyard!
+                if (y > 5 && Math.abs(dx) < 2) continue; // Swept twin wing tips
+                const col = y === 0 ? plinthCol : (y === 3 ? currentBiome.trim : (y === 7 ? currentBiome.accent : ((dx + dz) % 2 === 0 ? currentBiome.bldgA : currentBiome.bldgB)));
+                addVoxel(b, dx, y, dz, col, rvs, rvs, rvs);
+              }
+            }
+          }
+          // Glowing central emerald Senate core
+          for (let y = 0; y <= 3; y++) addVoxel(b, 0, y, 0, y === 3 ? currentBiome.accent : currentBiome.trim, rvs * 1.2, rvs, rvs * 1.2);
+          finalizeBuilding(b);
+          return;
+        }
+
+        if (arch === 'cardassian') {
+          // Cardassian Heavy Ribbed Armored Vault with 3 radiating pylon fins
+          const rCa = radCells <= 3 ? 6 : 7;
+          const cvs = 0.72;
+          for (let y = 0; y <= 7; y++) {
+            const rw = y >= 5 ? rCa - 1 : (y >= 3 ? rCa : rCa - 1); // Heavy overhanging Cardassian brow!
+            for (let dx = -rw; dx <= rw; dx++) {
+              for (let dz = -rw; dz <= rw; dz++) {
+                const rad = Math.hypot(dx, dz);
+                if (rad <= rw + 0.2 && (rad >= rw - 1.1 || y === 0 || y === 7)) {
+                  const isRib = (dx === 0 || dz === 0 || Math.abs(dx) === Math.abs(dz));
+                  const col = y === 0 ? plinthCol : (y === 4 && !isRib ? currentBiome.accent : (isRib ? currentBiome.trim : currentBiome.bldgA));
+                  addVoxel(b, dx, y, dz, col, cvs, cvs, cvs);
+                }
+              }
+            }
+          }
+          finalizeBuilding(b);
+          return;
+        }
+
+        if (arch === 'andorian' || arch === 'dominion') {
+          // Andorian Faceted Ice-Crystal Geode / Dominion Steep Polaron Pyramid
+          const rP = radCells <= 3 ? 6 : 7;
+          const pvs = 0.72;
+          const hP = arch === 'andorian' ? 11 : 10;
+          for (let y = 0; y < hP; y++) {
+            const rw = Math.max(0, Math.round(rP * (1 - y / hP)));
+            for (let dx = -rw; dx <= rw; dx++) {
+              for (let dz = -rw; dz <= rw; dz++) {
+                const manh = Math.abs(dx) + Math.abs(dz);
+                const onFace = arch === 'andorian'
+                  ? (manh <= rw + 0.5 && (manh >= rw - 0.8 || y === 0))
+                  : (Math.abs(dx) === rw || Math.abs(dz) === rw || y === 0);
+                if (!onFace) continue;
+                const col = y === 0 ? plinthCol : (y >= hP - 2 ? currentBiome.accent : (y % 3 === 0 ? currentBiome.trim : ((dx + dz) % 2 === 0 ? currentBiome.bldgA : currentBiome.bldgB)));
+                addVoxel(b, dx, y, dz, col, pvs, pvs, pvs);
+              }
+            }
+          }
+          if (arch === 'andorian') {
+            // Secondary flanking crystal shards
+            [[-rP + 1, 2], [rP - 1, -2], [0, rP - 1]].forEach(([sx, sz]) => {
+              for (let y = 0; y < 6; y++) addVoxel(b, sx, y, sz, y >= 4 ? currentBiome.accent : currentBiome.bldgA, pvs, pvs, pvs);
+            });
+          }
+          finalizeBuilding(b);
+          return;
+        }
+
+        if (arch === 'bajoran' || arch === 'ferengi' || arch === 'risa') {
+          // Concentric Tiered Rotunda / Terraced Resort Pavilion with cantilevered eaves
+          const rT = radCells <= 3 ? 6 : 7;
+          const tvs = 0.72;
+          const maxH = arch === 'ferengi' ? 9 : 7;
+          for (let y = 0; y < maxH; y++) {
+            const tier = Math.floor(y / 2);
+            const rw = Math.max(2, rT - tier * (arch === 'risa' ? 1 : 1) + (y % 2 === 1 && arch !== 'bajoran' ? 1 : 0));
+            for (let dx = -rw; dx <= rw; dx++) {
+              for (let dz = -rw; dz <= rw; dz++) {
+                const rad = Math.hypot(dx, dz);
+                if (rad > rw + 0.2) continue;
+                const isRoofLedge = (y % 2 === 1);
+                if (!isRoofLedge && rad < rw - 1.15 && y > 0) continue;
+                if (isRoofLedge && rad < rw - 1.6) continue;
+                const col = y === 0 ? plinthCol : (isRoofLedge ? currentBiome.trim : ((dx + dz) % 3 === 0 ? currentBiome.accent : currentBiome.bldgA));
+                addVoxel(b, dx, y, dz, col, tvs, tvs, tvs);
+              }
+            }
+          }
+          // Crown spire / skylight cupola
+          for (let y = maxH; y < maxH + (arch === 'ferengi' ? 3 : 2); y++) {
+            addVoxel(b, 0, y, 0, y === maxH + 2 ? currentBiome.accent : currentBiome.bldgB, tvs * 1.1, tvs, tvs * 1.1);
+          }
+          finalizeBuilding(b);
+          return;
+        }
+
+        // Classic Federation ultra-crisp micro-voxel geodesic Bio-Dome (0.56m fine voxels, smooth spherical dome!)
         for (let y = 0; y <= rC; y++) {
           for (let dx = -rC; dx <= rC; dx++) {
             for (let dz = -rC; dz <= rC; dz++) {
@@ -5963,18 +6158,153 @@
           return;
         }
 
-        // Colony Arcology / stepped architectural tower
-        for (let y = 0; y < h; y++) {
-          const rw = (y > h * 0.68 && w > 1) ? w - 1 : ((y > h * 0.35 && w > 2) ? w - 1 : w);
-          for (let dx = -rw; dx <= rw; dx++) {
-            for (let dz = -rw; dz <= rw; dz++) {
-              if (Math.abs(dx) === rw || Math.abs(dz) === rw || y === h - 1 || y === 0) {
-                let col = currentBiome.bldgA;
-                if (y === 0) col = darkCol;
-                else if (y % 3 === 0) col = currentBiome.trim;
-                else if (y % 3 === 1 && (Math.abs(dx) + Math.abs(dz)) % 2 === 1) col = winCol;
-                else if (y === h - 1) col = currentBiome.accent;
-                addVoxel(b, dx, y, dz, col);
+        // Faction-Distinct Colony Arcology / Architectural Tower (preserves every race's exact skins & colors!)
+        const arch = getArchStyle();
+        if (arch === 'borg') {
+          // Brutalist perforated Borg Monolith with recessed vertical emerald circuitry trenches
+          for (let y = 0; y < h; y++) {
+            for (let dx = -w; dx <= w; dx++) {
+              for (let dz = -w; dz <= w; dz++) {
+                if (Math.abs(dx) !== w && Math.abs(dz) !== w && y !== 0 && y !== h - 1) continue;
+                if (y > 1 && y < h - 1 && Math.abs(dx) === w && Math.abs(dz) === w && y % 2 === 0) continue;
+                const isConduit = (dx === 0 || dz === 0) && (y > 0 && y < h - 1);
+                addVoxel(b, dx, y, dz, isConduit ? '#00ff66' : (y % 2 === 0 ? currentBiome.bldgA : currentBiome.bldgB));
+              }
+            }
+          }
+          addVoxel(b, -w, h, -w, currentBiome.accent);
+          addVoxel(b, w, h, w, currentBiome.accent);
+        } else if (arch === 'klingon') {
+          // Aggressive Klingon Gothic Fortress Tower with flared corner buttresses & twin horned blades
+          for (let y = 0; y < h; y++) {
+            const rw = Math.max(1, w - Math.floor((y / Math.max(1, h)) * 1.4));
+            for (let dx = -rw; dx <= rw; dx++) {
+              for (let dz = -rw; dz <= rw; dz++) {
+                if (Math.abs(dx) === rw || Math.abs(dz) === rw || y === 0 || y === h - 1) {
+                  const isSlit = (dx === 0 && dz === rw && y >= 2 && y <= h - 2);
+                  addVoxel(b, dx, y, dz, isSlit ? currentBiome.accent : (y % 3 === 0 ? currentBiome.trim : currentBiome.bldgA));
+                }
+              }
+            }
+            if (y < Math.floor(h * 0.6)) {
+              const bf = rw + 1;
+              [[-bf, -bf], [bf, -bf], [-bf, bf], [bf, bf]].forEach(([fx, fz]) => {
+                addVoxel(b, fx, y, fz, y === Math.floor(h * 0.6) - 1 ? currentBiome.accent : currentBiome.bldgB);
+              });
+            }
+          }
+          for (let ty = 0; ty < 2; ty++) {
+            addVoxel(b, -1, h + ty, 0, currentBiome.accent);
+            addVoxel(b, 1, h + ty, 0, currentBiome.accent);
+          }
+        } else if (arch === 'romulan') {
+          // Sweeping Romulan Twin Crescent Wing-Tower (iconic open central atrium between twin curved bird-wings!)
+          for (let y = 0; y < h; y++) {
+            const span = Math.max(2, w + (y > h * 0.45 && y < h * 0.8 ? 1 : 0));
+            for (let dz = -1; dz <= 1; dz++) {
+              addVoxel(b, -span, y, dz, y % 3 === 0 ? currentBiome.trim : currentBiome.bldgA);
+              addVoxel(b, span, y, dz, y % 3 === 0 ? currentBiome.trim : currentBiome.bldgA);
+              if (y === 0 || y === h - 1 || y === Math.floor(h * 0.5)) {
+                for (let bx = -span + 1; bx <= span - 1; bx++) {
+                  addVoxel(b, bx, y, dz, y === h - 1 ? currentBiome.accent : currentBiome.bldgB);
+                }
+              }
+            }
+          }
+          addVoxel(b, 0, h, 0, currentBiome.accent);
+        } else if (arch === 'cardassian') {
+          // Ribbed Cardassian Cobra-Hood Monolith flaring outward toward the top!
+          for (let y = 0; y < h; y++) {
+            const rw = (y >= h - 3 && y < h - 1) ? w + 1 : w;
+            for (let dx = -rw; dx <= rw; dx++) {
+              for (let dz = -w; dz <= w; dz++) {
+                if (Math.abs(dx) === rw || Math.abs(dz) === w || y === 0 || y === h - 1) {
+                  const isCommandSlit = (y === h - 2 && Math.abs(dx) <= 1 && dz === w);
+                  addVoxel(b, dx, y, dz, isCommandSlit ? currentBiome.accent : ((dx === 0 || dz === 0) ? currentBiome.trim : currentBiome.bldgA));
+                }
+              }
+            }
+          }
+        } else if (arch === 'vulcan' || arch === 'ferengi') {
+          // Vulcan Stepped Desert Pagoda Spire / Ferengi Overhanging Commerce Tower
+          for (let y = 0; y < h; y++) {
+            const isEave = (y > 0 && y % 3 === 0);
+            const baseRw = Math.max(1, w - Math.floor((y / Math.max(1, h)) * 1.5));
+            const rw = isEave ? baseRw + 1 : baseRw;
+            for (let dx = -rw; dx <= rw; dx++) {
+              for (let dz = -rw; dz <= rw; dz++) {
+                if (Math.abs(dx) === rw || Math.abs(dz) === rw || y === 0 || y === h - 1) {
+                  const col = isEave ? currentBiome.trim : (y === h - 1 ? currentBiome.accent : ((dx + dz) % 2 === 0 ? currentBiome.bldgA : currentBiome.bldgB));
+                  addVoxel(b, dx, y, dz, col);
+                }
+              }
+            }
+          }
+          for (let sy = 0; sy < 3; sy++) addVoxel(b, 0, h + sy, 0, sy === 2 ? currentBiome.accent : currentBiome.trim);
+        } else if (arch === 'andorian' || arch === 'dominion') {
+          // Clustered Crystalline Ice Spires / Sharp Faceted Dominion Citadel
+          const spires = [
+            { ox: 0, oz: 0, rw: Math.max(1, w - 1), sh: h + 2 },
+            { ox: -w, oz: 0, rw: 1, sh: Math.max(4, Math.floor(h * 0.68)) },
+            { ox: w, oz: 0, rw: 1, sh: Math.max(4, Math.floor(h * 0.58)) },
+            { ox: 0, oz: w, rw: 1, sh: Math.max(3, Math.floor(h * 0.52)) }
+          ];
+          for (const sp of spires) {
+            for (let y = 0; y < sp.sh; y++) {
+              const rCur = y > sp.sh * 0.65 ? Math.max(0, sp.rw - 1) : sp.rw;
+              for (let dx = -rCur; dx <= rCur; dx++) {
+                for (let dz = -rCur; dz <= rCur; dz++) {
+                  if (Math.abs(dx) === rCur || Math.abs(dz) === rCur || y === 0 || y === sp.sh - 1) {
+                    const col = y >= sp.sh - 2 ? currentBiome.accent : (y % 3 === 0 ? currentBiome.trim : currentBiome.bldgA);
+                    addVoxel(b, sp.ox + dx, y, sp.oz + dz, col);
+                  }
+                }
+              }
+            }
+          }
+        } else if (arch === 'risa' || arch === 'bajoran') {
+          // Cantilevered Terraced Resort Sky-Deck Tower / Arched Bajoran Temple Tower
+          for (let y = 0; y < h; y++) {
+            const shiftX = (arch === 'risa' && y >= 3 && y < h - 2) ? ((Math.floor(y / 3) % 2 === 0) ? 1 : -1) : 0;
+            const rw = Math.max(1, w - (y > h * 0.72 ? 1 : 0));
+            for (let dx = -rw; dx <= rw; dx++) {
+              for (let dz = -rw; dz <= rw; dz++) {
+                if (Math.abs(dx) === rw || Math.abs(dz) === rw || y === 0 || y === h - 1 || y % 3 === 0) {
+                  const col = y % 3 === 0 ? currentBiome.trim : (y === h - 1 ? currentBiome.accent : ((dx + dz) % 2 === 1 ? winCol : currentBiome.bldgA));
+                  addVoxel(b, dx + shiftX, y, dz, col);
+                }
+              }
+            }
+          }
+        } else if (arch === 'gorn') {
+          // Heavy Stepped Gorn Sandstone Ziggurat Monolith with notched battlements
+          for (let y = 0; y < h; y++) {
+            const rw = Math.max(1, w - Math.floor((y / Math.max(1, h)) * (w + 0.2)));
+            for (let dx = -rw; dx <= rw; dx++) {
+              for (let dz = -rw; dz <= rw; dz++) {
+                if (Math.abs(dx) === rw || Math.abs(dz) === rw || y === 0 || y === h - 1) {
+                  const col = y === 0 ? darkCol : (y % 2 === 0 ? currentBiome.bldgA : currentBiome.bldgB);
+                  addVoxel(b, dx, y, dz, col);
+                }
+              }
+            }
+          }
+          addVoxel(b, -1, h, -1, currentBiome.accent);
+          addVoxel(b, 1, h, 1, currentBiome.accent);
+        } else {
+          // Classic Federation Colony Arcology / stepped architectural tower
+          for (let y = 0; y < h; y++) {
+            const rw = (y > h * 0.68 && w > 1) ? w - 1 : ((y > h * 0.35 && w > 2) ? w - 1 : w);
+            for (let dx = -rw; dx <= rw; dx++) {
+              for (let dz = -rw; dz <= rw; dz++) {
+                if (Math.abs(dx) === rw || Math.abs(dz) === rw || y === h - 1 || y === 0) {
+                  let col = currentBiome.bldgA;
+                  if (y === 0) col = darkCol;
+                  else if (y % 3 === 0) col = currentBiome.trim;
+                  else if (y % 3 === 1 && (Math.abs(dx) + Math.abs(dz)) % 2 === 1) col = winCol;
+                  else if (y === h - 1) col = currentBiome.accent;
+                  addVoxel(b, dx, y, dz, col);
+                }
               }
             }
           }
@@ -5983,9 +6313,126 @@
       }
 
       function buildOutpostPod(x, z) {
-        // Concept-art sleek micro-voxel Starfleet Colony Module (white-ivory, cobalt stripe, recessed doorway, HVAC roof)
+        // Faction-Distinct Small Outpost Module (keeps exact 4.0m–4.6m early-game footprint & race textures!)
+        const arch = getArchStyle();
         const vs = 0.66;
         const b = { name: 'COLONY MODULE', x, z, minR: 4.0, footR: 4.4, voxelIndices: [], aliveCount: 0, initCount: 0, collapsed: false, cleared: false };
+
+        if (arch === 'borg') {
+          // Mini Borg Assimilation Node Cube with recessed emerald core
+          for (let y = 0; y < 6; y++) {
+            for (let dx = -3; dx <= 3; dx++) {
+              for (let dz = -3; dz <= 3; dz++) {
+                const onShell = (Math.abs(dx) === 3 || Math.abs(dz) === 3 || y === 0 || y === 5);
+                if (!onShell) continue;
+                if (y > 0 && y < 5 && Math.abs(dx) === 3 && Math.abs(dz) === 3 && y % 2 === 1) continue;
+                const isGlowBand = (y === 2 && (dx === 0 || dz === 0));
+                addVoxel(b, dx, y, dz, isGlowBand ? '#00ff66' : ((dx + y + dz) % 2 === 0 ? currentBiome.bldgA : currentBiome.bldgB), vs, vs, vs);
+              }
+            }
+          }
+          finalizeBuilding(b);
+          return;
+        }
+
+        if (arch === 'klingon' || arch === 'dominion') {
+          // Sloped Armored War-Bunker with spiked battlements & glowing weapon slit
+          for (let y = 0; y < 6; y++) {
+            const rx = y >= 4 ? 2 : (y >= 2 ? 3 : 4);
+            const rz = y >= 4 ? 2 : 3;
+            for (let dx = -rx; dx <= rx; dx++) {
+              for (let dz = -rz; dz <= rz; dz++) {
+                const onShell = (Math.abs(dx) === rx || Math.abs(dz) === rz || y === 0 || y === 5);
+                if (!onShell) continue;
+                const col = y === 0 ? '#3f4856' : ((dz === rz && dx === 0 && y >= 1 && y <= 3) ? currentBiome.accent : (y === 3 ? currentBiome.trim : currentBiome.bldgA));
+                addVoxel(b, dx, y, dz, col, vs, vs, vs);
+              }
+            }
+          }
+          [[-3, -2], [3, -2], [-3, 2], [3, 2]].forEach(([sx, sz]) => addVoxel(b, sx, 4, sz, currentBiome.accent, vs, vs * 1.4, vs));
+          finalizeBuilding(b);
+          return;
+        }
+
+        if (arch === 'vulcan' || arch === 'gorn') {
+          // Stepped Desert Sanctuary Alcove / Stone Block Ziggurat Pod
+          for (let y = 0; y < 6; y++) {
+            const rx = Math.max(1, 4 - Math.floor(y * 0.55));
+            const rz = Math.max(1, 3 - Math.floor(y * 0.45));
+            for (let dx = -rx; dx <= rx; dx++) {
+              for (let dz = -rz; dz <= rz; dz++) {
+                const onShell = (Math.abs(dx) === rx || Math.abs(dz) === rz || y === 0 || y === 5);
+                if (!onShell) continue;
+                const col = y === 0 ? '#3f4856' : (y === 5 ? currentBiome.accent : (y % 2 === 1 ? currentBiome.trim : currentBiome.bldgA));
+                addVoxel(b, dx, y, dz, col, vs, vs, vs);
+              }
+            }
+          }
+          if (arch === 'vulcan') {
+            addVoxel(b, -3, 1, 3, currentBiome.bldgB, vs, vs * 3.0, vs);
+            addVoxel(b, 3, 1, 3, currentBiome.bldgB, vs, vs * 3.0, vs);
+          }
+          finalizeBuilding(b);
+          return;
+        }
+
+        if (arch === 'romulan' || arch === 'cardassian') {
+          // Swept-Wing Romulan Outpost / Heavy Overhanging Cardassian Bunker
+          for (let y = 0; y < 5; y++) {
+            const rx = (arch === 'cardassian' && y >= 3) ? 4 : (arch === 'romulan' && y >= 3 ? 4 : 3);
+            for (let dx = -rx; dx <= rx; dx++) {
+              for (let dz = -3; dz <= 3; dz++) {
+                if (arch === 'romulan' && dz > 0 && Math.abs(dx) <= 1 && y > 0) continue; // Curved crescent entry
+                const onShell = (Math.abs(dx) === rx || Math.abs(dz) === 3 || y === 0 || y === 4);
+                if (!onShell) continue;
+                const col = y === 0 ? '#3f4856' : (y === 2 && Math.abs(dx) === rx ? currentBiome.accent : (y === 3 ? currentBiome.trim : currentBiome.bldgA));
+                addVoxel(b, dx, y, dz, col, vs, vs, vs);
+              }
+            }
+          }
+          finalizeBuilding(b);
+          return;
+        }
+
+        if (arch === 'andorian') {
+          // Crystalline Pitched Hex-Ice Shelter
+          for (let y = 0; y < 6; y++) {
+            const rw = Math.max(1, 4 - Math.floor(y * 0.6));
+            for (let dx = -rw; dx <= rw; dx++) {
+              for (let dz = -rw; dz <= rw; dz++) {
+                if (Math.abs(dx) + Math.abs(dz) > rw + 1) continue;
+                const onShell = (Math.abs(dx) + Math.abs(dz) >= rw || y === 0 || y === 5);
+                if (!onShell) continue;
+                const col = y === 0 ? '#3f4856' : (y >= 4 ? currentBiome.accent : (y === 2 ? currentBiome.trim : currentBiome.bldgA));
+                addVoxel(b, dx, y, dz, col, vs, vs, vs);
+              }
+            }
+          }
+          finalizeBuilding(b);
+          return;
+        }
+
+        if (arch === 'risa' || arch === 'ferengi' || arch === 'bajoran') {
+          // Cantilevered Beachside Pavilion / Golden Trade Booth / Bajoran Arched Home
+          for (let y = 0; y < 5; y++) {
+            const isCanopy = (y === 3 || y === 4);
+            const rx = isCanopy ? (y === 3 ? 4 : 3) : 3;
+            const rz = isCanopy ? 3 : 2;
+            for (let dx = -rx; dx <= rx; dx++) {
+              for (let dz = -rz; dz <= rz; dz++) {
+                const onShell = (Math.abs(dx) === rx || Math.abs(dz) === rz || y === 0 || y === 3 || y === 4);
+                if (!onShell) continue;
+                if (y === 1 && Math.abs(dx) < rx && Math.abs(dz) < rz) continue;
+                const col = y === 0 ? '#3f4856' : (y === 3 ? currentBiome.trim : (y === 4 ? currentBiome.bldgB : ((dx + dz) % 2 === 0 ? currentBiome.bldgA : currentBiome.accent)));
+                addVoxel(b, dx, y, dz, col, vs, vs, vs);
+              }
+            }
+          }
+          finalizeBuilding(b);
+          return;
+        }
+
+        // Classic Federation sleek micro-voxel Starfleet Colony Module
         for (let y = 0; y < 5; y++) {
           for (let dx = -4; dx <= 4; dx++) {
             for (let dz = -3; dz <= 3; dz++) {
@@ -9387,7 +9834,7 @@
           minR: 9.2,
           speed: base.speed * 1.08,
           fireCd: base.fireCd * 0.84,
-          dmg: base.dmg * 1.65,
+          dmg: base.dmg * 3.0,
           hasTorp: true,
           bossMaxHp: 3
         });
@@ -15625,7 +16072,7 @@
                   if (s.isBoss) torp.scale.setScalar(1.45);
                   torp.position.set(s.x, 6.0, s.z);
                   scene.add(torp);
-                  projectiles.push({ mesh: torp, x: s.x, z: s.z, y: 6.0, vx: (dx / d) * 30, vz: (dz / d) * 30, dmg: scaledDmg * (s.isBoss ? 1.35 : 1.22), isBossTorp: Boolean(s.isBoss), life: 2.4 });
+                  projectiles.push({ mesh: torp, x: s.x, z: s.z, y: 6.0, vx: (dx / d) * 30, vz: (dz / d) * 30, dmg: scaledDmg * 1.22, isBossTorp: Boolean(s.isBoss), life: 2.4 });
                 } else {
                   SoundFX.phaser();
                   const bCol = s.cls.beamColor || 0xf97316;

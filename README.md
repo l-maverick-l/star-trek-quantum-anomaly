@@ -16,6 +16,22 @@ A 3D Star Trek world-devouring anomaly action-roguelite built with Three.js, Tai
 
 ## What's New (Plain-English Summary)
 
+### v1.0.21 — Distinct Faction Building Architecture Across All 12 Worlds & Exact 3× Flagship Firepower
+- **12 Distinct Star Trek Architectural Styles (Keeping Every Race's Existing Skins & Textures!)**: Every race now builds its own unmistakable colony silhouettes—from starter outpost pods to grand domes and towering arcologies—while preserving 100% of each planet's existing color shaders, textures, and integrated Borg circuitry glow:
+  - **Borg:** Brutalist perforated tactical cubes, monoliths & recessed emerald conduit trenches
+  - **Vulcan:** Stepped desert sanctuaries, corner obelisks & pagoda-eaved desert spires
+  - **Klingon:** Jagged armored keeps, spiked corner buttresses, crimson slits & twin horned crests
+  - **Romulan:** Sweeping twin-wing crescent sanctuaries & open-center bird-wing towers
+  - **Cardassian:** Heavy ribbed armored vaults & cobra-hood flared monoliths
+  - **Andorian:** Faceted crystalline ice geodes & asymmetric clustered ice spires
+  - **Dominion:** Steep faceted polaron pyramids & razor-edged citadels
+  - **Ferengi:** Multi-tiered golden commerce rotundas & overhanging trade towers
+  - **Bajoran / DS9:** Concentric terraced rotundas & arched shrine towers
+  - **Risa:** Open-air cantilevered beach pavilions & staggered sky-deck resort towers
+  - **Gorn:** Thick-walled stepped stone ziggurats & notched fortress monoliths
+  - **Federation:** Classic sleek Starfleet geodesic bio-domes & bevel-roofed colony modules
+- **Exact Triple (`3.0×`) Flagship Weapon Power**: Boosted Flagship phaser lances and heavy torpedoes to **exactly 3× the weapon damage of standard starships**, turning every Flagship encounter into a genuinely terrifying capital-ship showdown.
+
 ### v1.0.20 — 3D Energy Silo Explosions, Darker Flagship Smoke & Between-World Upgrade Menus
 - **3D Energy Silo Explosion Animation**: Whenever an Energy Silo is destroyed at range by a perk or ability (**Klingon Disruptor Aftershock**, **Subspace Shear**, **Obsidian EMP Blast**, or **Pah-Wraith Fire Cave**) instead of devoured, it now erupts in a vivid 3D plasma fireball with a bright white-gold core flash, flying radial sparks, rising dark smoke, and twin shockwaves instead of simply disappearing.
 - **Darker, Thicker Flagship Damage Smoke**: Upgraded Flagship hull smoke plumes to deep charcoal-black soot with much higher opacity, wider billowing scale, and longer trails—making damaged Flagships (including cloaked stealth Flagships leaking smoke after their first escape!) much easier to spot across every planet.

@@ -4,6 +4,10 @@ All notable updates written in plain English so anyone can see what changed and 
 
 ---
 
+## v1.0.21 — Distinct Faction Building Architecture Across All 12 Worlds & Exact 3× Flagship Firepower
+- **Faction-Specific Procedural Architecture (`getArchStyle()`)**: Overhauled `buildOutpostPod()`, `buildBioDome()`, and `buildTower()` to generate unique architectural silhouettes for all 12 Star Trek worlds (**Borg** perforated cubes & brutalist monoliths, **Vulcan** stepped sanctuaries & pagoda spires, **Klingon** spiked gothic keeps & horned fortresses, **Romulan** sweeping crescent wing-towers, **Cardassian** ribbed cobra-hood monoliths, **Andorian** clustered ice-crystal spires, **Dominion** sharp polaron pyramids & citadels, **Ferengi** overhanging commerce towers, **Bajoran** arched terraced rotundas, **Risa** cantilevered sky-deck pavilions, **Gorn** stepped sandstone ziggurats, and **Federation** sleek geodesic bio-domes) while preserving 100% of existing race textures, colors, and instanced performance.
+- **Exact 3.0× Flagship Weapon Damage**: Scaled Flagship base weapon firepower to exact `3.0×` standard starship damage (`spawnBossFlagship` & `loadRunState`) with matching `1.22×` torpedo scaling so both phasers and torpedoes deal exactly triple regular starship damage.
+
 ## v1.0.20 — 3D Energy Silo Explosions, Darker Flagship Smoke & Between-World Upgrade Menus
 - **3D Energy Silo Fireball Explosions (`spawnEnergySiloExplosion`)**: Added an expanding 3D plasma fireball, white-gold core flash, radial flying sparks, rising dark smoke plume, and twin shockwaves whenever an Energy Silo is destroyed remotely by **Klingon Disruptor Aftershock**, **Subspace Shear**, **Obsidian EMP Blast**, or **Pah-Wraith Fire Cave**.
 - **Darker & More Prominent Flagship Smoke**: Darkened hull smoke sprites to deep charcoal-black (`0x05070c`–`0x161b26`), boosted opacity (`0.92`), enlarged plume scale & linger time, and increased cloaked-Flagship smoke trail visibility.
