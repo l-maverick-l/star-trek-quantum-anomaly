@@ -1,0 +1,8 @@
+# Android signing keys & build artifacts (NEVER commit private keystores!)
+*.jks
+*.keystore
+*.apk
+android/build/
+check_game.js
+.DS_Store
+Thumbs.db
