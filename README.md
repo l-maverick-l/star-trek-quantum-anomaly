@@ -16,6 +16,10 @@ A 3D Star Trek world-devouring anomaly action-roguelite built with Three.js, Tai
 
 ## What's New (Plain-English Summary)
 
+### v1.0.18 — Cloaked Flagship Smoke Trails After First Escape & Second-Encounter Cloak Failure
+- **Two-Stage Stealth Flagship Hunt**: After a cloaking Romulan or Klingon Flagship takes its **first damage and escapes**, its hull is breached—**yet it can still re-cloak**, leaving an eerie, trackable **trail of dark plasma smoke and glowing embers leaking visibly through the cloak in midair** (while staying hidden on the minimap!).
+- **Permanent Cloak Failure on Follow-Up Damage**: The instant you track that smoke trail down and inflict **any further damage after the first encounter**, the Flagship's cloaking device blows out permanently (`CLOAKING DEVICE DESTROYED — STEALTH OFFLINE!`) so it stays fully exposed for the rest of the battle.
+
 ### v1.0.17 — Harder-Hitting Stealth Flagships, Clean Minimal PC HUD & Uncut Star Trek HUD Labels
 - **Harder-Hitting Flagship Bosses**: Boosted Flagship weapon damage from `1.18×` up to **`1.65×`** standard starships, upgraded their heavy torpedoes (`1.35×` impact, larger glowing warheads, wider shockwaves, stronger hit shake), and added a thicker triple-strand capital phaser lance so Flagship volleys feel genuinely formidable.
 - **True Cloaked Flagship Stealth & Permanent Cloak Failure**: Romulan and Klingon Flagships now enter battle **cloaked by default** and stay **completely hidden from the Tactical Minimap** until you trace their visible phaser/torpedo strikes back to their 3D location and force them to decloak with your gravity pull. Once you inflict hull damage on a cloaked Flagship, its **cloaking device permanently fails** (`STEALTH OFFLINE!`) so it can never re-cloak for the rest of the fight.

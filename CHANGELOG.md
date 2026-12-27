@@ -4,6 +4,10 @@ All notable updates written in plain English so anyone can see what changed and 
 
 ---
 
+## v1.0.18 — Cloaked Flagship Smoke Trails After First Escape & Second-Encounter Cloak Failure
+- **First-Escape Cloak Retention with Visible Smoke Trail**: Updated Romulan and Klingon Flagship stealth progression so after sustaining their first hull damage and escaping (`postFirstEscape`), they can still re-cloak—while emitting boosted dark plasma smoke & glowing embers visibly through their cloaking field in 3D space so players can hunt them down by their leaking trail.
+- **Permanent Cloak Failure on Any Subsequent Damage**: Tracking down the smoking cloaked Flagship and inflicting any additional damage after the first encounter (or dropping to final hull stage) permanently disables its cloaking device (`cloakDisabled`) for the remainder of the fight.
+
 ## v1.0.17 — Harder-Hitting Stealth Flagships, Clean Minimal PC HUD & Uncut Star Trek HUD Labels
 - **Heavier Flagship Weapon Firepower**: Raised Flagship Boss base weapon damage from `1.18×` to `1.65×` standard starships (for both fresh spawns and resumed saves), upgraded Flagship torpedoes (`1.35×` damage, `1.45×` warhead scale, larger `18m` shockwave & stronger hit shake), and added a triple-strand heavy phaser lance visual.
 - **Default-Cloaked Stealth Flagships, Minimap Invisibility & Damaged Cloak Failure**: Romulan and Klingon Flagships now deploy cloaked by default and stay completely hidden on the Tactical Minimap (while weapon beams/torpedoes remain visible in 3D space so you can trace strikes back to their origin). Approaching with your gravity pull disrupts their cloak, and once damaged (`>=12%` stage drain or stage breach), their cloaking device permanently fails (`cloakDisabled`) so they stay visible for the rest of the encounter.

@@ -1519,7 +1519,7 @@
             y: s.warpEscape ? s.warpEscape.targetY : s.y,
             isBoss: Boolean(s.isBoss), bossHp: s.bossHp || 1, bossMaxHp: s.bossMaxHp || 1, bossDrain: s.bossDrain || 0, bossCrippled: Boolean(s.bossCrippled),
             canCloak: Boolean(s.canCloak), cloaked: Boolean(s.cloaked), cloakAmt: s.cloakAmt || 0,
-            cloakDisabled: Boolean(s.cloakDisabled),
+            cloakDisabled: Boolean(s.cloakDisabled), postFirstEscape: Boolean(s.postFirstEscape), dmgAtFirstEscape: s.dmgAtFirstEscape || 0,
             cloakCd: s.cloakCd || 0, cloakDuration: s.cloakDuration || 0, fireTimer: s.fireTimer || 4.0
           }));
           const liveRovers = rovers.filter(r => !r.swallowed).map(r => ({
@@ -1773,7 +1773,9 @@
                 sp.bossCrippled = Boolean(ls.bossCrippled);
               }
               if (sp.canCloak) {
-                sp.cloakDisabled = Boolean(ls.cloakDisabled || (sp.isBoss && (sp.bossHp < sp.bossMaxHp || (sp.bossDrain || 0) >= 0.12 || sp.bossCrippled)));
+                sp.postFirstEscape = Boolean(ls.postFirstEscape);
+                sp.dmgAtFirstEscape = typeof ls.dmgAtFirstEscape === 'number' ? ls.dmgAtFirstEscape : 0;
+                sp.cloakDisabled = Boolean(ls.cloakDisabled || (sp.isBoss && (sp.bossHp <= 1 || sp.bossCrippled)));
                 sp.cloaked = sp.cloakDisabled ? false : Boolean(ls.cloaked);
                 sp.cloakAmt = sp.cloakDisabled ? 0 : (ls.cloakAmt || 0);
                 sp.cloakCd = typeof ls.cloakCd === 'number' ? ls.cloakCd : sp.cloakCd;
@@ -9200,6 +9202,12 @@
         s.attemptDmg = 0;
         s.recoverTimer = 0;
         s.fireTimer = Math.max(s.fireTimer, 3.8);
+        if (s.isBoss && s.canCloak && !s.postFirstEscape) {
+          // After the FIRST escape, hull is visibly damaged & trails smoke — but cloaking still holds until damaged in a later encounter!
+          s.postFirstEscape = true;
+          s.dmgAtFirstEscape = ((s.bossMaxHp || 3) - (s.bossHp || 1)) + (s.bossDrain || 0);
+          s.cloakCd = 0.6;
+        }
         s.warpEscape = {
           t: 0,
           startX: oldX,
@@ -15010,12 +15018,13 @@
                 const dmgSeverity = s.bossCrippled ? 1.0 : clamp(bossDmgFrac, 0.12, 1.0);
                 s.dmgSmokeTimer = (s.dmgSmokeTimer || 0) - dt;
                 if (s.dmgSmokeTimer <= 0) {
-                  s.dmgSmokeTimer = (IS_MOBILE_GPU ? 0.28 : 0.16) * (1.45 - dmgSeverity * 0.85);
+                  const cloakedLeak = Boolean(s.canCloak && (s.cloaked || (s.cloakAmt || 0) > 0.35));
+                  s.dmgSmokeTimer = (IS_MOBILE_GPU ? 0.24 : 0.14) * (1.42 - dmgSeverity * 0.80) * (cloakedLeak ? 0.85 : 1.0);
                   const brOff = (Math.random() - 0.5) * (3.2 * (s.cls.scale * 0.55));
                   const brOffZ = (Math.random() - 0.5) * (3.2 * (s.cls.scale * 0.55));
-                  spawnHullDamagePuff(s.x + brOff, s.y + 1.6, s.z + brOffZ, 'smoke', 0.9 + dmgSeverity * 0.75);
-                  if (Math.random() < 0.45 + dmgSeverity * 0.4) {
-                    spawnHullDamagePuff(s.x + brOff, s.y + 1.4, s.z + brOffZ, 'spark', 0.85 + dmgSeverity * 0.65);
+                  spawnHullDamagePuff(s.x + brOff, s.y + 1.6, s.z + brOffZ, 'smoke', (0.95 + dmgSeverity * 0.78) * (cloakedLeak ? 1.18 : 1.0));
+                  if (Math.random() < (cloakedLeak ? 0.68 : (0.45 + dmgSeverity * 0.4))) {
+                    spawnHullDamagePuff(s.x + brOff, s.y + 1.4, s.z + brOffZ, 'spark', (0.85 + dmgSeverity * 0.65) * (cloakedLeak ? 1.12 : 1.0));
                   }
                 }
                 s.dmgSparkTimer = (s.dmgSparkTimer || 0) - dt;
@@ -15038,17 +15047,22 @@
             s.ring.material.color.setHex(canEat ? (s.isBoss ? 0xf59e0b : 0x22d3ee) : (bigEnough ? 0xf59e0b : 0xf43f5e));
 
             // Klingon & Romulan Cloaking Device Logic:
-            // Cloaking Flagships stay cloaked BY DEFAULT (invisible on minimap too; weapon strikes still trace from their 3D position!)
-            // until your gravity pull disrupts them. Once a Flagship takes hull damage, its cloaking device fails permanently!
+            // Cloaking Flagships stay cloaked BY DEFAULT (hidden on minimap; weapon strikes still trace from their 3D position!).
+            // After their FIRST damage/escape they can still re-cloak while visibly leaking hull smoke & sparks;
+            // ANY further damage after that first encounter permanently destroys their cloaking device!
             if (s.canCloak) {
               if (s.cloakRipple > 0) s.cloakRipple = Math.max(0, s.cloakRipple - dt * 1.45);
-              if (s.isBoss && !s.cloakDisabled && (s.bossHp < s.bossMaxHp || (s.bossDrain || 0) >= 0.12 || s.bossCrippled)) {
-                s.cloakDisabled = true;
-                s.cloaked = false;
-                s.cloakRipple = 0.9;
-                SoundFX.cloak(false);
-                spawnShockwave(s.x, s.z, 0x22d3ee, 20, 0.48);
-                showToast(`${s.cls.name} CLOAKING DEVICE DAMAGED — STEALTH OFFLINE!`, 'high');
+              if (s.isBoss && !s.cloakDisabled) {
+                const curTotalBossDmg = ((s.bossMaxHp || 3) - (s.bossHp || 1)) + (s.bossDrain || 0);
+                const tookPostFirstDmg = Boolean(s.postFirstEscape && curTotalBossDmg >= (s.dmgAtFirstEscape || 0) + 0.06);
+                if (s.bossHp <= 1 || s.bossCrippled || tookPostFirstDmg) {
+                  s.cloakDisabled = true;
+                  s.cloaked = false;
+                  s.cloakRipple = 0.9;
+                  SoundFX.cloak(false);
+                  spawnShockwave(s.x, s.z, 0x22d3ee, 20, 0.48);
+                  showToast(`${s.cls.name} CLOAKING DEVICE DESTROYED — STEALTH OFFLINE!`, 'high');
+                }
               }
               const disruptR = state.radius * (s.isBoss ? 1.42 : 1.25) + techHorizReach;
               if (s.cloakDisabled) {
