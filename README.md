@@ -16,6 +16,12 @@ A 3D Star Trek world-devouring anomaly action-roguelite built with Three.js, Tai
 
 ## What's New (Plain-English Summary)
 
+### v1.0.10 — Landscape Menu Scrolling, Mandatory Enforcer Warp-Out, Active-Planet Respawn & Realistic Foot Speeds
+- **Scrollable Menus in Horizontal Mode**: Every menu and modal (Galactic Star Chart, Main Menu, Briefing, Loadout, Upgrades, Shard Shop, Devour Codex, Pause, and SFX) now scrolls smoothly vertically when your phone is turned sideways—plus the Star Chart uses a clean side-by-side map & inspector layout so every button is reachable.
+- **Automatic Mandatory Star Chart After Planetary Enforcer Strike**: Once the colossal Planetary Enforcer strikes your anomaly, steering locks immediately and the Galactic Star Chart opens automatically with no way to dismiss it back onto the cleared map—requiring you to pick your next world and warp out.
+- **Respawn on Your Active Planet**: Dying on any world (Vulcan, Qo'noS, Borg Unicomplex, Romulus, etc.) now lets you retry right on that same planet instead of sending you all the way back to Sol Outpost.
+- **Realistic Pedestrian Running Speeds**: Slowed down evacuating and fleeing colonists (~50% slower) so people on foot are noticeably slower than wheeled ground patrol vehicles.
+
 ### v1.0.9 — Controller Start / Options Pause Menu Fix (Android APK)
 - **Instant Controller Pause Menu**: Fixed an Android issue where pressing the controller's **Options / Start** button froze gameplay while held instead of opening the full Pause Menu. Android now routes **Options / Start**, **Select / Share**, and **B / Circle** directly into the game so a single tap opens or closes the full Pause Menu overlay cleanly.
 

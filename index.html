@@ -426,6 +426,33 @@
         min-height: 22px !important;
         font-size: 8px !important;
       }
+
+      /* Universal Full-Menu Vertical Scrolling in Horizontal / Landscape Phone Mode (Star Chart, Main Menu, Briefing, Loadout, Codex, Tech, Styles, Pause, SFX) */
+      .safe-overlay {
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        touch-action: pan-y !important;
+        align-items: flex-start !important;
+        padding-top: max(8px, env(safe-area-inset-top)) !important;
+        padding-bottom: max(16px, env(safe-area-inset-bottom)) !important;
+      }
+      .safe-overlay > .lcars-card {
+        max-height: none !important;
+        overflow: visible !important;
+        margin: auto 0 !important;
+      }
+      .safe-overlay .modal-scroll {
+        overflow-y: visible !important;
+        max-height: none !important;
+      }
+      /* Side-by-side compact Star Chart in landscape so Map + Inspector + Warp button are immediately reachable AND scrollable! */
+      #starchart-modal .sc-body-grid {
+        grid-template-columns: 1fr 270px !important;
+        overflow: visible !important;
+      }
+      #starchart-modal .sc-map-box {
+        min-height: 215px !important;
+      }
     }
   </style>
 </head>
@@ -636,8 +663,8 @@
       </div>
 
       <!-- 2-Column Body: Interactive Quadrant Star Map + Target World & Assimilation Inspector -->
-      <div class="grid min-h-0 flex-1 grid-cols-1 gap-3 overflow-hidden lg:grid-cols-[1fr_310px]">
-        <div class="relative min-h-[260px] overflow-hidden rounded-xl border border-cyan-400/40 bg-[#040c1b] shadow-inner sm:min-h-[340px]">
+      <div class="sc-body-grid modal-scroll grid min-h-0 flex-1 grid-cols-1 gap-3 overflow-y-auto lg:grid-cols-[1fr_310px]">
+        <div class="sc-map-box relative min-h-[240px] overflow-hidden rounded-xl border border-cyan-400/40 bg-[#040c1b] shadow-inner sm:min-h-[320px]">
           <svg id="quadrant-svg" viewBox="0 0 640 380" class="pointer-events-none absolute inset-0 h-full w-full"></svg>
           <div id="quadrant-nodes-layer" class="absolute inset-0"></div>
           <div class="pointer-events-none absolute left-2.5 top-2 text-[8px] font-black tracking-widest text-cyan-400/55">ALPHA QUADRANT</div>
@@ -10270,6 +10297,9 @@
         state.paused = true;
         starChartBrowseOnly = Boolean(browseOnly);
         const canWarpNow = !starChartBrowseOnly && state.started && state.totalBuildings > 0 && state.clearedBuildings >= state.totalBuildings;
+        const mandatoryWarp = Boolean(state.enforcerFired && canWarpNow);
+        const closeScBtn = document.getElementById('btn-starchart-close');
+        if (closeScBtn) closeScBtn.classList.toggle('hidden', mandatoryWarp);
         const nextSec = state.sector + 1;
         const mirrorBonus = (tech.mirrorTier || 0) * 0.25;
         const clearShards = Math.round((12 + state.sector * 3) * (1 + ((state.shardMult || 1) - 1) + (getOmegaShardMult() - 1) + mirrorBonus));
@@ -10281,7 +10311,11 @@
         const finaleConquered = conqueredSet.has('sector_001');
 
         const statusPill = document.getElementById('sc-status-pill');
-        if (statusPill) statusPill.textContent = canWarpNow ? 'WARP CONDUIT READY • SELECT NEXT TARGET' : 'GALACTIC CONQUEST MAP • TACTICAL OVERVIEW';
+        if (statusPill) {
+          statusPill.textContent = mandatoryWarp
+            ? 'EVENT HORIZON SHATTERED • SELECT NEXT WORLD TO RE-DEPLOY!'
+            : (canWarpNow ? 'WARP CONDUIT READY • SELECT NEXT TARGET' : 'GALACTIC CONQUEST MAP • TACTICAL OVERVIEW');
+        }
         const mirrorPill = document.getElementById('sc-mirror-pill');
         if (mirrorPill) {
           if ((tech.mirrorTier || 0) > 0) {
@@ -10620,6 +10654,11 @@
         document.getElementById('go-score').textContent = state.score.toLocaleString();
         document.getElementById('go-peak').textContent = `${(state.peakRadius * 2).toFixed(1)}m`;
         document.getElementById('go-ships').textContent = String(state.shipsDevoured);
+        const retryBtn = document.getElementById('btn-restart-run');
+        if (retryBtn) {
+          const wName = (currentBiome && currentBiome.name) ? currentBiome.name.toUpperCase() : 'CURRENT WORLD';
+          retryBtn.textContent = `RETRY ${wName}`;
+        }
         document.getElementById('gameover-overlay').classList.remove('hidden');
       }
 
@@ -11873,6 +11912,10 @@
         });
 
         document.getElementById('btn-starchart-close').addEventListener('click', () => {
+          if (state.enforcerFired) {
+            showToast('EVENT HORIZON SHATTERED • SELECT A TARGET WORLD TO WARP OUT!', 'high');
+            return;
+          }
           SoundFX.lcars();
           document.getElementById('starchart-modal').classList.add('hidden');
           if (state.started && !state.gameOver) state.paused = false;
@@ -11895,8 +11938,12 @@
           document.getElementById('icon-sound-off').classList.toggle('hidden', !m);
         });
 
-        const restartRun = () => {
+        const restartRun = (keepCurrentWorld = false) => {
           SoundFX.init(); SoundFX.lcars();
+          const retryBiome = keepCurrentWorld ? currentBiome : null;
+          const retryName = keepCurrentWorld ? state.sectorName : '';
+          const retryMod = keepCurrentWorld ? state.sectorMod : null;
+          const retrySec = keepCurrentWorld ? Math.max(1, state.sector || 1) : 1;
           clearSavedRun();
           resetTouchInput();
           ['gameover-overlay', 'reward-modal', 'pause-modal', 'codex-modal', 'starchart-modal', 'briefing-modal', 'size-warning'].forEach(id => {
@@ -11912,13 +11959,35 @@
           state.shearLevel = 0; state.magnetLevel = 0;
           state.pullBonus = 0;
           state.activePowers.length = 0;
-          generateSector(1);
+          // Reset anomaly stats cleanly to baseline whether restarting Sector 1 or retrying the planet you died on!
+          state.radius = 4.0 + (tech.startSize || 0) * 0.25;
+          state.visualRadius = state.radius;
+          state.peakRadius = state.radius;
+          state.score = 0;
+          state.voxelsSwallowed = 0;
+          state.xp = 0;
+          state.xpNext = 1450;
+          state.rank = 1;
+          state.combo = 1;
+          state.draftCooldown = 0;
+          state.draftQueue = 0;
+          state.canDevourShips = Boolean(tech.skyWell > 0);
+          state.shipsDevoured = 0;
+          state.speedMult = 1.0 + (tech.speed || 0) * 0.07;
+
+          if (retryBiome) {
+            generateSector(retrySec, { biome: retryBiome, systemName: retryName, mod: retryMod });
+            showToast(`RE-BREACHING ${retryBiome.name.toUpperCase()}!`, 'high');
+          } else {
+            generateSector(1);
+            showToast('SECTOR 1 RESET');
+          }
           document.getElementById('directives-panel').classList.remove('hidden');
           saveRunState();
-          showToast('SECTOR 1 RESET');
+          updateHUD();
         };
-        document.getElementById('btn-reset').addEventListener('click', restartRun);
-        document.getElementById('btn-restart-run').addEventListener('click', restartRun);
+        document.getElementById('btn-reset').addEventListener('click', () => restartRun(true));
+        document.getElementById('btn-restart-run').addEventListener('click', () => restartRun(true));
         document.getElementById('btn-pause-restart').addEventListener('click', () => openRunConfirmModal('restart'));
 
         const openTech = () => {
@@ -12107,6 +12176,10 @@
             const subModals = ['tech-modal', 'anomaly-modal', 'sfx-modal', 'codex-modal', 'loadout-modal', 'starchart-modal'];
             const openSub = subModals.find(id => !document.getElementById(id).classList.contains('hidden'));
             if (openSub) {
+              if (openSub === 'starchart-modal' && state.enforcerFired) {
+                showToast('EVENT HORIZON SHATTERED • SELECT A TARGET WORLD TO WARP OUT!', 'high');
+                return;
+              }
               if (openSub === 'codex-modal') closeCodexModal();
               else {
                 document.getElementById(openSub).classList.add('hidden');
@@ -12422,6 +12495,10 @@
         const subModals = ['tech-modal', 'anomaly-modal', 'sfx-modal', 'codex-modal', 'loadout-modal', 'starchart-modal'];
         const openSub = subModals.find(isOpen);
         if (openSub) {
+          if (openSub === 'starchart-modal' && state.enforcerFired) {
+            showToast('EVENT HORIZON SHATTERED • SELECT A TARGET WORLD TO WARP OUT!', 'high');
+            return;
+          }
           if (openSub === 'codex-modal') closeCodexModal();
           else {
             document.getElementById(openSub).classList.add('hidden');
@@ -12453,6 +12530,7 @@
         gamepadState.lastMapToggleTs = nowTs;
         const el = document.getElementById('starchart-modal');
         if (el && !el.classList.contains('hidden')) {
+          if (state.enforcerFired) return;
           el.classList.add('hidden');
           if (state.started && !state.gameOver) state.paused = false;
           SoundFX.lcars();
@@ -12472,6 +12550,10 @@
         const subModals = ['tech-modal', 'anomaly-modal', 'sfx-modal', 'codex-modal', 'loadout-modal', 'starchart-modal'];
         const openSub = subModals.find(isOpen);
         if (openSub) {
+          if (openSub === 'starchart-modal' && state.enforcerFired) {
+            showToast('EVENT HORIZON SHATTERED • SELECT A TARGET WORLD TO WARP OUT!', 'high');
+            return;
+          }
           if (openSub === 'codex-modal') closeCodexModal();
           else {
             document.getElementById(openSub).classList.add('hidden');
@@ -12643,7 +12725,7 @@
               const b = document.getElementById('btn-briefing-deploy');
               if (b) b.click();
             } else if (isOpen('gameover-overlay')) {
-              const r = document.getElementById('btn-retry');
+              const r = document.getElementById('btn-restart-run');
               if (r) r.click();
             } else if (isOpen('pause-modal')) {
               closePauseMenu();
@@ -12764,12 +12846,19 @@
             moveF -= gamepadState.moveY;
           }
 
+          // Freeze anomaly steering once the Planetary Enforcer's orbital lance strikes (forcing immediate transition to Star Chart!)
+          const enforcerLocked = Boolean(state.enforcerFired || (planetaryEnforcer && planetaryEnforcer.fired));
+          if (enforcerLocked) {
+            moveF = 0; moveR = 0;
+            state.vel.set(0, 0);
+          }
+
           const fwdX = -Math.sin(state.camYaw), fwdZ = -Math.cos(state.camYaw);
           const rgtX = Math.cos(state.camYaw), rgtZ = -Math.sin(state.camYaw);
           let ix = fwdX * moveF + rgtX * moveR;
           let iz = fwdZ * moveF + rgtZ * moveR;
 
-          if (pointerActive && moveF === 0 && moveR === 0) {
+          if (!enforcerLocked && pointerActive && moveF === 0 && moveR === 0) {
             raycaster.setFromCamera(pointerNDC, camera);
             if (raycaster.ray.intersectPlane(groundPlane, hitPt)) {
               const dx = hitPt.x - state.pos.x, dz = hitPt.z - state.pos.y;
@@ -13514,7 +13603,12 @@
                 spawnPlanetaryEnforcer();
               }
             } else if (!planetaryEnforcer) {
-              setCustomWarning('SECTOR EXHAUSTED • CLICK WARP TO JUMP TO YOUR NEXT WORLD', 0.35);
+              if (state.enforcerFired && !state.collapseModalTriggered) {
+                state.collapseModalTriggered = true;
+                openStarChartModal(false);
+              } else {
+                setCustomWarning('SECTOR EXHAUSTED • CLICK WARP TO JUMP TO YOUR NEXT WORLD', 0.35);
+              }
             }
           }
 
@@ -13574,24 +13668,26 @@
                 spawnShockwave(state.pos.x, state.pos.y, 0xffffff, 42, 0.72);
                 spawnShockwave(state.pos.x, state.pos.y, 0xfbbf24, 28, 0.55);
 
-                // Immersive Penalty: preserve 100% of world destruction & conquest, but shatter anomaly diameter back to baseline for next wave!
+                // Immersive Penalty: preserve 100% of world destruction & conquest, lock anomaly & reset diameter to baseline for next wave!
                 const baseR = 4.0 + (tech.startSize || 0) * 0.25;
                 state.radius = baseR;
                 state.visualRadius = baseR;
+                state.vel.set(0, 0);
+                resetTouchInput();
                 saveRunState();
                 updateHUD();
-                showToast(`ENFORCER ORBITAL STRIKE! DIAMETER RESET TO ${(baseR * 2).toFixed(1)}m FOR NEXT WAVE — WORLD CONQUEST PRESERVED!`, 'high');
+                showToast(`ENFORCER ORBITAL STRIKE! DIAMETER RESET TO ${(baseR * 2).toFixed(1)}m — WARP OUT ON GALACTIC MAP!`, 'high');
               }
             } else {
               const postT = pe.t - pe.fireTime;
-              const fade = clamp(1 - postT / 1.5, 0, 1);
+              const fade = clamp(1 - postT / 1.1, 0, 1);
               pe.beamGroup.position.set(state.pos.x, 0, state.pos.y);
               pe.beamOuterMat.opacity = 0.9 * fade;
               pe.beamCoreMat.opacity = 0.98 * fade;
               pe.beamGroup.scale.set(0.6 + fade * 1.1, 1, 0.6 + fade * 1.1);
               pe.chargeMat.opacity = 0.85 * fade;
-              setCustomWarning('EVENT HORIZON SHATTERED TO BASELINE • WARPING TO GALACTIC STAR CHART...', 0.35);
-              if (postT >= 1.75 && !pe.modalOpened) {
+              setCustomWarning('EVENT HORIZON SHATTERED TO BASELINE • OPENING GALACTIC MAP...', 0.35);
+              if (postT >= 1.15 && !pe.modalOpened) {
                 pe.modalOpened = true;
                 state.collapseModalTriggered = true;
                 openStarChartModal(false);
@@ -13832,7 +13928,7 @@
               const swirl = (0.35 + pullStrength * 0.85) * 6.5;
               const pullSpd = 7.5 + pullStrength * 27.0;
               // Outer rim: desperate fleeing still slows pull; inner rim: lifted completely off their feet!
-              const resistSpd = pullStrength < 0.34 ? (c.isTribble ? 2.2 : 4.8) : 0.0;
+              const resistSpd = pullStrength < 0.34 ? (c.isTribble ? 1.4 : 2.4) : 0.0;
               c.x += (nx * (pullSpd - resistSpd) - nz * swirl * pullStrength) * dt;
               c.z += (nz * (pullSpd - resistSpd) + nx * swirl * pullStrength) * dt;
               c.mesh.position.x = c.x;
@@ -13904,7 +14000,7 @@
                 c.mesh.rotation.y += clamp(yDiff, -7.0 * dt, 7.0 * dt);
                 animateCrewRig(c, 0, dt, 'idle');
               } else {
-                const sprintSpd = 9.6;
+                const sprintSpd = 4.6;
                 c.x += (sdx / sd) * sprintSpd * dt;
                 c.z += (sdz / sd) * sprintSpd * dt;
                 c.mesh.position.x = c.x;
@@ -13932,7 +14028,7 @@
                 if (c.isTribble) SoundFX.tribbleCry(false);
                 else SoundFX.scream(false, c.species);
               }
-              const fleeSpd = c.isTribble ? 5.2 : 8.5;
+              const fleeSpd = c.isTribble ? 2.8 : 4.0;
               c.x += (dx / d) * fleeSpd * dt;
               c.z += (dz / d) * fleeSpd * dt;
               pushOutsideMountains(c, 1.5);
@@ -13950,7 +14046,7 @@
             } else if (!c.isTribble && c.evacSprintTimer > 0) {
               // Newly evacuated colonists actively jog out from their building across the plaza!
               c.evacSprintTimer -= dt;
-              const jogSpd = 6.2;
+              const jogSpd = 3.1;
               c.x = clamp(c.x + Math.cos(c.evacHeading) * jogSpd * dt, -ARENA_RADIUS + 16, ARENA_RADIUS - 16);
               c.z = clamp(c.z + Math.sin(c.evacHeading) * jogSpd * dt, -ARENA_RADIUS + 16, ARENA_RADIUS - 16);
               pushOutsideMountains(c, 1.5);
