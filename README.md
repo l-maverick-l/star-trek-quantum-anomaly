@@ -16,8 +16,9 @@ A 3D Star Trek world-devouring anomaly action-roguelite built with Three.js, Tai
 
 ## What's New (Plain-English Summary)
 
-### v1.0.17 — Harder-Hitting Flagships, Clean Minimal PC HUD & Uncut Star Trek HUD Labels
+### v1.0.17 — Harder-Hitting Stealth Flagships, Clean Minimal PC HUD & Uncut Star Trek HUD Labels
 - **Harder-Hitting Flagship Bosses**: Boosted Flagship weapon damage from `1.18×` up to **`1.65×`** standard starships, upgraded their heavy torpedoes (`1.35×` impact, larger glowing warheads, wider shockwaves, stronger hit shake), and added a thicker triple-strand capital phaser lance so Flagship volleys feel genuinely formidable.
+- **True Cloaked Flagship Stealth & Permanent Cloak Failure**: Romulan and Klingon Flagships now enter battle **cloaked by default** and stay **completely hidden from the Tactical Minimap** until you trace their visible phaser/torpedo strikes back to their 3D location and force them to decloak with your gravity pull. Once you inflict hull damage on a cloaked Flagship, its **cloaking device permanently fails** (`STEALTH OFFLINE!`) so it can never re-cloak for the rest of the fight.
 - **Decluttered PC Desktop HUD**: Removed the 5 bottom-right menu buttons (`MAP`, `POWERS`, `TECH`, `STYLES`, `SFX`) on PC as well—keeping all 5 neatly inside the Pause Menu (`Esc` / `P`) while showing your live **Chroniton Shards (`◆`)** pill cleanly in the top bar across every device.
 - **Full Uncut Rank Title & Star Trek Labels**: Widened the top LCARS bar so long anomaly rank titles (like `LEVEL: CELESTIAL DEVOURER`) always display completely with zero `...` cutoff, and replaced the out-of-theme `"VOXELS"` label beneath your score with **`MASS SCORE`** (plus scrubbed `"voxel"` from the Main Menu description).
 
