@@ -11730,28 +11730,28 @@
         if (renderer && renderer.domElement) renderer.domElement.style.cursor = '';
       }
 
+      function openPauseMenu() {
+        if (!state.started || state.gameOver) return;
+        SoundFX.init(); SoundFX.lcars(); resetTouchInput();
+        saveRunState();
+        state.paused = true;
+        refreshOmegaBadges();
+        document.getElementById('pause-sector').textContent = String(state.sector);
+        document.getElementById('pause-diam').textContent = `${(state.radius * 2).toFixed(1)}m`;
+        document.getElementById('pause-score').textContent = state.score.toLocaleString();
+        document.getElementById('pause-bldg').textContent = `${state.clearedBuildings} / ${state.totalBuildings}`;
+        document.getElementById('pause-modal').classList.remove('hidden');
+      }
+      function closePauseMenu() {
+        SoundFX.lcars();
+        document.getElementById('pause-modal').classList.add('hidden');
+        document.getElementById('menu-confirm-modal').classList.add('hidden');
+        state.paused = false;
+      }
+
       function bindEvents() {
         touchJoyEl = document.getElementById('touch-joystick');
         touchJoyKnobEl = document.getElementById('touch-joystick-knob');
-
-        const openPauseMenu = () => {
-          if (!state.started || state.gameOver) return;
-          SoundFX.init(); SoundFX.lcars(); resetTouchInput();
-          saveRunState();
-          state.paused = true;
-          refreshOmegaBadges();
-          document.getElementById('pause-sector').textContent = String(state.sector);
-          document.getElementById('pause-diam').textContent = `${(state.radius * 2).toFixed(1)}m`;
-          document.getElementById('pause-score').textContent = state.score.toLocaleString();
-          document.getElementById('pause-bldg').textContent = `${state.clearedBuildings} / ${state.totalBuildings}`;
-          document.getElementById('pause-modal').classList.remove('hidden');
-        };
-        const closePauseMenu = () => {
-          SoundFX.lcars();
-          document.getElementById('pause-modal').classList.add('hidden');
-          document.getElementById('menu-confirm-modal').classList.add('hidden');
-          state.paused = false;
-        };
 
         // Keep the EXACT live world frozen in memory when visiting Main Menu so resuming NEVER regenerates anything!
         const suspendToMainMenu = () => {
@@ -12702,7 +12702,8 @@
             if (wb) wb.click();
           } else if (justPressed(2)) {
             // X / Square: Open Chroniton Upgrades
-            openTech();
+            const tb = document.getElementById('btn-tech');
+            if (tb) tb.click();
           } else if (justPressed(8)) {
             // Select / Back / View: Toggle Galactic Quadrant Map
             window.toggleGameMap();

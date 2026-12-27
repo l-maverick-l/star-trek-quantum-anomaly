@@ -16,6 +16,9 @@ A 3D Star Trek world-devouring anomaly action-roguelite built with Three.js, Tai
 
 ## What's New (Plain-English Summary)
 
+### v1.0.12 — Controller Options/Start Pause & X/Square Upgrades Real Scope Fix
+- **Fixed Controller Options / Hamburger Pause Button & X / Square Upgrades**: Found and fixed the exact JavaScript scope bug where `openPauseMenu()`, `closePauseMenu()`, and `openTech()` were trapped inside a local setup function—causing the GameSir/Xbox/PlayStation **Options / Hamburger** button and **X / Square** button to silently fail even though Android was routing them properly. Tapping the **hamburger button (right)** now reliably opens and closes the full Pause Menu overlay, **two overlapping squares (left)** toggles the Quadrant Map, and **X / Square** opens Upgrades.
+
 ### v1.0.11 — Star Trek Red Alert Warning & Planetary Enforcer Extreme Orbital Zoom-Out
 - **Star Trek Flashing Red Alert Box**: When the Planetary Enforcer Dreadnought is inbound or locking weapons, the alert banner now flashes in an unmistakable pulsing crimson Star Trek Red Alert style.
 - **Extreme Cinematic Zoom-Out & Containment Lock (Enforcer Event Only)**: Once the colossal Planetary Enforcer arrives overhead and locks onto you, the camera automatically pulls all the way back to a dramatic wide orbital panorama showing the massive starship towering over the darkened planet while crimson tractor beams pin your anomaly directly beneath it (normal manual camera zoom remains unchanged during regular play).
