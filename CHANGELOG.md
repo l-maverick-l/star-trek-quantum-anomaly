@@ -4,6 +4,14 @@ All notable updates written in plain English so anyone can see what changed and 
 
 ---
 
+## v1.0.7 — Full Bluetooth & USB Controller Support (Android APK & PC)
+- **Full Gamepad Integration**: Added native Web Gamepad API support for Bluetooth and USB-C controllers (Xbox, PlayStation, Backbone, Razer Kishi, 8BitDo, etc.) across both the Android APK and PC browser.
+  - **Left Stick / D-Pad**: Smooth 360° analog steering with radial deadzone
+  - **Right Stick**: 360° lateral camera orbit & vertical pitch (`R3` click resets view)
+  - **L2/LB & R2/RB**: Smooth camera zoom out / in
+  - **Face & Menu Buttons**: `A / Cross` fires Active Ability & confirms briefings/menus, `Y / Triangle` engages Warp or pings targets, `X / Square` opens Upgrades, `Select / View` toggles the Quadrant Map, `B / Circle` closes modals, `Start / Options` pauses/resumes, and D-Pad + `A` selects Mutation reward cards.
+- **Android Controller Polish**: Configured the APK WebView to auto-focus for instant controller recognition and safely route `B / Circle` inside the game instead of triggering Android's exit-app back prompt.
+
 ## v1.0.6 — Warp Button & Planetary Enforcer Star Chart Hotfix
 - **Fixed Post-Enforcer Freeze & Non-Responsive Warp Button**: Fixed a stale variable reference inside the Galactic Star Chart screen that caused the game to pause without displaying the Star Chart modal after a Planetary Enforcer strike or when tapping **ENGAGE WARP JUMP →**. Both the Quadrant Map and post-Enforcer warp-out now open smoothly with zero freeze.
 

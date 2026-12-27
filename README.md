@@ -16,6 +16,15 @@ A 3D Star Trek world-devouring anomaly action-roguelite built with Three.js, Tai
 
 ## What's New (Plain-English Summary)
 
+### v1.0.7 — Full Bluetooth & USB Controller Support (Android APK & PC)
+- **Plug-and-Play Gamepad Support**: Hook up any Bluetooth or USB-C controller (Xbox, PlayStation, Backbone, Razer Kishi, 8BitDo, etc.) on your phone, tablet, or PC and start playing immediately:
+  - **Left Stick / D-Pad**: Smooth 360° analog steering
+  - **Right Stick**: 360° camera orbit & pitch (`R3` resets camera)
+  - **L2/LB & R2/RB**: Zoom camera out / in
+  - **A / Cross**: Trigger Active Ability (and confirm menus/briefings)
+  - **Y / Triangle**: Engage Warp Jump (or ping remaining objective when locked)
+  - **X / Square**: Open Chroniton Upgrades • **Select / View**: Open Quadrant Map • **B / Circle**: Back / Close Menu (routed safely on Android so it doesn't exit the app!) • **Start / Options**: Pause / Resume
+
 ### v1.0.6 — Warp Button & Planetary Enforcer Star Chart Hotfix
 - **Fixed Freeze After Planetary Enforcer Strike & Warp Button Lockup**: Fixed an error inside the Galactic Star Chart screen that froze gameplay and stopped the glowing **ENGAGE WARP JUMP →** button from opening the Star Chart after a Planetary Enforcer strike or sector clear. Your next-world warp chart now opens cleanly every time.
 
@@ -46,3 +55,4 @@ A 3D Star Trek world-devouring anomaly action-roguelite built with Three.js, Tai
 ## Controls
 - **Desktop**: `WASD` / Arrow Keys or Left-Click Drag to steer • Middle/Right-Click Drag or `Q`/`E` to orbit 360° • Scroll Wheel to zoom • `Spacebar` for Active Ability • `Esc`/`P` to Pause
 - **Mobile / Tablet (APK)**: Drag lower screen to steer • Swipe upper screen or the **`◀ SWIPE CAM ▶`** bar to rotate camera laterally • Twin-thumb simultaneous steer + rotate • Pinch to zoom
+- **Bluetooth / USB Controller (PC & Android APK)**: Left Stick / D-Pad to steer • Right Stick to orbit/pitch camera (`R3` reset) • `L2/LB` & `R2/RB` zoom • `A/Cross` Active Ability & Confirm • `Y/Triangle` Warp/Ping • `X/Square` Upgrades • `Select` Quadrant Map • `B/Circle` Back • `Start` Pause

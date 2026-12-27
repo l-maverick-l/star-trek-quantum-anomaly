@@ -6,6 +6,8 @@ import android.graphics.Color;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.view.InputDevice;
+import android.view.KeyEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.WindowInsets;
@@ -62,6 +64,8 @@ public class MainActivity extends Activity {
             webView.setOverScrollMode(View.OVER_SCROLL_NEVER);
             webView.setHorizontalScrollBarEnabled(false);
             webView.setVerticalScrollBarEnabled(false);
+            webView.setFocusable(true);
+            webView.setFocusableInTouchMode(true);
 
             WebSettings s = webView.getSettings();
             s.setJavaScriptEnabled(true);
@@ -119,7 +123,10 @@ public class MainActivity extends Activity {
             setContentView(root);
 
             // Apply fullscreen immersive mode strictly AFTER setContentView() has attached the DecorView!
-            root.post(this::applyImmersiveMode);
+            root.post(() -> {
+                applyImmersiveMode();
+                if (webView != null) webView.requestFocus();
+            });
             webView.loadUrl("https://" + VIRTUAL_HOST + "/index.html");
         } catch (Throwable t) {
             showStartupError(t);
@@ -178,7 +185,26 @@ public class MainActivity extends Activity {
     @Override
     public void onWindowFocusChanged(boolean hasFocus) {
         super.onWindowFocusChanged(hasFocus);
-        if (hasFocus) applyImmersiveMode();
+        if (hasFocus) {
+            applyImmersiveMode();
+            if (webView != null) webView.requestFocus();
+        }
+    }
+
+    @Override
+    public boolean dispatchKeyEvent(KeyEvent event) {
+        // Route Bluetooth/USB gamepad B/Circle & controller keys directly to WebView instead of Android's exit-app Back handler!
+        int src = event.getSource();
+        boolean fromController = ((src & InputDevice.SOURCE_GAMEPAD) == InputDevice.SOURCE_GAMEPAD)
+                || ((src & InputDevice.SOURCE_JOYSTICK) == InputDevice.SOURCE_JOYSTICK)
+                || KeyEvent.isGamepadButton(event.getKeyCode());
+        if (fromController && webView != null) {
+            if (event.getKeyCode() == KeyEvent.KEYCODE_BACK || event.getKeyCode() == KeyEvent.KEYCODE_BUTTON_B) {
+                webView.dispatchKeyEvent(event);
+                return true;
+            }
+        }
+        return super.dispatchKeyEvent(event);
     }
 
     @Override

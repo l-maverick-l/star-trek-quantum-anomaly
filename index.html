@@ -854,12 +854,12 @@
         Collapse voxel bio-domes, Borg nodes, DS9 promenades &amp; TOS Guardian ruins, glide under oversized citadels, dodge firing turrets, recon buggies &amp; starships until you unlock Orbital Gravity Well, and steer clear of volatile Energy Silos.
       </p>
       <div class="mt-3 grid grid-cols-2 gap-1.5 text-[9px] font-bold tracking-wide text-cyan-200 sm:hidden">
-        <div class="rounded-lg border border-white/10 bg-slate-900/75 px-2 py-1.5">Drag Lower: Steer Rift</div>
-        <div class="rounded-lg border border-white/10 bg-slate-900/75 px-2 py-1.5">Top Swipe / Bar: Rotate Cam</div>
+        <div class="rounded-lg border border-white/10 bg-slate-900/75 px-2 py-1.5">Drag / Controller L-Stick: Steer</div>
+        <div class="rounded-lg border border-white/10 bg-slate-900/75 px-2 py-1.5">Swipe / R-Stick: Cam &bull; A/Y Act</div>
       </div>
       <div class="mt-3 hidden grid-cols-2 gap-1.5 text-[10px] font-bold tracking-wide text-cyan-200 sm:grid">
-        <div class="rounded-lg border border-white/10 bg-slate-900/75 px-2 py-1.5">WASD / Arrows / Drag</div>
-        <div class="rounded-lg border border-white/10 bg-slate-900/75 px-2 py-1.5">MMB / RMB / Q-E Orbit &bull; Esc Pause</div>
+        <div class="rounded-lg border border-white/10 bg-slate-900/75 px-2 py-1.5">WASD / Arrows / Drag / Gamepad</div>
+        <div class="rounded-lg border border-white/10 bg-slate-900/75 px-2 py-1.5">Orbit: RMB / Q-E / R-Stick &bull; Space/A Ability</div>
       </div>
       <div class="mt-3.5 flex flex-col gap-2">
         <button id="btn-continue-run" class="btn-engage hidden min-h-[54px] w-full rounded-xl px-3 py-2.5 text-center text-white">
@@ -10591,7 +10591,7 @@
                 barEl.style.width = `${clamp((1 - cd / Math.max(1, eqAct.cd)) * 100, 0, 100)}%`;
                 abBtn.style.borderColor = 'rgba(148,163,184,0.45)';
               } else {
-                keyEl.textContent = 'SPACE';
+                keyEl.textContent = gamepadState.connected ? 'SPACE / A' : 'SPACE';
                 barEl.style.width = '100%';
                 abBtn.style.borderColor = eqAct.color || '#22d3ee';
               }
@@ -12259,6 +12259,207 @@
       }
 
       // =====================================================================
+      // 7B. BLUETOOTH & USB GAMEPAD / CONTROLLER SUPPORT (PC + ANDROID APK)
+      // =====================================================================
+      const gamepadState = {
+        connected: false,
+        id: '',
+        moveX: 0,
+        moveY: 0,
+        prevButtons: [],
+        rewardCursor: 0,
+        dpadRepeatCd: 0
+      };
+
+      window.addEventListener('gamepadconnected', (e) => {
+        gamepadState.connected = true;
+        gamepadState.id = (e.gamepad && e.gamepad.id) ? e.gamepad.id : 'Controller';
+        if (hudCache) delete hudCache.abKey;
+        showToast('CONTROLLER CONNECTED • L-STICK MOVE • R-STICK CAM • A ABILITY • Y WARP • START PAUSE', 'high');
+        if (typeof updateHUD === 'function') updateHUD();
+      });
+      window.addEventListener('gamepaddisconnected', () => {
+        const pads = navigator.getGamepads ? Array.from(navigator.getGamepads()).filter(p => p && p.connected) : [];
+        gamepadState.connected = pads.length > 0;
+        gamepadState.moveX = 0;
+        gamepadState.moveY = 0;
+        gamepadState.prevButtons = [];
+        if (hudCache) delete hudCache.abKey;
+        if (!gamepadState.connected) showToast('CONTROLLER DISCONNECTED');
+        if (typeof updateHUD === 'function') updateHUD();
+      });
+
+      function pollGamepad(dt, active) {
+        gamepadState.moveX = 0;
+        gamepadState.moveY = 0;
+        if (!navigator.getGamepads) return;
+        const pads = navigator.getGamepads();
+        let gp = null;
+        for (let i = 0; i < pads.length; i++) {
+          if (pads[i] && pads[i].connected) { gp = pads[i]; break; }
+        }
+        if (!gp) {
+          if (gamepadState.connected) {
+            gamepadState.connected = false;
+            gamepadState.prevButtons = [];
+            if (hudCache) delete hudCache.abKey;
+          }
+          return;
+        }
+        if (!gamepadState.connected) {
+          gamepadState.connected = true;
+          gamepadState.id = gp.id || 'Controller';
+          if (hudCache) delete hudCache.abKey;
+          if (typeof updateHUD === 'function') updateHUD();
+        }
+
+        const btnVal = (idx) => {
+          const b = gp.buttons && gp.buttons[idx];
+          if (!b) return 0;
+          return typeof b === 'number' ? b : (b.pressed ? 1 : (b.value || 0));
+        };
+        const btnDown = (idx) => btnVal(idx) > 0.45;
+        const justPressed = (idx) => btnDown(idx) && !gamepadState.prevButtons[idx];
+
+        const axes = gp.axes || [];
+        // Left stick with smooth radial deadzone (0.15) + D-Pad fallback
+        let lx = axes[0] || 0, ly = axes[1] || 0;
+        const lMag = Math.hypot(lx, ly);
+        if (lMag > 0.15) {
+          const norm = clamp((lMag - 0.15) / 0.85, 0, 1);
+          const curved = norm * norm * 0.55 + norm * 0.45;
+          lx = (lx / lMag) * curved;
+          ly = (ly / lMag) * curved;
+        } else {
+          lx = 0; ly = 0;
+        }
+        if (btnDown(14)) lx -= 1; // D-Pad Left
+        if (btnDown(15)) lx += 1; // D-Pad Right
+        if (btnDown(12)) ly -= 1; // D-Pad Up
+        if (btnDown(13)) ly += 1; // D-Pad Down
+        const mLen = Math.hypot(lx, ly);
+        if (mLen > 1) { lx /= mLen; ly /= mLen; }
+        gamepadState.moveX = lx;
+        gamepadState.moveY = ly;
+
+        if (active) {
+          // Right stick: smooth 360° lateral camera orbit & pitch
+          const rxRaw = axes[2] || 0;
+          const ryRaw = (axes.length > 3 && Math.abs(axes[3] || 0) > 0.01) ? axes[3] : (axes[5] || 0);
+          if (Math.abs(rxRaw) > 0.16) {
+            const sx = Math.sign(rxRaw) * clamp((Math.abs(rxRaw) - 0.16) / 0.84, 0, 1);
+            state.camYaw -= sx * 2.15 * dt;
+          }
+          if (Math.abs(ryRaw) > 0.18) {
+            const sy = Math.sign(ryRaw) * clamp((Math.abs(ryRaw) - 0.18) / 0.82, 0, 1);
+            state.camPitchOffset = clamp(state.camPitchOffset + sy * 0.72 * dt, -0.34, 0.72);
+          }
+          // Triggers / Bumpers: LB / L2 zoom out, RB / R2 zoom in
+          const zoomOut = Math.max(btnVal(4), btnVal(6));
+          const zoomIn = Math.max(btnVal(5), btnVal(7));
+          if (zoomOut > 0.25) state.camZoomOffset = clamp(state.camZoomOffset + zoomOut * 0.75 * dt, -0.32, 0.65);
+          if (zoomIn > 0.25) state.camZoomOffset = clamp(state.camZoomOffset - zoomIn * 0.75 * dt, -0.32, 0.65);
+          // R3 (Right Stick Click): reset camera pitch & zoom
+          if (justPressed(11)) {
+            state.camPitchOffset = 0;
+            state.camZoomOffset = 0;
+            SoundFX.lcars();
+          }
+
+          // Gameplay Action Buttons
+          if (justPressed(0)) {
+            // A / Cross: Trigger Active Assimilated Ability (same as Spacebar!)
+            triggerActiveAbility();
+          } else if (justPressed(3)) {
+            // Y / Triangle: Engage Warp Jump (or Ping remaining target when locked)
+            const wb = document.getElementById('btn-warp-jump');
+            if (wb) wb.click();
+          } else if (justPressed(2)) {
+            // X / Square: Open Chroniton Upgrades
+            openTech();
+          } else if (justPressed(8)) {
+            // Select / Back / View: Open Galactic Quadrant Map
+            openStarChartModal(true);
+          } else if (justPressed(9)) {
+            // Start / Options: Pause Menu
+            openPauseMenu();
+          }
+        } else {
+          // Menu / Modal Controller Navigation so players can launch, warp & resume hands-free!
+          const isOpen = (id) => {
+            const el = document.getElementById(id);
+            return Boolean(el && !el.classList.contains('hidden'));
+          };
+          const subModals = ['tech-modal', 'anomaly-modal', 'sfx-modal', 'codex-modal', 'loadout-modal', 'starchart-modal'];
+          const openSub = subModals.find(isOpen);
+
+          if (justPressed(1) || justPressed(8)) {
+            // B / Circle: Close active sub-modal or Resume from Pause
+            if (openSub) {
+              if (openSub === 'codex-modal') closeCodexModal();
+              else {
+                document.getElementById(openSub).classList.add('hidden');
+                if (isOpen('briefing-modal')) renderBriefingLoadout();
+                else if (state.started && !state.gameOver) state.paused = false;
+              }
+              SoundFX.lcars();
+            } else if (isOpen('pause-modal')) {
+              closePauseMenu();
+              SoundFX.lcars();
+            }
+          } else if (justPressed(9)) {
+            // Start / Options: Toggle Resume from Pause, or Deploy Briefing / Start Run
+            if (isOpen('pause-modal')) { closePauseMenu(); SoundFX.lcars(); }
+            else if (isOpen('briefing-modal')) { const b = document.getElementById('btn-briefing-deploy'); if (b) b.click(); }
+            else if (isOpen('start-overlay') && !openSub) {
+              const cont = document.getElementById('btn-continue-run');
+              const startB = (cont && !cont.classList.contains('hidden')) ? cont : document.getElementById('btn-start');
+              if (startB) startB.click();
+            }
+          } else if (isOpen('reward-modal')) {
+            // D-Pad / L-Stick Left-Right to pick a Mutation card + A to confirm!
+            const cards = Array.from(document.querySelectorAll('#reward-cards button'));
+            if (cards.length) {
+              gamepadState.dpadRepeatCd = Math.max(0, gamepadState.dpadRepeatCd - dt);
+              if (gamepadState.dpadRepeatCd <= 0 && (btnDown(14) || lx < -0.55)) {
+                gamepadState.rewardCursor = (gamepadState.rewardCursor - 1 + cards.length) % cards.length;
+                gamepadState.dpadRepeatCd = 0.22;
+                SoundFX.lcars();
+              } else if (gamepadState.dpadRepeatCd <= 0 && (btnDown(15) || lx > 0.55)) {
+                gamepadState.rewardCursor = (gamepadState.rewardCursor + 1) % cards.length;
+                gamepadState.dpadRepeatCd = 0.22;
+                SoundFX.lcars();
+              }
+              gamepadState.rewardCursor = clamp(gamepadState.rewardCursor, 0, cards.length - 1);
+              cards.forEach((c, idx) => c.classList.toggle('ring-2', idx === gamepadState.rewardCursor));
+              if (justPressed(0)) cards[gamepadState.rewardCursor].click();
+            }
+          } else if (justPressed(0)) {
+            // A / Cross: Primary confirm on Briefing, Star Chart Warp, Start Screen, Pause, or Game Over
+            if (isOpen('starchart-modal')) {
+              const sw = document.getElementById('btn-sc-warp');
+              if (sw && !sw.disabled) sw.click();
+            } else if (isOpen('briefing-modal')) {
+              const b = document.getElementById('btn-briefing-deploy');
+              if (b) b.click();
+            } else if (isOpen('gameover-overlay')) {
+              const r = document.getElementById('btn-retry');
+              if (r) r.click();
+            } else if (isOpen('pause-modal')) {
+              closePauseMenu();
+            } else if (isOpen('start-overlay') && !openSub) {
+              const cont = document.getElementById('btn-continue-run');
+              const startB = (cont && !cont.classList.contains('hidden')) ? cont : document.getElementById('btn-start');
+              if (startB) startB.click();
+            }
+          }
+        }
+
+        const btnLen = gp.buttons ? gp.buttons.length : 0;
+        for (let bi = 0; bi < btnLen; bi++) gamepadState.prevButtons[bi] = btnDown(bi);
+      }
+
+      // =====================================================================
       // 8. MAIN GAME LOOP
       // =====================================================================
       let lastTime = performance.now();
@@ -12345,6 +12546,7 @@
         }
 
         const active = state.started && !state.paused && !state.gameOver;
+        pollGamepad(dt, active);
         SoundFX.updateLoops(dt, active, state.radius, Math.hypot(state.vel.x, state.vel.y));
 
         if (active) {
@@ -12357,6 +12559,10 @@
           if (keys['a'] || keys['arrowleft']) moveR -= 1;
           if (keys['d'] || keys['arrowright']) moveR += 1;
           if (Math.hypot(joyVec.x, joyVec.y) > 0.01) { moveR += joyVec.x; moveF -= joyVec.y; }
+          if (Math.hypot(gamepadState.moveX, gamepadState.moveY) > 0.01) {
+            moveR += gamepadState.moveX;
+            moveF -= gamepadState.moveY;
+          }
 
           const fwdX = -Math.sin(state.camYaw), fwdZ = -Math.cos(state.camYaw);
           const rgtX = Math.cos(state.camYaw), rgtZ = -Math.sin(state.camYaw);
