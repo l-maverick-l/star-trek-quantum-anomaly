@@ -16,6 +16,12 @@ A 3D Star Trek world-devouring anomaly action-roguelite built with Three.js, Tai
 
 ## What's New (Plain-English Summary)
 
+### v1.0.15 — Ultra-Clean Minimal Mobile HUD (Horizontal & Vertical), Top-Bar Hole XP & Corner Flagship Bar
+- **Wide-Open Horizontal Mobile View**: Stretched the top LCARS bar horizontally to integrate **Hole XP** and **Chroniton Shards** inline at zero extra height—removing the bottom-left XP card and slimming the top bar down to ~42px so nearly **80% of the vertical center playfield** stays completely unobstructed.
+- **Minimal Flagship Boss Bar (Corner-Anchored in Horizontal)**: Stripped out the integrity percentage and verbose helper subtitle so the Flagship bar shows only the **Flagship name and integrity bar**, and anchored it neatly in the empty **top-left corner** in horizontal mode (mirroring `DIRECTIVES` and `HOSTILES` on the top-right).
+- **Removed Clutter Buttons on Mobile (Horizontal & Vertical)**: Removed the 5 bottom menu buttons (`MAP`, `POWERS`, `TECH`, `STYLES`, `SFX`) on both horizontal and vertical mobile screens since all 5 are already inside the Pause Menu (with `← BACK TO PAUSE` navigation), while keeping your **Tactical Minimap** exactly as-is.
+- **Sleek 1-Line Micro-Toasts & `ROTATE` Camera Strip**: Compacted horizontal notifications into a single-line ticker right under the top bar (reserving big flashing banners strictly for Red Alerts), moved `HOSTILES` under `DIRECTIVES`, renamed `SWIPE CAM` to **`ROTATE`**, and tucked `◄ ROTATE ►` + `⊕` cleanly flush into the bottom-right corner.
+
 ### v1.0.14 — Immediate 30s Planetary Enforcer Countdown, Guaranteed Objective Resources & No-Escape Containment Lock
 - **Immediate 30-Second Enforcer Countdown on 100% Buildings**: The instant all colony structures are destroyed, the Planetary Enforcer Dreadnought's Red Alert countdown starts immediately—**whether your bonus Directives or Flagship are finished or not** (**30 seconds** if objectives remain, tightening to **10 seconds** once everything is complete). Now you have to make a high-stakes push-your-luck call: warp out safely right away, or race the 30-second clock to finish remaining objectives!
 - **Guaranteed Objective Resources (Zero Soft-Lock, Zero Farming)**: While the 30-second countdown ticks down with unfinished objectives, capped 0-Shard Subspace Energy Fissures, emergency Growth Meteors, and required Starship reinforcements keep spawning strictly up to the size needed to finish your remaining objective so you're never soft-locked without being able to infinitely farm.

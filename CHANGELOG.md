@@ -4,6 +4,12 @@ All notable updates written in plain English so anyone can see what changed and 
 
 ---
 
+## v1.0.15 — Ultra-Clean Minimal Mobile HUD (Horizontal & Vertical), Top-Bar Hole XP & Corner Flagship Bar
+- **Stretched Slim Horizontal Top Bar with Inline Hole XP & Shards**: Expanded `.lcars-top-accent` horizontally in landscape phone mode to embed a compact inline `XP` progress bar and Chroniton Shard pill right inside the single-row top strip—eliminating the separate bottom-left XP card while keeping total top-bar height slim (~42px).
+- **Stripped-Down Flagship Boss Bar**: Removed the percentage pill and verbose helper subtitle so `#boss-bar-wrap` displays only the Flagship name and integrity bar across all devices, anchored cleanly into the empty top-left corner in landscape phone mode.
+- **Removed Mobile HUD Menu Clutter**: Hid the 5 bottom menu buttons (`MAP`, `POWERS`, `TECH`, `STYLES`, `SFX`) on both landscape and portrait mobile layouts (accessible anytime via Pause Menu), moved `HOSTILES` cleanly below `DIRECTIVES` in top-right landscape, and kept the Tactical Minimap untouched.
+- **1-Line Micro-Ticker Toasts & Flush `ROTATE` Camera Controls**: Converted horizontal toasts to a sleek 1-line ticker with clean clearance below the top bar (and below Directives in portrait), renamed `SWIPE CAM` to `ROTATE`, shortened mobile Active Ability trigger labels (`TAP` / `A`), and anchored `◄ ROTATE ►` + `⊕` flush to the bottom-right corner.
+
 ## v1.0.14 — Immediate 30s Planetary Enforcer Countdown, Guaranteed Objective Resources & No-Escape Containment Lock
 - **30-Second Risk/Reward Enforcer Trigger on Building Clear**: Triggered the Planetary Enforcer's flashing Red Alert arrival countdown immediately upon clearing 100% of sector buildings—even when bonus Directives or a Flagship Boss are still incomplete (**30s** window when objectives remain, tightening to **10s** once all objectives are done).
 - **Capped Objective-Completion Resource Safeguard**: Kept 0-Shard Subspace Energy Fissures, capped emergency Growth Meteors, and required Starship reinforcements active during the 30-second Enforcer window whenever the anomaly is smaller than a remaining objective target, guaranteeing every objective stays completable without allowing post-clear Shard or infinite mass farming.
