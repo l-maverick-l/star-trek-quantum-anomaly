@@ -4,6 +4,11 @@ All notable updates written in plain English so anyone can see what changed and 
 
 ---
 
+## v1.0.14 — Immediate 30s Planetary Enforcer Countdown, Guaranteed Objective Resources & No-Escape Containment Lock
+- **30-Second Risk/Reward Enforcer Trigger on Building Clear**: Triggered the Planetary Enforcer's flashing Red Alert arrival countdown immediately upon clearing 100% of sector buildings—even when bonus Directives or a Flagship Boss are still incomplete (**30s** window when objectives remain, tightening to **10s** once all objectives are done).
+- **Capped Objective-Completion Resource Safeguard**: Kept 0-Shard Subspace Energy Fissures, capped emergency Growth Meteors, and required Starship reinforcements active during the 30-second Enforcer window whenever the anomaly is smaller than a remaining objective target, guaranteeing every objective stays completable without allowing post-clear Shard or infinite mass farming.
+- **No-Escape Containment Lock on Enforcer Arrival**: The moment the Planetary Enforcer warps in overhead, it locks steering (`t >= 0.4s`) and completely jams Warp Drive escape (`WARP JAMMED • CONTAINMENT LOCK` across HUD Warp button, Pause Map, and controller shortcuts) until the orbital lance fires and resets your diameter to baseline.
+
 ## v1.0.13 — Phone Battery Saver, Pause-Menu Back Navigation, Anti-Farm Caps, Death-Run Rebound & Clean Top HUD
 - **Mobile Battery Optimization**: Replaced uncapped 90–120Hz mobile rendering with a smooth **45 FPS** cap during active phone gameplay, **12 FPS** while paused or in menus, `low-power` GPU preference with `1.0×` pixel scaling, automatic Web Audio suspend on backgrounding, and `webView.pauseTimers()` in `MainActivity.onPause()` so background battery drain drops to zero.
 - **Smart `← BACK TO PAUSE` Navigation**: Submenus opened from the Pause Menu now label their exit button `← BACK TO PAUSE` and return directly to the Pause Menu (via touch, `Esc`, or controller `B`) without accidentally unpausing gameplay.

@@ -1538,6 +1538,8 @@
             sectorPeakCombo: state.sectorPeakCombo,
             sectorWarpBreaches: state.sectorWarpBreaches,
             sectorBossDefeated: state.sectorBossDefeated,
+            enforcerInbound: Boolean(state.enforcerInbound),
+            sectorCollapseTimer: state.sectorCollapseTimer || 0,
             vehicleReserve: typeof state.vehicleReserve === 'number' ? state.vehicleReserve : 0
           };
           localStorage.setItem(RUN_SAVE_KEY, JSON.stringify(payload));
@@ -1782,6 +1784,8 @@
         state.sectorPeakCombo = saved.sectorPeakCombo || 1;
         state.sectorWarpBreaches = saved.sectorWarpBreaches || 0;
         state.sectorBossDefeated = saved.sectorBossDefeated || 0;
+        state.enforcerInbound = Boolean(saved.enforcerInbound);
+        state.sectorCollapseTimer = typeof saved.sectorCollapseTimer === 'number' ? Math.max(0, saved.sectorCollapseTimer) : 0;
         if (typeof saved.vehicleReserve === 'number') state.vehicleReserve = Math.max(0, saved.vehicleReserve);
         if (Array.isArray(saved.directives) && saved.directives.length) {
           state.sectorDirectives = saved.directives.map(d => ({ ...d, getVal: getDirectiveValFn(d.id) }));
@@ -1948,6 +1952,7 @@
         sectorWarpBreaches: 0,
         sectorBossDefeated: 0,
         worldConquestAwarded: false,
+        enforcerInbound: false,
         sectorExhausted: false,
         sectorCollapseTimer: 0,
         postClearGrace: 0,
@@ -9301,6 +9306,7 @@
         state.sectorWarpBreaches = 0;
         state.sectorBossDefeated = 0;
         state.worldConquestAwarded = false;
+        state.enforcerInbound = false;
         state.sectorExhausted = false;
         state.sectorCollapseTimer = 0;
         state.postClearGrace = 0;
@@ -10781,11 +10787,15 @@
           } else threatEl.classList.add('hidden');
         }
 
-        const wKey = `${state.clearedBuildings}/${state.totalBuildings}`;
+        const enforcerWarpJammed = Boolean(planetaryEnforcer && !state.enforcerFired);
+        const wKey = `${state.clearedBuildings}/${state.totalBuildings}|${enforcerWarpJammed ? 'J' : 'O'}`;
         if (hudCache.wKey !== wKey) {
           hudCache.wKey = wKey;
           const warpBtn = document.getElementById('btn-warp-jump');
-          if (state.totalBuildings > 0 && state.clearedBuildings >= state.totalBuildings) {
+          if (enforcerWarpJammed) {
+            warpBtn.textContent = 'WARP JAMMED • CONTAINMENT LOCK';
+            warpBtn.className = 'red-alert-box pointer-events-auto font-display w-full truncate rounded-full border-2 border-rose-400 bg-rose-950/95 px-2.5 py-2 text-[9.5px] font-black tracking-wide text-rose-100 shadow-[0_6px_28px_rgba(225,29,72,0.55)] cursor-not-allowed md:w-auto md:px-7 md:py-3 md:text-sm md:tracking-widest';
+          } else if (state.totalBuildings > 0 && state.clearedBuildings >= state.totalBuildings) {
             recordCurrentWorldConquest();
             warpBtn.textContent = 'ENGAGE WARP JUMP →';
             warpBtn.className = 'warp-ready pointer-events-auto font-display w-full truncate rounded-full border-2 border-amber-300 bg-gradient-to-r from-cyan-600 via-purple-600 to-amber-500 px-2.5 py-2 text-[9.5px] font-black tracking-wide text-white shadow-[0_6px_28px_rgba(0,0,0,0.6),0_0_24px_rgba(245,158,11,0.65)] transition hover:brightness-110 active:scale-95 md:w-auto md:px-7 md:py-3 md:text-sm md:tracking-widest';
@@ -12167,6 +12177,11 @@
           document.getElementById('loadout-modal').classList.remove('hidden');
         };
         const openQuadrantMap = (fromPause = false) => {
+          if (planetaryEnforcer && !state.enforcerFired) {
+            SoundFX.warn();
+            showToast('WARP DRIVE JAMMED BY ENFORCER CONTAINMENT FIELD!', 'redAlert');
+            return;
+          }
           modalReturnTarget = (fromPause === true) ? 'pause' : null;
           syncSubModalBackLabels();
           ['pause-modal', 'loadout-modal'].forEach(id => document.getElementById(id).classList.add('hidden'));
@@ -12248,6 +12263,11 @@
 
         document.getElementById('btn-warp-jump').addEventListener('click', () => {
           SoundFX.init();
+          if (planetaryEnforcer && !state.enforcerFired) {
+            SoundFX.warn();
+            showToast('WARP DRIVE JAMMED BY ENFORCER CONTAINMENT FIELD!', 'redAlert');
+            return;
+          }
           if (state.totalBuildings > 0 && state.clearedBuildings >= state.totalBuildings) {
             openStarChartModal();
           } else pingNearestBuilding();
@@ -12689,7 +12709,7 @@
         gamepadState.lastMapToggleTs = nowTs;
         const el = document.getElementById('starchart-modal');
         if (el && !el.classList.contains('hidden')) {
-          if (state.enforcerFired) return;
+          if (state.enforcerFired || (planetaryEnforcer && !state.enforcerFired)) return;
           el.classList.add('hidden');
           if (state.started && !state.gameOver) state.paused = false;
           SoundFX.lcars();
@@ -13007,15 +13027,11 @@
             moveF -= gamepadState.moveY;
           }
 
-          // Freeze or heavily tractor-lock anomaly steering once the Planetary Enforcer locks on / strikes!
-          const enforcerLocked = Boolean(state.enforcerFired || (planetaryEnforcer && planetaryEnforcer.fired));
-          const enforcerTractored = Boolean(planetaryEnforcer && !planetaryEnforcer.fired && planetaryEnforcer.t >= 2.0);
+          // Completely lock steering & warp escape the instant the Planetary Enforcer arrives overhead!
+          const enforcerLocked = Boolean(state.enforcerFired || (planetaryEnforcer && (planetaryEnforcer.fired || planetaryEnforcer.t >= 0.4)));
           if (enforcerLocked) {
             moveF = 0; moveR = 0;
             state.vel.set(0, 0);
-          } else if (enforcerTractored) {
-            moveF *= 0.08;
-            moveR *= 0.08;
           }
 
           const fwdX = -Math.sin(state.camYaw), fwdZ = -Math.cos(state.camYaw);
@@ -13729,42 +13745,90 @@
             }
           }
 
-          // Sector Clearance Protocol & Anti-Farming Exhaustion Check
+          // Sector Clearance Protocol & 30s Planetary Enforcer Risk/Reward Countdown
           const allBuildingsCleared = state.totalBuildings > 0 && state.clearedBuildings >= state.totalBuildings;
           const allDirectivesDone = state.sectorDirectives.length === 0 || state.sectorDirectives.every(d => d.done);
           const liveBossShip = enemyShips.find(es => es.isBoss) || null;
           const bossStillAlive = Boolean(liveBossShip);
+          const hasPendingObjectives = !allDirectivesDone || bossStillAlive;
+
+          // Compute exact minimum radius needed to finish any remaining Directive or Flagship Boss
+          let neededObjectiveMinR = Infinity;
+          if (liveBossShip) neededObjectiveMinR = Math.min(neededObjectiveMinR, liveBossShip.cls.minR + 0.45);
+          let needShipsDirective = false;
+          let shipsRemainingForDir = 0;
+          let needFissuresDirective = false;
+          for (const d of state.sectorDirectives) {
+            if (d.done) continue;
+            if (d.id === 'ships') {
+              needShipsDirective = true;
+              shipsRemainingForDir = Math.max(0, d.target - d.getVal());
+              let minShipR = Infinity;
+              for (const es of enemyShips) { if (!es.isBoss) minShipR = Math.min(minShipR, es.cls.minR); }
+              const targetShipR = isFinite(minShipR) ? minShipR : 9.2;
+              neededObjectiveMinR = Math.min(neededObjectiveMinR, targetShipR + 0.45);
+            } else if (d.id === 'turrets') {
+              for (const p of props) { if (p.isTurret && !p.swallowed) neededObjectiveMinR = Math.min(neededObjectiveMinR, p.minR + 0.35); }
+            } else if (d.id === 'rovers') {
+              for (const r of rovers) { if (!r.swallowed) neededObjectiveMinR = Math.min(neededObjectiveMinR, r.minR + 0.35); }
+            } else if (d.id === 'shuttles') {
+              neededObjectiveMinR = Math.min(neededObjectiveMinR, 4.5);
+            } else if (d.id === 'fissures') {
+              needFissuresDirective = true;
+            }
+          }
+          const needObjectiveMass = hasPendingObjectives && isFinite(neededObjectiveMinR) && state.radius < neededObjectiveMinR;
+          const needObjectiveResources = allBuildingsCleared && hasPendingObjectives && !planetaryEnforcer && !state.enforcerFired && (needObjectiveMass || needFissuresDirective);
           const needBossAntiSoftlock = Boolean(liveBossShip && state.radius < liveBossShip.cls.minR + 0.35);
 
-          if (allBuildingsCleared && !state.sectorExhausted) {
-            if (allDirectivesDone && !bossStillAlive) {
+          // Trigger Planetary Enforcer countdown IMMEDIATELY once 100% of buildings are destroyed (whether objectives are done or not!)
+          if (allBuildingsCleared && !state.enforcerInbound) {
+            state.enforcerInbound = true;
+            if (hasPendingObjectives) {
+              state.sectorCollapseTimer = 30.0;
+              if (needObjectiveMass || needFissuresDirective) {
+                state.fissureSpawnTimer = Math.min(state.fissureSpawnTimer || 1.0, 0.8);
+                state.meteorSpawnTimer = Math.min(state.meteorSpawnTimer || 2.0, 2.2);
+              }
+              showToast(`RED ALERT • PLANETARY ENFORCER INBOUND IN 30s — FINISH OBJECTIVES OR WARP OUT!`, 'redAlert');
+            } else {
               state.sectorExhausted = true;
               state.sectorCollapseTimer = 10.0;
               showToast(`RED ALERT • PLANETARY ENFORCER DREADNOUGHT INBOUND IN 10s — WARP OUT NOW!`, 'redAlert');
-            } else if (!bossStillAlive) {
-              state.postClearGrace = (state.postClearGrace || 0) + dt;
-              if (state.postClearGrace >= 25.0) {
-                state.sectorExhausted = true;
-                state.sectorCollapseTimer = 10.0;
-                showToast(`RED ALERT • PLANETARY ENFORCER DREADNOUGHT INBOUND IN 10s — WARP OUT NOW!`, 'redAlert');
-              }
             }
           }
 
-          if (state.sectorExhausted) {
-            // Despawn leftover farmable convoys, fissures & meteors so zero infinite post-clear farming is possible!
-            for (let fi = fissures.length - 1; fi >= 0; fi--) { scene.remove(fissures[fi].mesh); fissures.splice(fi, 1); }
-            for (let mi = meteors.length - 1; mi >= 0; mi--) {
-              scene.remove(meteors[mi].mesh);
-              if (meteors[mi].targetRing) scene.remove(meteors[mi].targetRing);
-              if (meteors[mi].craterRing) scene.remove(meteors[mi].craterRing);
-              meteors.splice(mi, 1);
+          // If player finishes all remaining objectives during the 30s window, seal sector & tighten countdown to <= 10s
+          if (state.enforcerInbound && !state.sectorExhausted && !hasPendingObjectives) {
+            state.sectorExhausted = true;
+            if (state.sectorCollapseTimer > 10.0) {
+              state.sectorCollapseTimer = 10.0;
+              showToast(`ALL OBJECTIVES COMPLETE • ENFORCER INBOUND IN 10s — WARP OUT NOW!`, 'redAlert');
             }
+          }
+
+          if (state.enforcerInbound) {
+            // Stop Dilithium Convoys immediately once all buildings fall so they can't be farmed post-clear
             for (let ci = convoys.length - 1; ci >= 0; ci--) { scene.remove(convoys[ci].mesh); scene.remove(convoys[ci].ring); convoys.splice(ci, 1); }
+            if (state.sectorExhausted) {
+              // Once all objectives are complete OR Enforcer arrives, despawn all leftover fissures & meteors
+              for (let fi = fissures.length - 1; fi >= 0; fi--) { scene.remove(fissures[fi].mesh); fissures.splice(fi, 1); }
+              for (let mi = meteors.length - 1; mi >= 0; mi--) {
+                scene.remove(meteors[mi].mesh);
+                if (meteors[mi].targetRing) scene.remove(meteors[mi].targetRing);
+                if (meteors[mi].craterRing) scene.remove(meteors[mi].craterRing);
+                meteors.splice(mi, 1);
+              }
+            }
             if (state.sectorCollapseTimer > 0) {
               state.sectorCollapseTimer = Math.max(0, state.sectorCollapseTimer - dt);
-              setCustomWarning(`RED ALERT • PLANETARY ENFORCER INBOUND IN ${Math.ceil(state.sectorCollapseTimer)}s — WARP OUT NOW!`, 0.35, true);
+              const secsLeft = Math.ceil(state.sectorCollapseTimer);
+              const warnText = hasPendingObjectives
+                ? `RED ALERT • ENFORCER IN ${secsLeft}s — FINISH OBJECTIVES OR WARP NOW!`
+                : `RED ALERT • PLANETARY ENFORCER INBOUND IN ${secsLeft}s — WARP OUT NOW!`;
+              setCustomWarning(warnText, 0.35, true);
               if (state.sectorCollapseTimer <= 0 && !planetaryEnforcer && !state.enforcerFired) {
+                state.sectorExhausted = true;
                 spawnPlanetaryEnforcer();
               }
             } else if (!planetaryEnforcer) {
@@ -13813,8 +13877,8 @@
               pe.chargeMat.opacity = chargeFrac > 0 ? (0.45 + 0.55 * chargeFrac) : 0;
               const orbSc = 6 + chargeFrac * 34 + Math.sin(tSec * 22) * (2.5 * chargeFrac);
               pe.chargeOrb.scale.set(orbSc, orbSc, 1);
-              // Planetary Containment Tractor Lock: once locked (t >= 2.0s), pull anomaly firmly inside the targeting reticle so you cannot outrun it!
-              if (pe.t >= 2.0) {
+              // Planetary Containment Tractor Lock: the instant the Enforcer arrives, pin anomaly in place & jam Warp Drive!
+              if (pe.t >= 0.4) {
                 if (pe.lockX === undefined) { pe.lockX = state.pos.x; pe.lockZ = state.pos.y; }
                 state.pos.x = lerp(state.pos.x, pe.lockX, Math.min(1, dt * 4.5));
                 state.pos.y = lerp(state.pos.y, pe.lockZ, Math.min(1, dt * 4.5));
@@ -13839,7 +13903,7 @@
               pe.targetRing.scale.set(lockR, lockR, 1);
               pe.targetMat.opacity = chargeFrac > 0 ? (0.42 + 0.55 * Math.abs(Math.sin(tSec * (6 + chargeFrac * 14)))) : 0;
               const remSec = Math.max(1, Math.ceil(pe.fireTime - pe.t));
-              setCustomWarning(`RED ALERT • CONTAINMENT LOCKED — ORBITAL LANCE IN ${remSec}s • WARP NOW!`, 0.35, true);
+              setCustomWarning(`RED ALERT • CONTAINMENT LOCKED — WARP JAMMED • IMPACT IN ${remSec}s!`, 0.35, true);
 
               if (pe.t >= pe.fireTime) {
                 pe.fired = true;
@@ -13881,8 +13945,8 @@
             }
           }
 
-          // Subspace Energy Fissures (Balanced Anti-Softlock Mass Recovery — stops spawning once all buildings are cleared!)
-          const stuckBelowSmallest = (!allBuildingsCleared && ((isFinite(smallestRemainingMinR) && (state.radius < smallestRemainingMinR + 0.35)) || (state.radius < 3.8))) || needBossAntiSoftlock;
+          // Subspace Energy Fissures (Balanced Anti-Softlock Mass Recovery — also supports remaining objectives during 30s Enforcer window!)
+          const stuckBelowSmallest = (!allBuildingsCleared && ((isFinite(smallestRemainingMinR) && (state.radius < smallestRemainingMinR + 0.35)) || (state.radius < 3.8))) || needBossAntiSoftlock || needObjectiveResources;
           state.fissureSpawnTimer = (state.fissureSpawnTimer || 3.0) - dt;
           const activeFissures = fissures.filter(f => f.active).length;
           const isIonStorm = Boolean(state.sectorMod && state.sectorMod.id === 'ion_storm');
@@ -13891,9 +13955,9 @@
             if (spot) {
               spawnEnergyFissure(spot.x, spot.z);
               if (activeFissures === 0) showToast('SUBSPACE ENERGY FISSURE OPENED • ABSORB TO RECOVER MASS!');
-              state.fissureSpawnTimer = isIonStorm ? 2.6 : 3.5;
+              state.fissureSpawnTimer = needObjectiveResources ? 2.0 : (isIonStorm ? 2.6 : 3.5);
             } else {
-              state.fissureSpawnTimer = 1.6;
+              state.fissureSpawnTimer = 1.4;
             }
           } else if (!allBuildingsCleared && !state.sectorExhausted && !stuckBelowSmallest && (isIonStorm || state.clearedBuildings >= 20) && activeFissures < (isIonStorm ? 3 : 1) && state.fissureSpawnTimer <= 0) {
             const spot = findEnergyFissureSpot();
@@ -13920,16 +13984,19 @@
               state.sectorFissuresEaten++;
               recordCodex('obj_fissure', 1);
               const risaMult = hasPassivePower('pwr_risa') ? 2.0 : 1.0;
-              const recoveryCap = isFinite(smallestRemainingMinR) ? (smallestRemainingMinR + 0.65) : MAX_RADIUS;
-              const fissShards = state.sectorFissuresEaten <= 4 ? 1 : 0;
+              const recoveryCap = allBuildingsCleared
+                ? (isFinite(neededObjectiveMinR) ? (neededObjectiveMinR + 0.35) : state.radius)
+                : (isFinite(smallestRemainingMinR) ? (smallestRemainingMinR + 0.65) : MAX_RADIUS);
+              const fissShards = (!allBuildingsCleared && state.sectorFissuresEaten <= 4) ? 1 : 0;
               if (state.radius < recoveryCap) {
-                const boost = Math.min(0.85 * risaMult, recoveryCap - state.radius);
+                const baseBoost = allBuildingsCleared ? 1.25 : 0.85;
+                const boost = Math.min(baseBoost * risaMult, recoveryCap - state.radius);
                 state.radius = Math.min(MAX_RADIUS, state.radius + boost);
                 if (state.radius > state.peakRadius) state.peakRadius = state.radius;
                 if (fissShards > 0) addScore(35, fissShards, true);
               } else {
-                // Anti-exploit cap: already large enough for remaining buildings -> tiny bonus only!
-                state.radius = Math.min(MAX_RADIUS, state.radius + 0.06 * risaMult);
+                // Anti-exploit cap: already large enough for remaining targets -> no growth or Shards post-clear!
+                if (!allBuildingsCleared) state.radius = Math.min(MAX_RADIUS, state.radius + 0.06 * risaMult);
                 if (fissShards > 0) addScore(35, fissShards, true);
               }
               checkDirectives();
@@ -13940,18 +14007,19 @@
             }
           }
 
-          // Orbital Dilithium / Chroniton / Neutronium Meteors (finite 6 per sector to stop "leave 1 building" infinite growth farming!)
+          // Orbital Dilithium / Chroniton / Neutronium Meteors (finite 6 per sector, plus capped recovery meteors during 30s Enforcer window if too small for remaining objectives!)
           if (typeof state.meteorSpawnTimer !== 'number') state.meteorSpawnTimer = 10.0;
           state.meteorSpawnTimer -= dt;
           const activeMeteorCount = meteors.filter(m => m.active).length;
-          if (!state.sectorExhausted && (!allBuildingsCleared || needBossAntiSoftlock) && ((state.sectorMeteorsSpawned || 0) < 6 || stuckBelowSmallest) && state.meteorSpawnTimer <= 0 && activeMeteorCount < 4) {
+          const allowObjectiveMeteor = allBuildingsCleared && needObjectiveMass && !planetaryEnforcer && !state.enforcerFired && activeMeteorCount < 2;
+          if (!state.sectorExhausted && (((!allBuildingsCleared || needBossAntiSoftlock) && ((state.sectorMeteorsSpawned || 0) < 6 || stuckBelowSmallest) && activeMeteorCount < 4) || allowObjectiveMeteor) && state.meteorSpawnTimer <= 0) {
             const mSpot = findMeteorLandingSpot();
             if (mSpot) {
               spawnOrbitalMeteor(mSpot.x, mSpot.z);
               state.sectorMeteorsSpawned = (state.sectorMeteorsSpawned || 0) + 1;
-              state.meteorSpawnTimer = 18.0 + Math.random() * 10.0;
+              state.meteorSpawnTimer = allowObjectiveMeteor ? 5.5 : (18.0 + Math.random() * 10.0);
             } else {
-              state.meteorSpawnTimer = 5.0;
+              state.meteorSpawnTimer = allowObjectiveMeteor ? 2.0 : 5.0;
             }
           }
 
@@ -14023,10 +14091,13 @@
                 SoundFX.heavy();
                 spawnShockwave(m.x, m.z, m.glowCol, 15 * m.scale, 0.48);
                 recordCodex(m.name === 'NEUTRONIUM METEOR' ? 'obj_meteor_neutronium' : (m.name === 'CHRONITON BOLIDE' ? 'obj_meteor_chroniton' : 'obj_meteor_dilithium'), 1);
-                // Direct uncapped gravimetric mass growth (works even after 100% of buildings are devoured!)
-                state.radius = Math.min(MAX_RADIUS, state.radius + m.radiusBoost);
-                if (state.radius > state.peakRadius) state.peakRadius = state.radius;
-                addScore(m.pts, m.shards, true);
+                // Direct gravimetric mass growth (post-clear meteors are strictly capped to remaining objective size & 0 Shards!)
+                const mGrowCap = (allBuildingsCleared && isFinite(neededObjectiveMinR)) ? (neededObjectiveMinR + 0.35) : MAX_RADIUS;
+                if (state.radius < mGrowCap) {
+                  state.radius = Math.min(mGrowCap, state.radius + m.radiusBoost);
+                  if (state.radius > state.peakRadius) state.peakRadius = state.radius;
+                }
+                addScore(m.pts, allBuildingsCleared ? 0 : m.shards, true);
               } else if (m.life <= 0) {
                 m.active = false;
                 scene.remove(m.mesh);
@@ -15450,19 +15521,22 @@
             }
           }
 
-          // Random Starship Warp-In Reinforcements (finite max 8 per sector — stops "leave 1 building" infinite starship farming!)
+          // Random Starship Warp-In Reinforcements (finite max 8 per sector, plus objective-guarantee spawns during 30s Enforcer window!)
           const maxSectorShips = Math.min(4, Math.max(2, 1 + Math.floor(state.sector / 2)));
-          if (!state.sectorExhausted && !(allBuildingsCleared && allDirectivesDone) && (state.sectorShipsSpawned || 0) < 8 && enemyShips.length < maxSectorShips) {
+          const liveRegularShips = enemyShips.filter(es => !es.isBoss).length;
+          const needObjShipReinforce = allBuildingsCleared && needShipsDirective && !planetaryEnforcer && !state.enforcerFired && liveRegularShips < Math.min(maxSectorShips, Math.max(1, shipsRemainingForDir));
+          if (!state.sectorExhausted && (((!allBuildingsCleared || !allDirectivesDone) && (state.sectorShipsSpawned || 0) < 8) || needObjShipReinforce) && enemyShips.length < maxSectorShips) {
             if (state.warpReinforceTimer <= 0) {
-              state.warpReinforceTimer = 14 + Math.random() * 14;
+              state.warpReinforceTimer = needObjShipReinforce ? 4.5 : (14 + Math.random() * 14);
             } else {
+              if (needObjShipReinforce && state.warpReinforceTimer > 5.0) state.warpReinforceTimer = 5.0;
               state.warpReinforceTimer -= dt;
               if (state.warpReinforceTimer <= 0) {
                 const fleet = (currentBiome && currentBiome.fleet && currentBiome.fleet.length) ? currentBiome.fleet : ['ent_tos', 'defiant', 'voyager', 'entd'];
                 const nextId = fleet[Math.floor(Math.random() * fleet.length)];
                 spawnEnemyShip(nextId, Math.random() * Math.PI * 2, true);
                 state.sectorShipsSpawned = (state.sectorShipsSpawned || 0) + 1;
-                state.warpReinforceTimer = enemyShips.length < maxSectorShips ? (16 + Math.random() * 14) : 0;
+                state.warpReinforceTimer = enemyShips.length < maxSectorShips ? (needObjShipReinforce ? 5.0 : (16 + Math.random() * 14)) : 0;
               }
             }
           }
