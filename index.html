@@ -1134,6 +1134,7 @@
         <span>DEVOUR CODEX &bull; DESTRUCTION LOG</span>
         <span id="menu-codex-count" class="font-display tabular-nums rounded bg-amber-500/25 px-1.5 py-0.5 text-[9px] font-black text-amber-300">0</span>
       </button>
+      <button data-fullscreen-toggle hidden type="button" aria-live="polite" class="mt-1.5 w-full rounded-lg border border-cyan-400/55 bg-cyan-950/65 px-3 py-2 text-[10px] font-extrabold tracking-wider text-cyan-200 hover:bg-cyan-900/75">ENTER FULLSCREEN</button>
     </div>
   </div>
 
@@ -1181,6 +1182,7 @@
           <button id="btn-pause-sfx" class="rounded-xl border border-emerald-400/55 bg-emerald-950/80 py-2.5 text-[10px] font-extrabold tracking-wider text-emerald-200 transition hover:bg-emerald-800/80">SFX</button>
         </div>
         <button id="btn-pause-codex" class="w-full rounded-xl border border-amber-400/55 bg-amber-950/65 py-2 text-[10px] font-extrabold tracking-wider text-amber-200 transition hover:bg-amber-900/75">DEVOUR CODEX &bull; DESTRUCTION LOG</button>
+        <button data-fullscreen-toggle hidden type="button" aria-live="polite" class="rounded-xl border border-cyan-400/55 bg-cyan-950/65 px-3 py-2 text-[10px] font-extrabold tracking-wider text-cyan-200 hover:bg-cyan-900/75">ENTER FULLSCREEN</button>
         <div class="grid grid-cols-2 gap-2 pt-1">
           <button id="btn-pause-restart" class="rounded-xl border border-amber-400/55 bg-slate-900/90 py-2.5 text-[11px] font-extrabold tracking-wider text-amber-200 transition hover:bg-amber-900/50">RESTART RUN</button>
           <button id="btn-pause-menu" class="rounded-xl border border-rose-400/55 bg-rose-950/75 py-2.5 text-[11px] font-extrabold tracking-wider text-rose-200 transition hover:bg-rose-900/80">MAIN MENU</button>
@@ -9425,36 +9427,39 @@
           attachNavStrobe(grp, nacSpread * sc, (nacY + 0.48) * sc, -5.3 * sc, 0x22c55e, 'starboard', 0.85 * sc, clsIndex * 0.7 + 0.4);
         }
 
-        // Guarantee starships NEVER spawn directly near the anomaly (especially when warping to a new world!)
+        // With no visible anomaly, reinforcements take their bearings from the sector center.
+        const patrolArrival = isAnomalyCloaked();
+        const arrivalCenterX = patrolArrival ? 0 : state.pos.x;
+        const arrivalCenterZ = patrolArrival ? 0 : state.pos.y;
         const minSafeDist = isBoss ? 130 : (isWarpIn ? 130 : 185);
         const targetDist = isBoss ? (140 + Math.random() * 35) : (isWarpIn ? (140 + Math.random() * 40) : (195 + Math.random() * 60));
         const baseAng = (typeof angle === 'number' && angle >= 0) ? angle : Math.random() * Math.PI * 2;
-        let bestPt = { x: -state.pos.x, z: -state.pos.y };
+        let bestPt = { x: -arrivalCenterX, z: -arrivalCenterZ };
         let bestDist = -1;
         const spawnMargin = isBoss ? 48 : 38;
         const spawnMtnPad = Math.min(18.0, 5.2 * sc);
         for (let tries = 0; tries < 16; tries++) {
           const tryAng = baseAng + tries * 0.41;
           const cand = {
-            x: state.pos.x + Math.cos(tryAng) * targetDist,
-            z: state.pos.y + Math.sin(tryAng) * targetDist
+            x: arrivalCenterX + Math.cos(tryAng) * targetDist,
+            z: arrivalCenterZ + Math.sin(tryAng) * targetDist
           };
           clampInsideArena(cand, spawnMargin);
           pushOutsideMountains(cand, spawnMtnPad);
           clampInsideArena(cand, spawnMargin);
-          const dFromAnomaly = Math.hypot(cand.x - state.pos.x, cand.z - state.pos.y);
-          if (dFromAnomaly > bestDist) {
-            bestDist = dFromAnomaly;
+          const arrivalDistance = Math.hypot(cand.x - arrivalCenterX, cand.z - arrivalCenterZ);
+          if (arrivalDistance > bestDist) {
+            bestDist = arrivalDistance;
             bestPt = cand;
           }
-          if (dFromAnomaly >= minSafeDist) break;
+          if (arrivalDistance >= minSafeDist) break;
         }
         const sx = bestPt.x;
         const sz = bestPt.z;
         const sy = isBoss ? 22.5 : 12.8;
         grp.rotation.order = 'YXZ';
         grp.position.set(sx, sy, sz);
-        grp.lookAt(state.pos.x, sy, state.pos.y);
+        grp.lookAt(arrivalCenterX, sy, arrivalCenterZ);
         if (isWarpIn || isBoss) {
           grp.scale.set(0.65, 0.65, 3.6); // Dramatic warp-exit stretch!
           spawnShockwave(sx, sz, isBoss ? 0xf59e0b : 0x38bdf8, isBoss ? 62 : 28, isBoss ? 1.0 : 0.7);
@@ -12366,6 +12371,36 @@
         if (renderer && renderer.domElement) renderer.domElement.style.cursor = '';
       }
 
+      function bindFullscreen() {
+        const gamePage = document.documentElement;
+        if (location.hostname === 'quantum-anomaly.local' || !document.fullscreenEnabled ||
+            !gamePage.requestFullscreen || !document.exitFullscreen ||
+            !window.matchMedia('(any-pointer: fine)').matches) return;
+
+        const buttons = document.querySelectorAll('[data-fullscreen-toggle]');
+        const syncButtons = () => {
+          for (const button of buttons) {
+            button.textContent = document.fullscreenElement ? 'EXIT FULLSCREEN' : 'ENTER FULLSCREEN';
+          }
+        };
+        for (const button of buttons) {
+          button.hidden = false;
+          button.addEventListener('click', async () => {
+            try {
+              if (document.fullscreenElement) await document.exitFullscreen();
+              else await gamePage.requestFullscreen();
+            } catch (err) {
+              button.textContent = 'FULLSCREEN FAILED • RETRY';
+            }
+          });
+        }
+        document.addEventListener('fullscreenchange', () => {
+          resetTouchInput();
+          syncButtons();
+        });
+        syncButtons();
+      }
+
       let modalReturnTarget = null; // 'pause' when opened from Pause Menu so closing returns directly to Pause!
       function syncSubModalBackLabels() {
         const backLabel = modalReturnTarget === 'pause'
@@ -12445,6 +12480,7 @@
       function bindEvents() {
         touchJoyEl = document.getElementById('touch-joystick');
         touchJoyKnobEl = document.getElementById('touch-joystick-knob');
+        bindFullscreen();
 
         // Keep the EXACT live world frozen in memory when visiting Main Menu so resuming NEVER regenerates anything!
         const suspendToMainMenu = () => {
@@ -12978,6 +13014,9 @@
           if (!state.started || state.paused || state.gameOver) return;
           const lmbDown = (e.buttons & 1) !== 0 || e.button === 0;
           const orbitDown = (e.buttons & 6) !== 0 || e.button === 1 || e.button === 2;
+          if (document.fullscreenElement && e.pointerType === 'mouse' && (lmbDown || orbitDown)) {
+            renderer.domElement.setPointerCapture(e.pointerId);
+          }
           if (orbitDown) {
             camOrbiting = true; lastOrbitX = e.clientX; lastOrbitY = e.clientY;
             renderer.domElement.style.cursor = 'grabbing';
@@ -13065,6 +13104,12 @@
         window.addEventListener('pointerup', handleRelease);
         window.addEventListener('pointercancel', handleRelease);
         window.addEventListener('mouseup', handleRelease);
+        renderer.domElement.addEventListener('lostpointercapture', (e) => {
+          if (e.pointerType !== 'mouse') return;
+          pointerActive = false;
+          camOrbiting = false;
+          renderer.domElement.style.cursor = '';
+        });
         window.addEventListener('blur', () => resetTouchInput());
         document.addEventListener('visibilitychange', () => { if (document.hidden) resetTouchInput(); });
 
@@ -13143,6 +13188,10 @@
           }
           triggerGameOver(causeText);
         }
+      }
+
+      function isAnomalyCloaked() {
+        return state.activeAbType === 'pwr_romulan' && state.activeAbDur > 0;
       }
 
       function triggerActiveAbility() {
@@ -13645,7 +13694,7 @@
           if (state.empStunTimer > 0) state.empStunTimer = Math.max(0, state.empStunTimer - dt);
           state.combatIdleTimer = (state.combatIdleTimer || 0) + dt;
 
-          const playerCloaked = (state.activeAbType === 'pwr_romulan' && state.activeAbDur > 0);
+          const playerCloaked = isAnomalyCloaked();
           const stasisActive = (state.activeAbType === 'pwr_vulcan' && state.activeAbDur > 0);
           const empStunned = (state.empStunTimer || 0) > 0;
           const enemyTimeScale = stasisActive ? 0.35 : 1.0;
@@ -15432,6 +15481,7 @@
           let activeBoss = null;
           for (let i = enemyShips.length - 1; i >= 0; i--) {
             const s = enemyShips[i];
+            if (playerCloaked) s.charging = false;
             if (s.isBoss) {
               activeBoss = s;
               if (s.teleportPingTimer > 0) s.teleportPingTimer = Math.max(0, s.teleportPingTimer - dt);
@@ -15503,8 +15553,8 @@
                   const p = clamp((we.t - 0.88) / 0.44, 0, 1);
                   const decel = Math.pow(1 - p, 2);
                   s.mesh.position.set(s.x, s.y, s.z);
-                  const faceHoleYaw = Math.atan2(state.pos.x - s.x, state.pos.y - s.z);
-                  const yDiff = Math.atan2(Math.sin(faceHoleYaw - s.mesh.rotation.y), Math.cos(faceHoleYaw - s.mesh.rotation.y));
+                  const arrivalYaw = playerCloaked ? we.yaw : Math.atan2(state.pos.x - s.x, state.pos.y - s.z);
+                  const yDiff = Math.atan2(Math.sin(arrivalYaw - s.mesh.rotation.y), Math.cos(arrivalYaw - s.mesh.rotation.y));
                   s.mesh.rotation.y += clamp(yDiff, -3.5 * dt, 3.5 * dt);
                   s.mesh.rotation.x = lerp(s.mesh.rotation.x, 0, Math.min(1, dt * 6.0));
                   s.mesh.rotation.z = lerp(s.mesh.rotation.z, 0, Math.min(1, dt * 6.0));
@@ -15848,8 +15898,8 @@
               s.mesh.rotation.order = 'YXZ';
               if (s.recoverTimer > 1.85) {
                 // Phase 1: Pull clear along escape heading while gently leveling nose & wings
-                const ex = s.escapeDirX || (-dx / d);
-                const ez = s.escapeDirZ || (-dz / d);
+                const ex = s.escapeDirX ?? Math.sin(s.mesh.rotation.y);
+                const ez = s.escapeDirZ ?? Math.cos(s.mesh.rotation.y);
                 s.x += ex * s.cls.speed * 1.1 * dt;
                 s.z += ez * s.cls.speed * 1.1 * dt;
                 const escYaw = Math.atan2(ex, ez);
@@ -15858,18 +15908,18 @@
                 s.mesh.rotation.x = lerp(s.mesh.rotation.x, -0.09, Math.min(1, dt * 1.8));
                 s.mesh.rotation.z = lerp(s.mesh.rotation.z, 0, Math.min(1, dt * 1.8));
               } else {
-                // Phase 2: Deliberate banked turn back toward the anomaly to regain bearings
-                const chaseYaw = Math.atan2(dx, dz);
-                const yDiff = Math.atan2(Math.sin(chaseYaw - s.mesh.rotation.y), Math.cos(chaseYaw - s.mesh.rotation.y));
+                // Regain bearings without turning toward a cloaked anomaly.
+                const recoveryYaw = playerCloaked ? s.mesh.rotation.y : Math.atan2(dx, dz);
+                const yDiff = Math.atan2(Math.sin(recoveryYaw - s.mesh.rotation.y), Math.cos(recoveryYaw - s.mesh.rotation.y));
                 s.mesh.rotation.y += clamp(yDiff, -1.65 * dt, 1.65 * dt);
                 const bankTurn = clamp(-yDiff * 0.32, -0.24, 0.24);
                 s.mesh.rotation.z = lerp(s.mesh.rotation.z, bankTurn, Math.min(1, dt * 2.6));
                 s.mesh.rotation.x = lerp(s.mesh.rotation.x, 0, Math.min(1, dt * 2.2));
                 // Slow forward cruise along current ship nose while completing the turn — unless still too close to anomaly!
-                const recMove = d < state.radius * 1.55 + 14.0 ? 0.0 : 0.58;
+                const recMove = !playerCloaked && d < state.radius * 1.55 + 14.0 ? 0.0 : 0.58;
                 s.x += Math.sin(s.mesh.rotation.y) * s.cls.speed * recMove * dt;
                 s.z += Math.cos(s.mesh.rotation.y) * s.cls.speed * recMove * dt;
-                if (d < state.radius * 1.55 + 12.0) {
+                if (!playerCloaked && d < state.radius * 1.55 + 12.0) {
                   s.x -= (dx / d) * s.cls.speed * 0.75 * dt;
                   s.z -= (dz / d) * s.cls.speed * 0.75 * dt;
                 }
@@ -15909,14 +15959,14 @@
               : Math.max(state.radius * (canEat ? 1.85 : 1.55) + 14.0, desiredDist * 0.76);
 
             // Periodic tactical impulse repositioning sweeps ONLY when safely outside close chase range (never lets chased ships outrun you!)
-            if (!inOpeningGrace && d > safeAnomalyR + 12.0 && !s.charging) {
+            if (!playerCloaked && !inOpeningGrace && d > safeAnomalyR + 12.0 && !s.charging) {
               s.dashCd -= dt * shipTime;
               if (s.dashCd <= 0 && s.dashTimer <= 0) {
                 s.flankSlot += (1.25 + Math.random() * 0.75) * s.flankDir;
                 s.dashTimer = IS_MOBILE_GPU ? 1.1 : 1.35;
                 s.dashCd = (IS_MOBILE_GPU ? 8.5 : 6.5) + Math.random() * 4.0;
               }
-            } else if (d <= safeAnomalyR + 12.0) {
+            } else if (playerCloaked || d <= safeAnomalyR + 12.0) {
               s.dashTimer = 0;
             }
             if (s.dashTimer > 0) s.dashTimer = Math.max(0, s.dashTimer - dt * shipTime);
@@ -15924,7 +15974,11 @@
             const holeSpdNow = Math.hypot(state.vel.x, state.vel.y);
             const isInterceptor = !inOpeningGrace && !s.isBoss && INTERCEPTOR_IDS.has(s.cls.id);
             let targetFlankX, targetFlankZ;
-            if (isInterceptor && holeSpdNow > 3.2) {
+            if (playerCloaked) {
+              const patrolRadius = s.isBoss ? 148 : 112;
+              targetFlankX = Math.cos(s.flankSlot) * patrolRadius;
+              targetFlankZ = Math.sin(s.flankSlot) * patrolRadius;
+            } else if (isInterceptor && holeSpdNow > 3.2) {
               // Fast escort interceptors predict anomaly movement and cut off AHEAD of your path (breaking circle kiting!)
               const vnx = state.vel.x / holeSpdNow, vnz = state.vel.y / holeSpdNow;
               const leadDist = desiredDist + 14.0;
@@ -15959,31 +16013,33 @@
               steerX /= sl2; steerZ /= sl2;
             }
 
-            // Anomaly Keep-Out & Tangential Orbit Avoidance: starships NEVER voluntarily fly through the anomaly,
-            // yet retreat gently enough when chased that players (especially on mobile APK!) can steadily catch & lock them!
-            const awayX = -dx / d, awayZ = -dz / d;
-            // Check if the direct line to targetFlank passes across the anomaly danger zone -> orbit around it instead!
-            const projT = clamp(((state.pos.x - s.x) * steerX + (state.pos.y - s.z) * steerZ), 0, stLen);
-            const closestX = s.x + steerX * projT, closestZ = s.z + steerZ * projT;
-            const chordDist = Math.hypot(closestX - state.pos.x, closestZ - state.pos.y);
-            if (chordDist < safeAnomalyR && d > 1.0) {
-              const crossA = awayX * steerZ - awayZ * steerX;
-              const orbSign = crossA >= 0 ? 1 : -1;
-              // Pure tangential orbit around the anomaly perimeter (plus slight outward bias if close)
-              const tangX = -awayZ * orbSign, tangZ = awayX * orbSign;
-              const outBias = d < safeAnomalyR ? 0.52 : 0.18;
-              steerX = tangX + awayX * outBias;
-              steerZ = tangZ + awayZ * outBias;
-              const sL = Math.hypot(steerX, steerZ) || 1;
-              steerX /= sL; steerZ /= sL;
-            }
-            if (d < safeAnomalyR) {
-              // Measured evasive standoff whenever inside safe distance (kept catchable on both PC & mobile!)
-              const pushA = ((safeAnomalyR - d) / Math.max(12.0, safeAnomalyR)) * (canEat ? (IS_MOBILE_GPU ? 2.6 : 3.3) : 2.6);
-              const crossA = awayX * steerZ - awayZ * steerX;
-              const orbSign = crossA >= 0 ? 1 : -1;
-              steerX += (awayX * 1.25 - awayZ * 0.95 * orbSign) * pushA;
-              steerZ += (awayZ * 1.25 + awayX * 0.95 * orbSign) * pushA;
+            if (!playerCloaked) {
+              // Anomaly Keep-Out & Tangential Orbit Avoidance: starships NEVER voluntarily fly through the anomaly,
+              // yet retreat gently enough when chased that players (especially on mobile APK!) can steadily catch & lock them!
+              const awayX = -dx / d, awayZ = -dz / d;
+              // Check if the direct line to targetFlank passes across the anomaly danger zone -> orbit around it instead!
+              const projT = clamp(((state.pos.x - s.x) * steerX + (state.pos.y - s.z) * steerZ), 0, stLen);
+              const closestX = s.x + steerX * projT, closestZ = s.z + steerZ * projT;
+              const chordDist = Math.hypot(closestX - state.pos.x, closestZ - state.pos.y);
+              if (chordDist < safeAnomalyR && d > 1.0) {
+                const crossA = awayX * steerZ - awayZ * steerX;
+                const orbSign = crossA >= 0 ? 1 : -1;
+                // Pure tangential orbit around the anomaly perimeter (plus slight outward bias if close)
+                const tangX = -awayZ * orbSign, tangZ = awayX * orbSign;
+                const outBias = d < safeAnomalyR ? 0.52 : 0.18;
+                steerX = tangX + awayX * outBias;
+                steerZ = tangZ + awayZ * outBias;
+                const sL = Math.hypot(steerX, steerZ) || 1;
+                steerX /= sL; steerZ /= sL;
+              }
+              if (d < safeAnomalyR) {
+                // Measured evasive standoff whenever inside safe distance (kept catchable on both PC & mobile!)
+                const pushA = ((safeAnomalyR - d) / Math.max(12.0, safeAnomalyR)) * (canEat ? (IS_MOBILE_GPU ? 2.6 : 3.3) : 2.6);
+                const crossA = awayX * steerZ - awayZ * steerX;
+                const orbSign = crossA >= 0 ? 1 : -1;
+                steerX += (awayX * 1.25 - awayZ * 0.95 * orbSign) * pushA;
+                steerZ += (awayZ * 1.25 + awayX * 0.95 * orbSign) * pushA;
+              }
             }
 
             // Strong inter-ship separation AND impassable mountain obstacle avoidance so starships navigate cleanly AROUND mountains!
@@ -16017,7 +16073,7 @@
             const combX = steerX + sepX, combZ = steerZ + sepZ;
             const combLen = Math.hypot(combX, combZ) || 1;
             const modShipMult = (state.sectorMod && (state.sectorMod.id === 'graviton_surge' || state.sectorMod.id === 'omega_convergence')) ? 1.12 : 1.0;
-            const isCloseEvading = (d < safeAnomalyR);
+            const isCloseEvading = !playerCloaked && d < safeAnomalyR;
             const cruiseMult = isCloseEvading
               ? (IS_MOBILE_GPU ? 0.82 : 0.94)
               : (s.dashTimer > 0 ? (IS_MOBILE_GPU ? 1.22 : 1.38) : (IS_MOBILE_GPU ? 1.08 : 1.24));
@@ -16031,7 +16087,8 @@
             s.mesh.position.set(s.x, s.y + swoopY, s.z);
             s.mesh.rotation.order = 'YXZ';
             // Dynamic Star Trek flight attitude: fly nose-first & bank smoothly into flanking maneuvers, sweeping nose onto target only to fire!
-            const aimingAtAnomaly = Boolean(s.charging || (s.fireTimer < 1.35 && d < ((s.cls.range || 40) + (s.isBoss ? 22 : 0) + state.radius * 0.85)));
+            const engageRange = (s.cls.range || 40) + (s.isBoss ? 22 : 0) + state.radius * 0.85;
+            const aimingAtAnomaly = !playerCloaked && (s.charging || (s.fireTimer < 1.35 && d < engageRange));
             const desiredYaw = aimingAtAnomaly ? Math.atan2(dx, dz) : Math.atan2(combX, combZ);
             const cyDiff = Math.atan2(Math.sin(desiredYaw - s.mesh.rotation.y), Math.cos(desiredYaw - s.mesh.rotation.y));
             const turnRate = s.isBoss ? 2.2 : 3.2;
@@ -16047,9 +16104,8 @@
             applyShipCloakVisuals(s, tSec);
 
             s.fireTimer -= dt * shipTime;
-            const engageRange = (s.cls.range || 40) + (s.isBoss ? 22 : 0) + state.radius * 0.85;
             // Starships hold fire during opening grace, when player is cloaked/EMP'd/stasis-frozen, or behind mountains!
-            const mountainBlocksShot = getObstacleCoverHit(s.x, s.z, state.pos.x, state.pos.y);
+            const mountainBlocksShot = !playerCloaked && getObstacleCoverHit(s.x, s.z, state.pos.x, state.pos.y);
             s.charging = !inOpeningGrace && !shipDisarmed && s.fireTimer < 1.15 && d < engageRange && !s.siphoning && !mountainBlocksShot;
             if (!inOpeningGrace && !shipDisarmed && s.fireTimer <= 0 && (state.fleetFireStagger || 0) <= 0 && d < engageRange && !s.siphoning) {
               if (mountainBlocksShot) {
