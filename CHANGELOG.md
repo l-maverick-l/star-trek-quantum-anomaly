@@ -4,6 +4,9 @@ All notable updates written in plain English so anyone can see what changed and 
 
 ---
 
+## v1.0.6 — Warp Button & Planetary Enforcer Star Chart Hotfix
+- **Fixed Post-Enforcer Freeze & Non-Responsive Warp Button**: Fixed a stale variable reference inside the Galactic Star Chart screen that caused the game to pause without displaying the Star Chart modal after a Planetary Enforcer strike or when tapping **ENGAGE WARP JUMP →**. Both the Quadrant Map and post-Enforcer warp-out now open smoothly with zero freeze.
+
 ## v1.0.5 — Anomaly Style Shard Shop, Smarter Starship Flight, Flagship Hull Damage & Anti-Farm Warp Timer
 - **Anomaly Style Shard Shop & Tighter Economy**: Replaced instant score unlocks on all 10 Anomaly Styles with a Chroniton Shard Shop (`250 ◆` to `2,000 ◆`) gated by world conquests, Flagship kills, and conquering Sector 001. Removed Shard drops from street clutter and Tribbles, tuned base payouts, and switched Shard multipliers to additive stacking so progression stays meaningful across long runs.
 - **Energetic Starship Flanking AI & Mobile Balance**: Starships now cruise faster, bank smoothly into flanking paths, swoop gently in altitude, and perform periodic impulse sweeps to new firing angles—while keeping the exact same fair weapon cadence and damage. Ships cannot outrun you at close range (with extra mobile-friendly tuning and pull-lock forgiveness on the APK), and entering your gravity well immediately locks them into the existing devour pull animation.

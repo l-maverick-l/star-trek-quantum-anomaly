@@ -16,6 +16,9 @@ A 3D Star Trek world-devouring anomaly action-roguelite built with Three.js, Tai
 
 ## What's New (Plain-English Summary)
 
+### v1.0.6 — Warp Button & Planetary Enforcer Star Chart Hotfix
+- **Fixed Freeze After Planetary Enforcer Strike & Warp Button Lockup**: Fixed an error inside the Galactic Star Chart screen that froze gameplay and stopped the glowing **ENGAGE WARP JUMP →** button from opening the Star Chart after a Planetary Enforcer strike or sector clear. Your next-world warp chart now opens cleanly every time.
+
 ### v1.0.5 — Anomaly Style Shard Shop, Smarter Starship Flight, Flagship Hull Damage & Anti-Farm Warp Timer
 - **Anomaly Style Shard Shop & Balanced Shard Economy**: All 10 anomaly forms now unlock through a Chroniton Shard Shop (`250 ◆` to `2,000 ◆`) paired with world conquest, Flagship, and Sector 001 mastery milestones. Routine street clutter no longer drops Shards and Shard bonuses stack cleanly so unlocking every form feels earned.
 - **Livelier, Smarter Starship Flight (Balanced for PC & Mobile)**: Enemy starships now bank into turns, weave vertically, and execute periodic impulse flanking sweeps—while keeping their exact same fair weapon speed and damage. Close-range evasion stays catchable (especially tuned for phone touch controls on the APK), and the instant a ship enters your gravity pull it locks straight into the devour sequence.

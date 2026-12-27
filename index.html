@@ -10269,7 +10269,7 @@
             : (selConq ? 'border-purple-400/75 bg-purple-950/80 text-purple-200'
               : (sel.isFinale ? 'border-rose-400/80 bg-rose-950/85 text-amber-300' : 'border-cyan-400/60 bg-cyan-950/75 text-cyan-200'))
           }`;
-          document.getElementById('sci-mult').textContent = `${(selMod.shardMult * mirrorMult).toFixed(2).replace(/\.00$/, '')}x ◆`;
+          document.getElementById('sci-mult').textContent = `${(selMod.shardMult + mirrorBonus).toFixed(2).replace(/\.00$/, '')}x ◆`;
           document.getElementById('sci-name').textContent = sel.label;
           document.getElementById('sci-biome').textContent = `${selBiome.name} • ${sel.sub.toUpperCase()}`;
           document.getElementById('sci-mod-name').textContent = `${selMod.threat} • ${selMod.name}`;
@@ -10280,8 +10280,8 @@
           const pDescEl = document.getElementById('sci-power-desc');
           if (sel.isFinale) {
             pKindEl.textContent = 'GALACTIC VICTORY';
-            pNameEl.textContent = `MIRROR UNIVERSE TIER ${(tech.mirrorTier || 0) + 1} + 250 ◆`;
-            pDescEl.textContent = 'Defeat the United Allied Armada over Earth to permanently ascend your Mirror Universe prestige (+35% Shards per Tier) & claim +250 Omega Infamy!';
+            pNameEl.textContent = `MIRROR UNIVERSE TIER ${(tech.mirrorTier || 0) + 1} + 120 ◆`;
+            pDescEl.textContent = 'Defeat the United Allied Armada over Earth to permanently ascend your Mirror Universe prestige (+25% Shards per Tier) & claim +250 Omega Infamy!';
           } else if (pwr) {
             const owned = (tech.unlockedPowers || []).includes(pwr.id);
             pKindEl.textContent = owned ? '✓ ASSIMILATED' : (pwr.kind === 'active' ? `ACTIVE • ${pwr.cd}s` : 'PASSIVE');
