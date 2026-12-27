@@ -4,6 +4,10 @@ All notable updates written in plain English so anyone can see what changed and 
 
 ---
 
+## v1.0.11 — Star Trek Red Alert Warning & Planetary Enforcer Extreme Orbital Zoom-Out
+- **Flashing Star Trek Red Alert Banner**: Added a pulsing crimson Red Alert alert-box animation for the Planetary Enforcer's incoming countdown, arrival, weapons lock, and orbital strike warnings.
+- **Cinematic Extreme Orbital Pullback & Containment Tractor Lock**: Strictly during the Planetary Enforcer arrival/lock sequence (never altering normal player zoom limits), the camera smoothly pulls back to a sweeping planetary vista (`~255m` pullback / `162m` altitude) framing the colossal dreadnought overshadowing the entire valley while crackling crimson containment tractor beams pin your anomaly in place before the orbital lance fires.
+
 ## v1.0.10 — Landscape Menu Scrolling, Mandatory Enforcer Warp-Out, Active-Planet Respawn & Realistic Foot Speeds
 - **Universal Horizontal / Landscape Menu Scrolling**: Enabled native vertical touch scrolling across all overlay menus (Star Chart, Main Menu, Briefing, Loadout, Tech Tree, Shard Shop, Devour Codex, Pause, SFX, and Game Over) in landscape phone mode, and laid out the Star Chart map and target inspector side-by-side so every control is reachable.
 - **Mandatory Galactic Star Chart Transition on Enforcer Strike**: Locked movement immediately when the Planetary Enforcer's orbital lance hits, shortened the post-strike transition to 1.15s, hid the Star Chart close button, and blocked Esc/controller dismiss so you transition straight to selecting your next target world instead of staying on the cleared map.

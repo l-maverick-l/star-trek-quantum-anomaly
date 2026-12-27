@@ -99,6 +99,29 @@
     }
     .threat-alert { animation: alertPulse 1.0s infinite ease-in-out; }
 
+    @keyframes starTrekRedAlert {
+      0%, 100% {
+        background: rgba(127, 29, 29, 0.94);
+        border-color: #ef4444;
+        box-shadow: 0 0 18px rgba(239, 68, 68, 0.65), inset 0 0 16px rgba(220, 38, 38, 0.55);
+      }
+      50% {
+        background: rgba(220, 38, 38, 0.97);
+        border-color: #fecaca;
+        box-shadow: 0 0 40px rgba(248, 113, 113, 0.98), inset 0 0 26px rgba(254, 202, 202, 0.48);
+      }
+    }
+    .red-alert-box {
+      animation: starTrekRedAlert 0.68s infinite ease-in-out !important;
+      border-width: 2px !important;
+      border-color: #ef4444 !important;
+    }
+    .red-alert-box #size-warning-text,
+    .red-alert-box.toast-red {
+      color: #fff5f5 !important;
+      text-shadow: 0 0 12px rgba(255, 255, 255, 0.8);
+    }
+
     @keyframes spinSlow {
       from { transform: rotate(0deg); }
       to { transform: rotate(360deg); }
@@ -4799,6 +4822,7 @@
         }
         if (sunLight) sunLight.intensity = 1.98;
         if (hemiLight) hemiLight.intensity = 0.54;
+        if (scene && scene.fog && currentBiome) scene.fog.density = currentBiome.fogDensity;
         for (const cv of convoys) {
           disposeObject3D(cv.mesh);
           if (cv.ring) disposeObject3D(cv.ring);
@@ -9192,7 +9216,7 @@
         SoundFX.shipWarpIn();
         SoundFX.explosion();
         state.shake = Math.max(state.shake, 1.15);
-        showToast(`RED ALERT • COLOSSAL ${getRaceName(currentBiome).toUpperCase()} PLANETARY ENFORCER ECLIPSED THE SECTOR — WARP OUT NOW!`, 'high');
+        showToast(`RED ALERT • COLOSSAL ${getRaceName(currentBiome).toUpperCase()} PLANETARY ENFORCER LOCKED ON!`, 'redAlert');
 
         planetaryEnforcer = {
           cls: spawned.cls,
@@ -9205,7 +9229,8 @@
           beamGroup, beamOuterMat, beamCoreMat,
           beamCol, colScale,
           x: startX, y: hoverY + 42, z: startZ, hoverY,
-          t: 0, fired: false, fireTime: 6.4, modalOpened: false
+          lockX: state.pos.x, lockZ: state.pos.y,
+          t: 0, fired: false, fireTime: 6.8, modalOpened: false
         };
       }
 
@@ -10517,19 +10542,23 @@
         if (!msg) return;
         const nowTs = performance.now();
         // Suppress rapid duplicate alerts and protect high-priority alerts from being overwritten prematurely
+        const isUrgent = (priority === 'high' || priority === 'redAlert');
         if (msg === lastToastMsg && (nowTs - lastToastTime) < 3200) return;
-        if (priority !== 'high' && toastPriority === 'high' && nowTs < toastLockUntil) return;
+        if (!isUrgent && (toastPriority === 'high' || toastPriority === 'redAlert') && nowTs < toastLockUntil) return;
         lastToastMsg = msg;
         lastToastTime = nowTs;
         toastPriority = priority;
-        const dur = priority === 'high' ? 3500 : 2800;
-        toastLockUntil = nowTs + (priority === 'high' ? 2400 : 1200);
+        const dur = priority === 'redAlert' ? 4200 : (priority === 'high' ? 3500 : 2800);
+        toastLockUntil = nowTs + (isUrgent ? 2400 : 1200);
         const el = document.getElementById('toast-box');
         el.textContent = msg;
+        el.classList.toggle('red-alert-box', priority === 'redAlert');
+        el.classList.toggle('toast-red', priority === 'redAlert');
         el.classList.remove('hidden');
         clearTimeout(toastTimer);
         toastTimer = setTimeout(() => {
           el.classList.add('hidden');
+          el.classList.remove('red-alert-box', 'toast-red');
           toastPriority = 'normal';
         }, dur);
       }
@@ -10537,13 +10566,15 @@
       let sizeWarnTimer = 0;
       function setSizeWarning(name, needR) {
         const el = document.getElementById('size-warning');
+        el.classList.remove('red-alert-box');
         document.getElementById('size-warning-text').textContent = `TOO LARGE: ${name} • NEED ${(needR * 2).toFixed(1)}m (NOW ${(state.radius * 2).toFixed(1)}m)`;
         el.classList.remove('hidden');
         sizeWarnTimer = 1.6;
       }
 
-      function setCustomWarning(msg, dur = 1.9) {
+      function setCustomWarning(msg, dur = 1.9, isRedAlert = false) {
         const el = document.getElementById('size-warning');
+        el.classList.toggle('red-alert-box', Boolean(isRedAlert));
         document.getElementById('size-warning-text').textContent = msg;
         el.classList.remove('hidden');
         sizeWarnTimer = dur;
@@ -12846,11 +12877,15 @@
             moveF -= gamepadState.moveY;
           }
 
-          // Freeze anomaly steering once the Planetary Enforcer's orbital lance strikes (forcing immediate transition to Star Chart!)
+          // Freeze or heavily tractor-lock anomaly steering once the Planetary Enforcer locks on / strikes!
           const enforcerLocked = Boolean(state.enforcerFired || (planetaryEnforcer && planetaryEnforcer.fired));
+          const enforcerTractored = Boolean(planetaryEnforcer && !planetaryEnforcer.fired && planetaryEnforcer.t >= 2.0);
           if (enforcerLocked) {
             moveF = 0; moveR = 0;
             state.vel.set(0, 0);
+          } else if (enforcerTractored) {
+            moveF *= 0.08;
+            moveR *= 0.08;
           }
 
           const fwdX = -Math.sin(state.camYaw), fwdZ = -Math.cos(state.camYaw);
@@ -13575,13 +13610,13 @@
             if (allDirectivesDone && !bossStillAlive) {
               state.sectorExhausted = true;
               state.sectorCollapseTimer = 10.0;
-              showToast(`SECTOR CLEARED • PLANETARY ENFORCER DREADNOUGHT INBOUND IN 10s — WARP OUT NOW!`, 'high');
+              showToast(`RED ALERT • PLANETARY ENFORCER DREADNOUGHT INBOUND IN 10s — WARP OUT NOW!`, 'redAlert');
             } else if (!bossStillAlive) {
               state.postClearGrace = (state.postClearGrace || 0) + dt;
               if (state.postClearGrace >= 25.0) {
                 state.sectorExhausted = true;
                 state.sectorCollapseTimer = 10.0;
-                showToast(`SECTOR EXHAUSTED • PLANETARY ENFORCER DREADNOUGHT INBOUND IN 10s — WARP OUT NOW!`, 'high');
+                showToast(`RED ALERT • PLANETARY ENFORCER DREADNOUGHT INBOUND IN 10s — WARP OUT NOW!`, 'redAlert');
               }
             }
           }
@@ -13598,7 +13633,7 @@
             for (let ci = convoys.length - 1; ci >= 0; ci--) { scene.remove(convoys[ci].mesh); scene.remove(convoys[ci].ring); convoys.splice(ci, 1); }
             if (state.sectorCollapseTimer > 0) {
               state.sectorCollapseTimer = Math.max(0, state.sectorCollapseTimer - dt);
-              setCustomWarning(`RED ALERT • PLANETARY ENFORCER ARRIVING IN ${Math.ceil(state.sectorCollapseTimer)}s — WARP OUT NOW!`, 0.35);
+              setCustomWarning(`RED ALERT • PLANETARY ENFORCER INBOUND IN ${Math.ceil(state.sectorCollapseTimer)}s — WARP OUT NOW!`, 0.35, true);
               if (state.sectorCollapseTimer <= 0 && !planetaryEnforcer && !state.enforcerFired) {
                 spawnPlanetaryEnforcer();
               }
@@ -13648,12 +13683,33 @@
               pe.chargeMat.opacity = chargeFrac > 0 ? (0.45 + 0.55 * chargeFrac) : 0;
               const orbSc = 6 + chargeFrac * 34 + Math.sin(tSec * 22) * (2.5 * chargeFrac);
               pe.chargeOrb.scale.set(orbSc, orbSc, 1);
+              // Planetary Containment Tractor Lock: once locked (t >= 2.0s), pull anomaly firmly inside the targeting reticle so you cannot outrun it!
+              if (pe.t >= 2.0) {
+                if (pe.lockX === undefined) { pe.lockX = state.pos.x; pe.lockZ = state.pos.y; }
+                state.pos.x = lerp(state.pos.x, pe.lockX, Math.min(1, dt * 4.5));
+                state.pos.y = lerp(state.pos.y, pe.lockZ, Math.min(1, dt * 4.5));
+                state.vel.multiplyScalar(Math.pow(0.02, dt));
+                // Crackling crimson tractor containment beams pinning the anomaly beneath the dreadnought!
+                if (Math.random() < dt * 10.0) {
+                  const rimA = Math.random() * Math.PI * 2;
+                  const tPts = [
+                    new THREE.Vector3(pe.x, pe.y - 8.5, pe.z),
+                    new THREE.Vector3(state.pos.x + Math.cos(rimA) * state.radius * 0.9, 0.5, state.pos.y + Math.sin(rimA) * state.radius * 0.9)
+                  ];
+                  const tLine = new THREE.Line(new THREE.BufferGeometry().setFromPoints(tPts), new THREE.LineBasicMaterial({ color: 0xf43f5e }));
+                  scene.add(tLine);
+                  phaserBeams.push({ line: tLine, t: 0.16 });
+                }
+              } else {
+                pe.lockX = state.pos.x;
+                pe.lockZ = state.pos.y;
+              }
               pe.targetRing.position.set(state.pos.x, 0.28, state.pos.y);
-              const lockR = Math.max(state.radius * 1.15, (state.radius * 3.6) * (1 - chargeFrac * 0.68));
+              const lockR = Math.max(state.radius * 1.15, (state.radius * 3.8) * (1 - chargeFrac * 0.70));
               pe.targetRing.scale.set(lockR, lockR, 1);
-              pe.targetMat.opacity = chargeFrac > 0 ? (0.35 + 0.55 * Math.abs(Math.sin(tSec * (6 + chargeFrac * 14)))) : 0;
+              pe.targetMat.opacity = chargeFrac > 0 ? (0.42 + 0.55 * Math.abs(Math.sin(tSec * (6 + chargeFrac * 14)))) : 0;
               const remSec = Math.max(1, Math.ceil(pe.fireTime - pe.t));
-              setCustomWarning(`PLANETARY ENFORCER WEAPONS LOCK (${remSec}s) • WARP OUT NOW OR LOSE YOUR DIAMETER!`, 0.35);
+              setCustomWarning(`RED ALERT • CONTAINMENT LOCKED — ORBITAL LANCE IN ${remSec}s • WARP NOW!`, 0.35, true);
 
               if (pe.t >= pe.fireTime) {
                 pe.fired = true;
@@ -13676,7 +13732,7 @@
                 resetTouchInput();
                 saveRunState();
                 updateHUD();
-                showToast(`ENFORCER ORBITAL STRIKE! DIAMETER RESET TO ${(baseR * 2).toFixed(1)}m — WARP OUT ON GALACTIC MAP!`, 'high');
+                showToast(`ENFORCER ORBITAL STRIKE! DIAMETER RESET TO ${(baseR * 2).toFixed(1)}m — WARP OUT ON GALACTIC MAP!`, 'redAlert');
               }
             } else {
               const postT = pe.t - pe.fireTime;
@@ -13686,7 +13742,7 @@
               pe.beamCoreMat.opacity = 0.98 * fade;
               pe.beamGroup.scale.set(0.6 + fade * 1.1, 1, 0.6 + fade * 1.1);
               pe.chargeMat.opacity = 0.85 * fade;
-              setCustomWarning('EVENT HORIZON SHATTERED TO BASELINE • OPENING GALACTIC MAP...', 0.35);
+              setCustomWarning('RED ALERT • EVENT HORIZON SHATTERED — OPENING GALACTIC MAP...', 0.35, true);
               if (postT >= 1.15 && !pe.modalOpened) {
                 pe.modalOpened = true;
                 state.collapseModalTriggered = true;
@@ -15393,16 +15449,34 @@
         sunLight.target.position.set(state.pos.x, 0, state.pos.y);
 
         // 360° Orbitable Portrait-Aware Follow Camera (concept-art wide vista framing sky, mesas, tower, shuttle & vortex!)
+        // When the Planetary Enforcer arrives & locks on, automatically trigger an EXTREME orbital pullback showing the colossal ship shadowing the entire world!
         const pullScale = getCameraPullbackScale(camera.aspect) * (1 + state.camZoomOffset);
         const baseH = (12.8 + state.visualRadius * 1.14) * pullScale;
         const baseB = (26.8 + state.visualRadius * 2.12) * pullScale;
         const camDist = Math.hypot(baseH, baseB);
         const elev = clamp(Math.atan2(baseH, baseB) + state.camPitchOffset, 0.16, 1.22);
-        const hDist = Math.cos(elev) * camDist;
-        const cH = Math.sin(elev) * camDist;
-        const targetX = state.pos.x + Math.sin(state.camYaw) * hDist;
-        const targetZ = state.pos.y + Math.cos(state.camYaw) * hDist;
-        const fLerp = Math.min(1, dt * (camOrbiting ? 16 : 7));
+        let hDist = Math.cos(elev) * camDist;
+        let cH = Math.sin(elev) * camDist;
+        let lookY = 4.2;
+        let camYawUse = state.camYaw;
+
+        if (planetaryEnforcer) {
+          const rawK = clamp((planetaryEnforcer.t - 0.35) / 2.35, 0, 1);
+          const enforcerCamK = rawK * rawK * (3 - 2 * rawK); // Smooth cinematic ease-in-out
+          const extremeDist = IS_MOBILE_GPU ? 235.0 : 255.0;
+          const extremeH = IS_MOBILE_GPU ? 148.0 : 162.0;
+          hDist = lerp(hDist, extremeDist, enforcerCamK);
+          cH = lerp(cH, extremeH, enforcerCamK);
+          lookY = lerp(4.2, 34.0, enforcerCamK);
+          camYawUse = state.camYaw + Math.sin(planetaryEnforcer.t * 0.35) * 0.22 * enforcerCamK;
+          if (scene.fog && currentBiome) {
+            scene.fog.density = lerp(currentBiome.fogDensity, currentBiome.fogDensity * 0.52, enforcerCamK);
+          }
+        }
+
+        const targetX = state.pos.x + Math.sin(camYawUse) * hDist;
+        const targetZ = state.pos.y + Math.cos(camYawUse) * hDist;
+        const fLerp = Math.min(1, dt * (planetaryEnforcer ? 3.2 : (camOrbiting ? 16 : 7)));
         let sx = 0, sy = 0;
         if (state.shake > 0.01) {
           sx = (Math.random() - 0.5) * state.shake * 2.0;
@@ -15412,7 +15486,7 @@
         camera.position.x = lerp(camera.position.x, targetX + sx, fLerp);
         camera.position.y = lerp(camera.position.y, cH + sy, fLerp);
         camera.position.z = lerp(camera.position.z, targetZ, fLerp);
-        camera.lookAt(state.pos.x, 4.2, state.pos.y - 6.5);
+        camera.lookAt(state.pos.x, lookY, state.pos.y - 6.5);
 
         renderer.render(scene, camera);
       }

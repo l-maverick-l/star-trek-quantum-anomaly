@@ -16,6 +16,10 @@ A 3D Star Trek world-devouring anomaly action-roguelite built with Three.js, Tai
 
 ## What's New (Plain-English Summary)
 
+### v1.0.11 — Star Trek Red Alert Warning & Planetary Enforcer Extreme Orbital Zoom-Out
+- **Star Trek Flashing Red Alert Box**: When the Planetary Enforcer Dreadnought is inbound or locking weapons, the alert banner now flashes in an unmistakable pulsing crimson Star Trek Red Alert style.
+- **Extreme Cinematic Zoom-Out & Containment Lock (Enforcer Event Only)**: Once the colossal Planetary Enforcer arrives overhead and locks onto you, the camera automatically pulls all the way back to a dramatic wide orbital panorama showing the massive starship towering over the darkened planet while crimson tractor beams pin your anomaly directly beneath it (normal manual camera zoom remains unchanged during regular play).
+
 ### v1.0.10 — Landscape Menu Scrolling, Mandatory Enforcer Warp-Out, Active-Planet Respawn & Realistic Foot Speeds
 - **Scrollable Menus in Horizontal Mode**: Every menu and modal (Galactic Star Chart, Main Menu, Briefing, Loadout, Upgrades, Shard Shop, Devour Codex, Pause, and SFX) now scrolls smoothly vertically when your phone is turned sideways—plus the Star Chart uses a clean side-by-side map & inspector layout so every button is reachable.
 - **Automatic Mandatory Star Chart After Planetary Enforcer Strike**: Once the colossal Planetary Enforcer strikes your anomaly, steering locks immediately and the Galactic Star Chart opens automatically with no way to dismiss it back onto the cleared map—requiring you to pick your next world and warp out.
