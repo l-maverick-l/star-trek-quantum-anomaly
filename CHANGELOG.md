@@ -4,6 +4,10 @@ All notable updates written in plain English so anyone can see what changed and 
 
 ---
 
+## v1.0.8 — Compact Horizontal / Landscape Phone HUD
+- **Compact Landscape Minimap**: Added dedicated horizontal-phone layout rules so rotating a phone sideways no longer enlarges the Tactical Minimap to desktop size (`104×78px` compact corner view instead of taking up half the screen height).
+- **Rescaled All Landscape HUD Elements**: Slimmed down the top status bar (with non-truncated compact labels), collapsed Directives by default on short landscape heights, shrunk the XP bar, Active Ability button, centered Warp Jump pill, camera swipe strip, and bottom-right menu buttons with zero overlaps verified at `844×390`.
+
 ## v1.0.7 — Full Bluetooth & USB Controller Support (Android APK & PC)
 - **Full Gamepad Integration**: Added native Web Gamepad API support for Bluetooth and USB-C controllers (Xbox, PlayStation, Backbone, Razer Kishi, 8BitDo, etc.) across both the Android APK and PC browser.
   - **Left Stick / D-Pad**: Smooth 360° analog steering with radial deadzone

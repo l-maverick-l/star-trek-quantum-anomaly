@@ -16,6 +16,10 @@ A 3D Star Trek world-devouring anomaly action-roguelite built with Three.js, Tai
 
 ## What's New (Plain-English Summary)
 
+### v1.0.8 — Compact Horizontal / Landscape Phone HUD
+- **Right-Sized Landscape Minimap**: Fixed an issue where flipping a phone horizontally triggered desktop-sized HUD elements. In horizontal mode, the Tactical Minimap now scales down cleanly (`104×78px` in the bottom-left corner) so it no longer blocks half the screen.
+- **Slimmer Horizontal HUD Controls**: Scaled down the top LCARS bar, Directives toggle (collapsed by default in landscape), XP bar, Active Ability button, Warp Jump button, camera swipe strip, and bottom-right menu buttons so the entire horizontal playfield stays wide open with zero overlap.
+
 ### v1.0.7 — Full Bluetooth & USB Controller Support (Android APK & PC)
 - **Plug-and-Play Gamepad Support**: Hook up any Bluetooth or USB-C controller (Xbox, PlayStation, Backbone, Razer Kishi, 8BitDo, etc.) on your phone, tablet, or PC and start playing immediately:
   - **Left Stick / D-Pad**: Smooth 360° analog steering
