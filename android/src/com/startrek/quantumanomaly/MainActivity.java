@@ -199,7 +199,7 @@ public class MainActivity extends Activity {
         boolean fromController = ((src & InputDevice.SOURCE_GAMEPAD) == InputDevice.SOURCE_GAMEPAD)
                 || ((src & InputDevice.SOURCE_JOYSTICK) == InputDevice.SOURCE_JOYSTICK)
                 || KeyEvent.isGamepadButton(code);
-        if (fromController && webView != null) {
+        if (webView != null) {
             if (code == KeyEvent.KEYCODE_BUTTON_START || code == KeyEvent.KEYCODE_MENU) {
                 if (event.getAction() == KeyEvent.ACTION_DOWN && event.getRepeatCount() == 0) {
                     webView.evaluateJavascript("window.toggleGamePause && window.toggleGamePause();", null);
@@ -212,7 +212,7 @@ public class MainActivity extends Activity {
                 }
                 return true;
             }
-            if (code == KeyEvent.KEYCODE_BACK || code == KeyEvent.KEYCODE_BUTTON_B) {
+            if (fromController && (code == KeyEvent.KEYCODE_BACK || code == KeyEvent.KEYCODE_BUTTON_B)) {
                 if (event.getAction() == KeyEvent.ACTION_DOWN && event.getRepeatCount() == 0) {
                     webView.evaluateJavascript("window.controllerBack && window.controllerBack();", null);
                 }
