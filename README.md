@@ -134,6 +134,6 @@ A 3D Star Trek world-devouring anomaly action-roguelite built with Three.js, Tai
 *(See [CHANGELOG.md](./CHANGELOG.md) for the complete version-by-version history.)*
 
 ## Controls
-- **Desktop**: `WASD` / Arrow Keys or Left-Click Drag to steer • Middle/Right-Click Drag or `Q`/`E` to orbit 360° • Scroll Wheel to zoom • `Spacebar` for Active Ability • `Esc`/`P` to Pause • Enter or exit fullscreen from the Main or Pause Menu
+- **Desktop**: `WASD` / Arrow Keys or Left-Click Drag to steer • Middle/Right-Click Drag or `Q`/`E` to orbit 360° • Scroll Wheel to zoom • `Spacebar` for Active Ability • `P` to Pause • Enter fullscreen from the Main or Pause Menu and exit from the Pause Menu. In fullscreen with keyboard lock enabled, tap `Esc` to go back or close a menu. The browser can still provide its own fullscreen exit.
 - **Mobile / Tablet (APK)**: Drag lower screen to steer • Swipe upper screen or the **`◀ SWIPE CAM ▶`** bar to rotate camera laterally • Twin-thumb simultaneous steer + rotate • Pinch to zoom
 - **Bluetooth / USB Controller (PC & Android APK)**: Left Stick / D-Pad to steer • Right Stick to orbit/pitch camera (`R3` reset) • `L2/LB` & `R2/RB` zoom • `A/Cross` Active Ability & Confirm • `Y/Triangle` Warp/Ping • `X/Square` Upgrades • `Select` Quadrant Map • `B/Circle` Back • `Start` Pause

@@ -1134,7 +1134,7 @@
         <span>DEVOUR CODEX &bull; DESTRUCTION LOG</span>
         <span id="menu-codex-count" class="font-display tabular-nums rounded bg-amber-500/25 px-1.5 py-0.5 text-[9px] font-black text-amber-300">0</span>
       </button>
-      <button data-fullscreen-toggle hidden type="button" aria-live="polite" class="mt-1.5 w-full rounded-lg border border-cyan-400/55 bg-cyan-950/65 px-3 py-2 text-[10px] font-extrabold tracking-wider text-cyan-200 hover:bg-cyan-900/75">ENTER FULLSCREEN</button>
+      <button data-fullscreen-toggle="main" hidden type="button" aria-live="polite" class="mt-1.5 w-full rounded-lg border border-cyan-400/55 bg-cyan-950/65 px-3 py-2 text-[10px] font-extrabold tracking-wider text-cyan-200 hover:bg-cyan-900/75">ENTER FULLSCREEN</button>
     </div>
   </div>
 
@@ -1182,7 +1182,7 @@
           <button id="btn-pause-sfx" class="rounded-xl border border-emerald-400/55 bg-emerald-950/80 py-2.5 text-[10px] font-extrabold tracking-wider text-emerald-200 transition hover:bg-emerald-800/80">SFX</button>
         </div>
         <button id="btn-pause-codex" class="w-full rounded-xl border border-amber-400/55 bg-amber-950/65 py-2 text-[10px] font-extrabold tracking-wider text-amber-200 transition hover:bg-amber-900/75">DEVOUR CODEX &bull; DESTRUCTION LOG</button>
-        <button data-fullscreen-toggle hidden type="button" aria-live="polite" class="rounded-xl border border-cyan-400/55 bg-cyan-950/65 px-3 py-2 text-[10px] font-extrabold tracking-wider text-cyan-200 hover:bg-cyan-900/75">ENTER FULLSCREEN</button>
+        <button data-fullscreen-toggle="pause" hidden type="button" aria-live="polite" class="rounded-xl border border-cyan-400/55 bg-cyan-950/65 px-3 py-2 text-[10px] font-extrabold tracking-wider text-cyan-200 hover:bg-cyan-900/75">ENTER FULLSCREEN</button>
         <div class="grid grid-cols-2 gap-2 pt-1">
           <button id="btn-pause-restart" class="rounded-xl border border-amber-400/55 bg-slate-900/90 py-2.5 text-[11px] font-extrabold tracking-wider text-amber-200 transition hover:bg-amber-900/50">RESTART RUN</button>
           <button id="btn-pause-menu" class="rounded-xl border border-rose-400/55 bg-rose-950/75 py-2.5 text-[11px] font-extrabold tracking-wider text-rose-200 transition hover:bg-rose-900/80">MAIN MENU</button>
@@ -12379,22 +12379,34 @@
 
         const buttons = document.querySelectorAll('[data-fullscreen-toggle]');
         const syncButtons = () => {
+          const isFullscreen = Boolean(document.fullscreenElement);
           for (const button of buttons) {
-            button.textContent = document.fullscreenElement ? 'EXIT FULLSCREEN' : 'ENTER FULLSCREEN';
+            button.hidden = isFullscreen && button.dataset.fullscreenToggle === 'main';
+            button.textContent = isFullscreen ? 'EXIT FULLSCREEN' : 'ENTER FULLSCREEN';
           }
         };
         for (const button of buttons) {
-          button.hidden = false;
           button.addEventListener('click', async () => {
             try {
-              if (document.fullscreenElement) await document.exitFullscreen();
-              else await gamePage.requestFullscreen();
+              if (document.fullscreenElement) {
+                if (button.dataset.fullscreenToggle === 'pause') await document.exitFullscreen();
+                return;
+              }
+              await gamePage.requestFullscreen();
             } catch (err) {
               button.textContent = 'FULLSCREEN FAILED • RETRY';
+              return;
+            }
+            // Lock only Escape. The browser can still provide its emergency fullscreen exit.
+            try {
+              await navigator.keyboard?.lock?.(['Escape']);
+            } catch (err) {
+              // Unsupported or denied keyboard lock leaves fullscreen under browser control.
             }
           });
         }
         document.addEventListener('fullscreenchange', () => {
+          if (!document.fullscreenElement) navigator.keyboard?.unlock?.();
           resetTouchInput();
           syncButtons();
         });
@@ -12944,6 +12956,16 @@
             triggerActiveAbility();
           }
           if ((k === 'escape' || k === 'p') && !e.repeat) {
+            const fullscreenBack = k === 'escape' && Boolean(document.fullscreenElement);
+            if (fullscreenBack) {
+              e.preventDefault();
+              const confirmation = document.getElementById('menu-confirm-modal');
+              if (!confirmation.classList.contains('hidden')) {
+                confirmation.classList.add('hidden');
+                SoundFX.lcars();
+                return;
+              }
+            }
             const subModals = ['tech-modal', 'anomaly-modal', 'sfx-modal', 'codex-modal', 'loadout-modal', 'starchart-modal'];
             const openSub = subModals.find(id => !document.getElementById(id).classList.contains('hidden'));
             if (openSub) {
@@ -12951,8 +12973,8 @@
               SoundFX.lcars();
             } else if (state.started && !state.gameOver && document.getElementById('reward-modal').classList.contains('hidden') && document.getElementById('briefing-modal').classList.contains('hidden')) {
               const pm = document.getElementById('pause-modal');
-              if (pm.classList.contains('hidden')) openPauseMenu();
-              else closePauseMenu();
+              if (!pm.classList.contains('hidden')) closePauseMenu();
+              else if (!fullscreenBack) openPauseMenu();
             }
           }
         });
